@@ -14,6 +14,7 @@ module Api.Encode exposing
     , generateMap
     , getLatestTurn
     , getOrdersStatus
+    , getFileAccesses
     , getTurnFailure
     , unblockTurn
     , getRaceTemplate
@@ -214,6 +215,16 @@ getLatestTurn serverUrl sessionId =
 -}
 getOrdersStatus : String -> String -> E.Value
 getOrdersStatus serverUrl sessionId =
+    E.object
+        [ ( "serverUrl", E.string serverUrl )
+        , ( "sessionId", E.string sessionId )
+        ]
+
+
+{-| Encode get file accesses request.
+-}
+getFileAccesses : String -> String -> E.Value
+getFileAccesses serverUrl sessionId =
     E.object
         [ ( "serverUrl", E.string serverUrl )
         , ( "sessionId", E.string sessionId )

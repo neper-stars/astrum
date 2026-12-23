@@ -20,6 +20,7 @@ import View.Dialog.RaceBuilder exposing (viewRaceBuilderDialog)
 import View.Dialog.Races exposing (viewRacesDialog, viewSetupRaceDialog)
 import View.Dialog.Rules exposing (viewRulesDialog)
 import View.Dialog.Server exposing (viewAddServerDialog, viewEditServerDialog, viewRemoveServerDialog)
+import View.Dialog.SessionBackup exposing (viewSessionBackupDialog)
 import View.Dialog.Session exposing (viewCreateSessionDialog)
 import View.Dialog.Settings exposing (viewSettingsDialog)
 import View.Dialog.TurnFiles exposing (viewTurnFilesDialog)
@@ -113,6 +114,9 @@ viewDialog model =
 
                         SwitchToAIDialog form ->
                             viewSwitchToAIDialog form
+
+                        SessionBackupDialog sessionId ->
+                            viewSessionBackupDialog sessionId
 
                         UnblockTurnDialog form ->
                             viewUnblockTurnDialog form

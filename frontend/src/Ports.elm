@@ -64,6 +64,7 @@ port module Ports exposing
     , getSessionsIncludeArchived
     , getPlayerControl
     , getTurn
+    , getFileAccesses
     , getTurnFailure
     , getUserProfiles
     , gifSaved
@@ -94,6 +95,7 @@ port module Ports exposing
     , notificationRuleset
     , notificationSession
     , notificationSessionTurn
+    , notificationFileAccess
     , notificationTurnFailure
     , ntvdmChecked
     , openGameDir
@@ -155,6 +157,7 @@ port module Ports exposing
     , switchToAIResult
     , switchToHumanResult
     , playerControlReceived
+    , fileAccessesReceived
     , turnFailureReceived
     , turnUnblocked
     , unblockTurn
@@ -458,6 +461,9 @@ port checkHasStarsExe : E.Value -> Cmd msg
 port downloadSessionBackup : E.Value -> Cmd msg
 
 
+port getFileAccesses : E.Value -> Cmd msg
+
+
 port downloadHistoricBackup : E.Value -> Cmd msg
 
 
@@ -680,6 +686,9 @@ port playerControlReceived : (D.Value -> msg) -> Sub msg
 -- Blocked turns results
 
 
+port fileAccessesReceived : (D.Value -> msg) -> Sub msg
+
+
 port turnFailureReceived : (D.Value -> msg) -> Sub msg
 
 
@@ -851,6 +860,9 @@ port notificationSessionTurn : (D.Value -> msg) -> Sub msg
 
 
 port notificationOrderStatus : (D.Value -> msg) -> Sub msg
+
+
+port notificationFileAccess : (D.Value -> msg) -> Sub msg
 
 
 port notificationTurnFailure : (D.Value -> msg) -> Sub msg

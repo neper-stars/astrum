@@ -750,6 +750,25 @@ function initPorts(app) {
         });
     }
 
+    if (app.ports.getFileAccesses) {
+        app.ports.getFileAccesses.subscribe(async (data) => {
+            try {
+                const result = await window.go.main.App.GetFileAccesses(data.serverUrl, data.sessionId);
+                app.ports.fileAccessesReceived.send({
+                    serverUrl: data.serverUrl,
+                    sessionId: data.sessionId,
+                    ok: result || []
+                });
+            } catch (err) {
+                app.ports.fileAccessesReceived.send({
+                    serverUrl: data.serverUrl,
+                    sessionId: data.sessionId,
+                    error: err.message || String(err)
+                });
+            }
+        });
+    }
+
     if (app.ports.downloadHistoricBackup) {
         app.ports.downloadHistoricBackup.subscribe(async (data) => {
             callGoWithContext(app.ports.historicBackupDownloaded, data.serverUrl,
@@ -957,7 +976,8 @@ function initWailsEvents(app) {
         { event: "ruleset", port: "notificationRuleset" },
         { event: "session_player_race", port: "notificationPlayerRace" },
         { event: "order_status", port: "notificationOrderStatus" },
-        { event: "turn_failure", port: "notificationTurnFailure" }
+        { event: "turn_failure", port: "notificationTurnFailure" },
+        { event: "file_access", port: "notificationFileAccess" }
     ];
 
     const actions = ["created", "updated", "deleted"];

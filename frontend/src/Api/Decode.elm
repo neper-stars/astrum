@@ -13,6 +13,7 @@ module Api.Decode exposing
     , serverList
     , session
     , sessionList
+    , fileAccessList
     , turnFailure
     , turnFiles
     , userProfileList
@@ -39,6 +40,7 @@ import Api.Server exposing (Server)
 import Api.Session exposing (Session, SessionPlayer, SessionState)
 import Api.Session as Session
 import Api.StartingDistance as StartingDistance exposing (StartingDistance)
+import Api.FileAccess exposing (FileAccess)
 import Api.TurnFailure exposing (TurnAttempt, TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
 import Api.UniverseSize as UniverseSize exposing (UniverseSize)
@@ -439,6 +441,25 @@ playerOrderStatus =
         |> required "nickname" D.string
         |> required "isBot" D.bool
         |> required "submitted" D.bool
+
+
+
+-- =============================================================================
+-- FILE ACCESS DECODERS
+-- =============================================================================
+
+
+{-| Decode who downloaded the files of all players.
+-}
+fileAccessList : Decoder (List FileAccess)
+fileAccessList =
+    D.list
+        (D.succeed FileAccess
+            |> required "nickname" D.string
+            |> required "year" D.int
+            |> required "allYears" D.bool
+            |> required "date" D.string
+        )
 
 
 

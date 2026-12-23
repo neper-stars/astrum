@@ -784,11 +784,11 @@ function _Debug_crash_UNUSED(identifier, fact1, fact2, fact3, fact4)
 
 function _Debug_regionToString(region)
 {
-	if (region.aS.ag === region.bl.ag)
+	if (region.aS.ag === region.bn.ag)
 	{
 		return 'on line ' + region.aS.ag;
 	}
-	return 'on lines ' + region.aS.ag + ' through ' + region.bl.ag;
+	return 'on lines ' + region.aS.ag + ' through ' + region.bn.ag;
 }
 
 
@@ -1861,9 +1861,9 @@ var _Platform_worker = F4(function(impl, flagDecoder, debugMetadata, args)
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.d6,
-		impl.fH,
-		impl.fu,
+		impl.eb,
+		impl.fL,
+		impl.fy,
 		function() { return function() {} }
 	);
 });
@@ -2727,7 +2727,7 @@ var _VirtualDom_mapEventTuple = F2(function(func, tuple)
 var _VirtualDom_mapEventRecord = F2(function(func, record)
 {
 	return {
-		bS: func(record.bS),
+		bU: func(record.bU),
 		aU: record.aU,
 		aN: record.aN
 	}
@@ -2997,7 +2997,7 @@ function _VirtualDom_makeCallback(eventNode, initialHandler)
 		// 3 = Custom
 
 		var value = result.a;
-		var message = !tag ? value : tag < 3 ? value.a : value.bS;
+		var message = !tag ? value : tag < 3 ? value.a : value.bU;
 		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.aU;
 		var currentEventNode = (
 			stopPropagation && event.stopPropagation(),
@@ -3951,11 +3951,11 @@ var _Browser_element = _Debugger_element || F4(function(impl, flagDecoder, debug
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.d6,
-		impl.fH,
-		impl.fu,
+		impl.eb,
+		impl.fL,
+		impl.fy,
 		function(sendToApp, initialModel) {
-			var view = impl.f3;
+			var view = impl.f7;
 			/**/
 			var domNode = args['node'];
 			//*/
@@ -3987,12 +3987,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.d6,
-		impl.fH,
-		impl.fu,
+		impl.eb,
+		impl.fL,
+		impl.fy,
 		function(sendToApp, initialModel) {
 			var divertHrefToApp = impl.aR && impl.aR(sendToApp)
-			var view = impl.f3;
+			var view = impl.f7;
 			var title = _VirtualDom_doc.title;
 			var bodyNode = _VirtualDom_doc.body;
 			var currNode = _VirtualDom_virtualize(bodyNode);
@@ -4000,12 +4000,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 			{
 				_VirtualDom_divertHrefToApp = divertHrefToApp;
 				var doc = view(model);
-				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.dj);
+				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.$7);
 				var patches = _VirtualDom_diff(currNode, nextNode);
 				bodyNode = _VirtualDom_applyPatches(bodyNode, currNode, patches, sendToApp);
 				currNode = nextNode;
 				_VirtualDom_divertHrefToApp = 0;
-				(title !== doc.fC) && (_VirtualDom_doc.title = title = doc.fC);
+				(title !== doc.fG) && (_VirtualDom_doc.title = title = doc.fG);
 			});
 		}
 	);
@@ -4061,8 +4061,8 @@ function _Browser_makeAnimator(model, draw)
 
 function _Browser_application(impl)
 {
-	var onUrlChange = impl.eG;
-	var onUrlRequest = impl.eH;
+	var onUrlChange = impl.eK;
+	var onUrlRequest = impl.eL;
 	var key = function() { key.a(onUrlChange(_Browser_getUrl())); };
 
 	return _Browser_document({
@@ -4082,9 +4082,9 @@ function _Browser_application(impl)
 					var next = $elm$url$Url$fromString(href).a;
 					sendToApp(onUrlRequest(
 						(next
-							&& curr.cj === next.cj
-							&& curr.bG === next.bG
-							&& curr.cg.a === next.cg.a
+							&& curr.cm === next.cm
+							&& curr.bI === next.bI
+							&& curr.cj.a === next.cj.a
 						)
 							? $elm$browser$Browser$Internal(next)
 							: $elm$browser$Browser$External(href)
@@ -4092,13 +4092,13 @@ function _Browser_application(impl)
 				}
 			});
 		},
-		d6: function(flags)
+		eb: function(flags)
 		{
-			return A3(impl.d6, flags, _Browser_getUrl(), key);
+			return A3(impl.eb, flags, _Browser_getUrl(), key);
 		},
-		f3: impl.f3,
-		fH: impl.fH,
-		fu: impl.fu
+		f7: impl.f7,
+		fL: impl.fL,
+		fy: impl.fy
 	});
 }
 
@@ -4164,17 +4164,17 @@ var _Browser_decodeEvent = F2(function(decoder, event)
 function _Browser_visibilityInfo()
 {
 	return (typeof _VirtualDom_doc.hidden !== 'undefined')
-		? { d1: 'hidden', dn: 'visibilitychange' }
+		? { d6: 'hidden', ds: 'visibilitychange' }
 		:
 	(typeof _VirtualDom_doc.mozHidden !== 'undefined')
-		? { d1: 'mozHidden', dn: 'mozvisibilitychange' }
+		? { d6: 'mozHidden', ds: 'mozvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.msHidden !== 'undefined')
-		? { d1: 'msHidden', dn: 'msvisibilitychange' }
+		? { d6: 'msHidden', ds: 'msvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.webkitHidden !== 'undefined')
-		? { d1: 'webkitHidden', dn: 'webkitvisibilitychange' }
-		: { d1: 'hidden', dn: 'visibilitychange' };
+		? { d6: 'webkitHidden', ds: 'webkitvisibilitychange' }
+		: { d6: 'hidden', ds: 'visibilitychange' };
 }
 
 
@@ -4255,12 +4255,12 @@ var _Browser_call = F2(function(functionName, id)
 function _Browser_getViewport()
 {
 	return {
-		cv: _Browser_getScene(),
-		c6: {
-			f7: _Browser_window.pageXOffset,
-			f8: _Browser_window.pageYOffset,
-			f4: _Browser_doc.documentElement.clientWidth,
-			d$: _Browser_doc.documentElement.clientHeight
+		cy: _Browser_getScene(),
+		da: {
+			gb: _Browser_window.pageXOffset,
+			gc: _Browser_window.pageYOffset,
+			f8: _Browser_doc.documentElement.clientWidth,
+			d4: _Browser_doc.documentElement.clientHeight
 		}
 	};
 }
@@ -4270,8 +4270,8 @@ function _Browser_getScene()
 	var body = _Browser_doc.body;
 	var elem = _Browser_doc.documentElement;
 	return {
-		f4: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
-		d$: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
+		f8: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
+		d4: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
 	};
 }
 
@@ -4294,15 +4294,15 @@ function _Browser_getViewportOf(id)
 	return _Browser_withNode(id, function(node)
 	{
 		return {
-			cv: {
-				f4: node.scrollWidth,
-				d$: node.scrollHeight
+			cy: {
+				f8: node.scrollWidth,
+				d4: node.scrollHeight
 			},
-			c6: {
-				f7: node.scrollLeft,
-				f8: node.scrollTop,
-				f4: node.clientWidth,
-				d$: node.clientHeight
+			da: {
+				gb: node.scrollLeft,
+				gc: node.scrollTop,
+				f8: node.clientWidth,
+				d4: node.clientHeight
 			}
 		};
 	});
@@ -4332,18 +4332,18 @@ function _Browser_getElement(id)
 		var x = _Browser_window.pageXOffset;
 		var y = _Browser_window.pageYOffset;
 		return {
-			cv: _Browser_getScene(),
-			c6: {
-				f7: x,
-				f8: y,
-				f4: _Browser_doc.documentElement.clientWidth,
-				d$: _Browser_doc.documentElement.clientHeight
+			cy: _Browser_getScene(),
+			da: {
+				gb: x,
+				gc: y,
+				f8: _Browser_doc.documentElement.clientWidth,
+				d4: _Browser_doc.documentElement.clientHeight
 			},
-			dE: {
-				f7: x + rect.left,
-				f8: y + rect.top,
-				f4: rect.width,
-				d$: rect.height
+			dJ: {
+				gb: x + rect.left,
+				gc: y + rect.top,
+				f8: rect.width,
+				d4: rect.height
 			}
 		};
 	});
@@ -4965,7 +4965,7 @@ var $elm$url$Url$Http = 0;
 var $elm$url$Url$Https = 1;
 var $elm$url$Url$Url = F6(
 	function (protocol, host, port_, path, query, fragment) {
-		return {bs: fragment, bG: host, b7: path, cg: port_, cj: protocol, cl: query};
+		return {bu: fragment, bI: host, ca: path, cj: port_, cm: protocol, co: query};
 	});
 var $elm$core$String$contains = _String_contains;
 var $elm$core$String$length = _String_length;
@@ -5261,7 +5261,7 @@ var $elm$core$Dict$RBEmpty_elm_builtin = {$: -2};
 var $elm$core$Dict$empty = $elm$core$Dict$RBEmpty_elm_builtin;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
 var $author$project$Model$init = _Utils_Tuple2(
-	{a0: $elm$core$Maybe$Nothing, a9: false, ba: $elm$core$Maybe$Nothing, bi: $elm$core$Maybe$Nothing, dI: $elm$core$Maybe$Nothing, bE: false, R: true, b_: false, b$: $elm$core$Maybe$Nothing, cc: $elm$core$Maybe$Nothing, aP: $elm$core$Maybe$Nothing, cB: $elm$core$Maybe$Nothing, aQ: $elm$core$Dict$empty, cF: $elm$core$Maybe$Nothing, cG: _List_Nil, cH: $elm$core$Maybe$Nothing, cI: 0, cR: false, cT: $elm$core$Maybe$Nothing, c1: $elm$core$Maybe$Nothing, c9: false, da: $elm$core$Maybe$Nothing},
+	{a1: $elm$core$Maybe$Nothing, ba: false, bb: $elm$core$Maybe$Nothing, bk: $elm$core$Maybe$Nothing, dN: $elm$core$Maybe$Nothing, bG: false, R: true, b1: false, b2: $elm$core$Maybe$Nothing, cf: $elm$core$Maybe$Nothing, aP: $elm$core$Maybe$Nothing, cE: $elm$core$Maybe$Nothing, aQ: $elm$core$Dict$empty, cI: $elm$core$Maybe$Nothing, cJ: _List_Nil, cK: $elm$core$Maybe$Nothing, cM: 0, cV: false, cX: $elm$core$Maybe$Nothing, c5: $elm$core$Maybe$Nothing, dd: false, de: $elm$core$Maybe$Nothing},
 	$elm$core$Platform$Cmd$none);
 var $author$project$Main$init = function (_v0) {
 	var _v1 = $author$project$Model$init;
@@ -5337,7 +5337,7 @@ var $author$project$Update$SessionDetail$GotUserProfiles = F2(
 var $author$project$Update$RaceBuilder$HabButtonTick = {$: 24};
 var $author$project$Update$Sessions$HistoricBackupDownloaded = F2(
 	function (a, b) {
-		return {$: 31, a: a, b: b};
+		return {$: 33, a: a, b: b};
 	});
 var $author$project$Update$SessionDetail$InvitationAccepted = F2(
 	function (a, b) {
@@ -5372,6 +5372,10 @@ var $author$project$Update$DragDrop$MouseMoveWhileDragging = F2(
 		return {$: 1, a: a, b: b};
 	});
 var $author$project$Update$DragDrop$MouseUpEndDrag = {$: 4};
+var $author$project$Update$Notifications$NotificationFileAccess = F3(
+	function (a, b, c) {
+		return {$: 9, a: a, b: b, c: c};
+	});
 var $author$project$Update$Notifications$NotificationInvitation = F3(
 	function (a, b, c) {
 		return {$: 4, a: a, b: b, c: c};
@@ -5398,7 +5402,7 @@ var $author$project$Update$Notifications$NotificationSession = F3(
 	});
 var $author$project$Update$Notifications$NotificationTurnFailure = F3(
 	function (a, b, c) {
-		return {$: 9, a: a, b: b, c: c};
+		return {$: 10, a: a, b: b, c: c};
 	});
 var $author$project$Update$Settings$NtvdmChecked = function (a) {
 	return {$: 13, a: a};
@@ -5486,7 +5490,7 @@ var $author$project$Update$Sessions$SessionArchived = F2(
 	});
 var $author$project$Update$Sessions$SessionBackupDownloaded = F2(
 	function (a, b) {
-		return {$: 29, a: a, b: b};
+		return {$: 30, a: a, b: b};
 	});
 var $author$project$Update$Sessions$SessionCreated = F2(
 	function (a, b) {
@@ -5657,7 +5661,7 @@ var $author$project$Api$Decode$appSettings = A4(
 							$elm$json$Json$Decode$succeed(
 								F7(
 									function (sd, ads, zl, uw, wpd, vwi, ebs) {
-										return {df: ads, dG: ebs, fe: sd, fJ: uw, fN: vwi, f5: wpd, ga: zl};
+										return {dk: ads, dL: ebs, fi: sd, fN: uw, fR: vwi, f9: wpd, gd: zl};
 									})))))))));
 var $author$project$Ports$appSettingsReceived = _Platform_incomingPort('appSettingsReceived', $elm$json$Json$Decode$value);
 var $author$project$Ports$approveRegistrationResult = _Platform_incomingPort('approveRegistrationResult', $elm$json$Json$Decode$value);
@@ -5725,11 +5729,11 @@ var $elm$json$Json$Decode$list = _Json_decodeList;
 var $author$project$Api$Session$Pending = 0;
 var $author$project$Api$Session$Session = F9(
 	function (id, name, isPublic, members, managers, state, rulesIsSet, players, pendingInvitation) {
-		return {d4: id, ee: isPublic, ek: managers, em: members, et: name, eM: pendingInvitation, eP: players, fa: rulesIsSet, aT: state};
+		return {d9: id, ej: isPublic, ep: managers, er: members, ey: name, eQ: pendingInvitation, eT: players, fe: rulesIsSet, aT: state};
 	});
 var $author$project$Api$Session$SessionPlayer = F6(
 	function (id, userProfileId, ready, playerOrder, isBot, botRaceName) {
-		return {dk: botRaceName, d4: id, eb: isBot, eO: playerOrder, eZ: ready, fL: userProfileId};
+		return {dp: botRaceName, d9: id, eg: isBot, eS: playerOrder, e1: ready, fP: userProfileId};
 	});
 var $elm$json$Json$Decode$maybe = function (decoder) {
 	return $elm$json$Json$Decode$oneOf(
@@ -5881,7 +5885,7 @@ var $author$project$Subscriptions$decodeConnectResult = function (value) {
 		$elm$json$Json$Decode$map4,
 		F4(
 			function (u, i, m, s) {
-				return {ed: m, fc: s, fK: i, aX: u};
+				return {ei: m, fg: s, fO: i, aX: u};
 			}),
 		A2($elm$json$Json$Decode$field, 'username', $elm$json$Json$Decode$string),
 		A2($elm$json$Json$Decode$field, 'userId', $elm$json$Json$Decode$string),
@@ -5975,7 +5979,7 @@ var $author$project$Subscriptions$decodeCreateUserResult = function (value) {
 		$elm$json$Json$Decode$map3,
 		F3(
 			function (id, nickname, email) {
-				return {dF: email, d4: id, ex: nickname};
+				return {dK: email, d9: id, b$: nickname};
 			}),
 		A2($elm$json$Json$Decode$field, 'id', $elm$json$Json$Decode$string),
 		A2($elm$json$Json$Decode$field, 'nickname', $elm$json$Json$Decode$string),
@@ -6095,13 +6099,65 @@ var $author$project$Subscriptions$decodeDisconnectResult = function (value) {
 					$elm$json$Json$Decode$errorToString(err))));
 	}
 };
+var $author$project$Update$Sessions$GotFileAccesses = F3(
+	function (a, b, c) {
+		return {$: 31, a: a, b: b, c: c};
+	});
+var $author$project$Api$FileAccess$FileAccess = F4(
+	function (nickname, year, allYears, date) {
+		return {a0: allYears, bf: date, b$: nickname, df: year};
+	});
+var $author$project$Api$Decode$fileAccessList = $elm$json$Json$Decode$list(
+	A3(
+		$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
+		'date',
+		$elm$json$Json$Decode$string,
+		A3(
+			$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
+			'allYears',
+			$elm$json$Json$Decode$bool,
+			A3(
+				$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
+				'year',
+				$elm$json$Json$Decode$int,
+				A3(
+					$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
+					'nickname',
+					$elm$json$Json$Decode$string,
+					$elm$json$Json$Decode$succeed($author$project$Api$FileAccess$FileAccess))))));
+var $author$project$Subscriptions$decodeFileAccessesResult = function (value) {
+	var decoder = A4(
+		$elm$json$Json$Decode$map3,
+		$author$project$Update$Sessions$GotFileAccesses,
+		A2($elm$json$Json$Decode$field, 'serverUrl', $elm$json$Json$Decode$string),
+		A2($elm$json$Json$Decode$field, 'sessionId', $elm$json$Json$Decode$string),
+		$elm$json$Json$Decode$oneOf(
+			_List_fromArray(
+				[
+					A2(
+					$elm$json$Json$Decode$map,
+					$elm$core$Result$Ok,
+					A2($elm$json$Json$Decode$field, 'ok', $author$project$Api$Decode$fileAccessList)),
+					A2(
+					$elm$json$Json$Decode$map,
+					$elm$core$Result$Err,
+					A2($elm$json$Json$Decode$field, 'error', $elm$json$Json$Decode$string))
+				])));
+	var _v0 = A2($elm$json$Json$Decode$decodeValue, decoder, value);
+	if (!_v0.$) {
+		var msg = _v0.a;
+		return $author$project$Msg$SessionsMsg(msg);
+	} else {
+		return $author$project$Msg$NoOp;
+	}
+};
 var $author$project$Update$SessionDetail$GotInvitations = F2(
 	function (a, b) {
 		return {$: 10, a: a, b: b};
 	});
 var $author$project$Api$Invitation$Invitation = F7(
 	function (id, sessionId, sessionName, userProfileId, inviterId, inviterNickname, inviteeNickname) {
-		return {d4: id, d7: inviteeNickname, d8: inviterId, d9: inviterNickname, fg: sessionId, fh: sessionName, fL: userProfileId};
+		return {d9: id, ec: inviteeNickname, ed: inviterId, ee: inviterNickname, fk: sessionId, fl: sessionName, fP: userProfileId};
 	});
 var $author$project$Api$Decode$invitation = A3(
 	$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
@@ -6178,7 +6234,7 @@ var $author$project$Update$TurnFiles$GotLatestTurn = F2(
 	});
 var $author$project$Api$TurnFiles$TurnFiles = F4(
 	function (sessionId, year, universe, turn) {
-		return {fg: sessionId, fD: turn, fF: universe, f9: year};
+		return {fk: sessionId, fH: turn, fJ: universe, df: year};
 	});
 var $author$project$Api$Decode$turnFiles = A3(
 	$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
@@ -6272,11 +6328,11 @@ var $author$project$Update$TurnFiles$GotOrdersStatus = F2(
 	});
 var $author$project$Api$OrdersStatus$OrdersStatus = F3(
 	function (sessionId, pendingYear, players) {
-		return {eN: pendingYear, eP: players, fg: sessionId};
+		return {eR: pendingYear, eT: players, fk: sessionId};
 	});
 var $author$project$Api$OrdersStatus$PlayerOrderStatus = F4(
 	function (playerOrder, nickname, isBot, submitted) {
-		return {eb: isBot, ex: nickname, eO: playerOrder, ft: submitted};
+		return {eg: isBot, b$: nickname, eS: playerOrder, fx: submitted};
 	});
 var $author$project$Api$Decode$playerOrderStatus = A3(
 	$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
@@ -6344,7 +6400,7 @@ var $author$project$Subscriptions$decodeOrdersStatusReceived = function (value) 
 };
 var $author$project$Update$Notifications$NotificationPendingRegistration = F5(
 	function (a, b, c, d, e) {
-		return {$: 10, a: a, b: b, c: c, d: d, e: e};
+		return {$: 11, a: a, b: b, c: c, d: d, e: e};
 	});
 var $elm$json$Json$Decode$map5 = _Json_map5;
 var $elm$json$Json$Decode$nullable = function (decoder) {
@@ -6387,7 +6443,7 @@ var $author$project$Subscriptions$decodePendingRegistrationsReceived = function 
 		$elm$json$Json$Decode$map4,
 		F4(
 			function (id, nickname, email, message) {
-				return {dF: email, d4: id, bS: message, ex: nickname};
+				return {dK: email, d9: id, bU: message, b$: nickname};
 			}),
 		A2($elm$json$Json$Decode$field, 'id', $elm$json$Json$Decode$string),
 		A2($elm$json$Json$Decode$field, 'nickname', $elm$json$Json$Decode$string),
@@ -6436,7 +6492,7 @@ var $author$project$Update$Admin$GotPlayerControl = F3(
 	});
 var $author$project$Api$PlayerControl$PlayerControlStatus = F6(
 	function (playerOrder, userProfileId, nickname, isBot, aiControlType, controlStatus) {
-		return {dd: aiControlType, dr: controlStatus, eb: isBot, ex: nickname, eO: playerOrder, fL: userProfileId};
+		return {di: aiControlType, dw: controlStatus, eg: isBot, b$: nickname, eS: playerOrder, fP: userProfileId};
 	});
 var $author$project$Api$PlayerControl$AI = 1;
 var $author$project$Api$PlayerControl$Human = 0;
@@ -6524,7 +6580,7 @@ var $author$project$Subscriptions$decodeRegisterResult = function (value) {
 		$elm$json$Json$Decode$map3,
 		F3(
 			function (userId, nickname, pending) {
-				return {ex: nickname, b8: pending, fK: userId};
+				return {b$: nickname, cb: pending, fO: userId};
 			}),
 		A2($elm$json$Json$Decode$field, 'userId', $elm$json$Json$Decode$string),
 		A2($elm$json$Json$Decode$field, 'nickname', $elm$json$Json$Decode$string),
@@ -6695,7 +6751,7 @@ var $author$project$Api$Rules$Rules = function (universeSize) {
 																									return function (vcHaveHighestScoreAfterYearsValue) {
 																										return function (vcWinnerMustMeet) {
 																											return function (vcMinYearsBeforeWinner) {
-																												return {db: acceleratedBbsPlay, dq: computerPlayersFormAlliances, du: density, dT: galaxyClumping, el: maximumMinerals, ey: noRandomEvents, eT: publicPlayerScores, eY: randomSeed, fr: slowerTechAdvances, fs: startingDistance, fG: universeSize, fO: vcAttainTechInFields, fP: vcAttainTechInFieldsFieldsValue, fQ: vcAttainTechInFieldsTechValue, fR: vcExceedNextPlayerScoreBy, fS: vcExceedNextPlayerScoreByValue, fT: vcExceedScoreOf, fU: vcExceedScoreOfValue, fV: vcHasProductionCapacityOf, fW: vcHasProductionCapacityOfValue, fX: vcHaveHighestScoreAfterYears, fY: vcHaveHighestScoreAfterYearsValue, fZ: vcMinYearsBeforeWinner, f_: vcOwnsCapitalShips, f$: vcOwnsCapitalShipsValue, f0: vcOwnsPercentOfPlanets, f1: vcOwnsPercentOfPlanetsValue, f2: vcWinnerMustMeet};
+																												return {dg: acceleratedBbsPlay, dv: computerPlayersFormAlliances, dz: density, dY: galaxyClumping, eq: maximumMinerals, eC: noRandomEvents, eX: publicPlayerScores, e0: randomSeed, fv: slowerTechAdvances, fw: startingDistance, fK: universeSize, fS: vcAttainTechInFields, fT: vcAttainTechInFieldsFieldsValue, fU: vcAttainTechInFieldsTechValue, fV: vcExceedNextPlayerScoreBy, fW: vcExceedNextPlayerScoreByValue, fX: vcExceedScoreOf, fY: vcExceedScoreOfValue, fZ: vcHasProductionCapacityOf, f_: vcHasProductionCapacityOfValue, f$: vcHaveHighestScoreAfterYears, f0: vcHaveHighestScoreAfterYearsValue, f1: vcMinYearsBeforeWinner, f2: vcOwnsCapitalShips, f3: vcOwnsCapitalShipsValue, f4: vcOwnsPercentOfPlanets, f5: vcOwnsPercentOfPlanetsValue, f6: vcWinnerMustMeet};
 																											};
 																										};
 																									};
@@ -7044,7 +7100,7 @@ var $author$project$Update$Races$GotSessionPlayerRace = F3(
 	});
 var $author$project$Api$Race$Race = F4(
 	function (id, userId, nameSingular, namePlural) {
-		return {d4: id, eu: namePlural, ev: nameSingular, fK: userId};
+		return {d9: id, ez: namePlural, eA: nameSingular, fO: userId};
 	});
 var $author$project$Api$Decode$race = A3(
 	$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
@@ -7208,11 +7264,11 @@ var $author$project$Update$Admin$GotTurnFailure = F3(
 	});
 var $author$project$Api$TurnFailure$TurnFailure = F3(
 	function (year, summary, attempts) {
-		return {a2: attempts, fv: summary, f9: year};
+		return {a3: attempts, fz: summary, df: year};
 	});
 var $author$project$Api$TurnFailure$TurnAttempt = F7(
 	function (orders, playerOrder, nickname, blocking, engineMessage, error, screenshot) {
-		return {a4: blocking, dH: engineMessage, dI: error, ex: nickname, eK: orders, eO: playerOrder, fb: screenshot};
+		return {a5: blocking, dM: engineMessage, dN: error, b$: nickname, eO: orders, eS: playerOrder, ff: screenshot};
 	});
 var $author$project$Api$Decode$turnAttempt = A3(
 	$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
@@ -7366,7 +7422,7 @@ var $elm$time$Time$Every = F2(
 	});
 var $elm$time$Time$State = F2(
 	function (taggers, processes) {
-		return {ci: processes, cY: taggers};
+		return {cl: processes, c0: taggers};
 	});
 var $elm$time$Time$init = $elm$core$Task$succeed(
 	A2($elm$time$Time$State, $elm$core$Dict$empty, $elm$core$Dict$empty));
@@ -7656,7 +7712,7 @@ var $elm$time$Time$spawnHelp = F3(
 	});
 var $elm$time$Time$onEffects = F3(
 	function (router, subs, _v0) {
-		var processes = _v0.ci;
+		var processes = _v0.cl;
 		var rightStep = F3(
 			function (_v6, id, _v7) {
 				var spawns = _v7.a;
@@ -7725,7 +7781,7 @@ var $elm$time$Time$millisToPosix = $elm$core$Basics$identity;
 var $elm$time$Time$now = _Time_now($elm$time$Time$millisToPosix);
 var $elm$time$Time$onSelfMsg = F3(
 	function (router, interval, state) {
-		var _v0 = A2($elm$core$Dict$get, interval, state.cY);
+		var _v0 = A2($elm$core$Dict$get, interval, state.c0);
 		if (_v0.$ === 1) {
 			return $elm$core$Task$succeed(state);
 		} else {
@@ -7766,6 +7822,7 @@ var $elm$time$Time$every = F2(
 		return $elm$time$Time$subscription(
 			A2($elm$time$Time$Every, interval, tagger));
 	});
+var $author$project$Ports$fileAccessesReceived = _Platform_incomingPort('fileAccessesReceived', $elm$json$Json$Decode$value);
 var $elm$json$Json$Decode$float = _Json_decodeFloat;
 var $author$project$Ports$gameStarted = _Platform_incomingPort('gameStarted', $elm$json$Json$Decode$value);
 var $author$project$Ports$gifSaved = _Platform_incomingPort('gifSaved', $elm$json$Json$Decode$value);
@@ -7781,6 +7838,7 @@ var $author$project$Ports$launchStarsResult = _Platform_incomingPort('launchStar
 var $author$project$Ports$mapGenerated = _Platform_incomingPort('mapGenerated', $elm$json$Json$Decode$value);
 var $author$project$Ports$mapSaved = _Platform_incomingPort('mapSaved', $elm$json$Json$Decode$value);
 var $author$project$Ports$memberPromoted = _Platform_incomingPort('memberPromoted', $elm$json$Json$Decode$value);
+var $author$project$Ports$notificationFileAccess = _Platform_incomingPort('notificationFileAccess', $elm$json$Json$Decode$value);
 var $author$project$Ports$notificationInvitation = _Platform_incomingPort('notificationInvitation', $elm$json$Json$Decode$value);
 var $author$project$Ports$notificationOrderStatus = _Platform_incomingPort('notificationOrderStatus', $elm$json$Json$Decode$value);
 var $author$project$Ports$notificationPendingRegistration = _Platform_incomingPort('notificationPendingRegistration', $elm$json$Json$Decode$value);
@@ -7810,7 +7868,7 @@ var $author$project$Api$Decode$ntvdmCheckResult = A4(
 				$elm$json$Json$Decode$succeed(
 					F4(
 						function (a, i, m, h) {
-							return {dg: a, d0: h, ea: i, bS: m};
+							return {dl: a, d5: h, ef: i, bU: m};
 						}))))));
 var $author$project$Ports$ntvdmChecked = _Platform_incomingPort('ntvdmChecked', $elm$json$Json$Decode$value);
 var $elm$browser$Browser$Events$Document = 0;
@@ -7820,7 +7878,7 @@ var $elm$browser$Browser$Events$MySub = F3(
 	});
 var $elm$browser$Browser$Events$State = F2(
 	function (subs, pids) {
-		return {cd: pids, cW: subs};
+		return {cg: pids, c_: subs};
 	});
 var $elm$browser$Browser$Events$init = $elm$core$Task$succeed(
 	A2($elm$browser$Browser$Events$State, _List_Nil, $elm$core$Dict$empty));
@@ -7854,7 +7912,7 @@ var $elm$core$Dict$fromList = function (assocs) {
 };
 var $elm$browser$Browser$Events$Event = F2(
 	function (key, event) {
-		return {bn: event, bM: key};
+		return {bp: event, bO: key};
 	});
 var $elm$browser$Browser$Events$spawn = F3(
 	function (router, key, _v0) {
@@ -7928,7 +7986,7 @@ var $elm$browser$Browser$Events$onEffects = F3(
 			stepLeft,
 			stepBoth,
 			stepRight,
-			state.cd,
+			state.cg,
 			$elm$core$Dict$fromList(newSubs),
 			_Utils_Tuple3(_List_Nil, $elm$core$Dict$empty, _List_Nil));
 		var deadPids = _v0.a;
@@ -7974,8 +8032,8 @@ var $elm$core$List$filterMap = F2(
 	});
 var $elm$browser$Browser$Events$onSelfMsg = F3(
 	function (router, _v0, state) {
-		var key = _v0.bM;
-		var event = _v0.bn;
+		var key = _v0.bO;
+		var event = _v0.bp;
 		var toMessage = function (_v2) {
 			var subKey = _v2.a;
 			var _v3 = _v2.b;
@@ -7984,7 +8042,7 @@ var $elm$browser$Browser$Events$onSelfMsg = F3(
 			var decoder = _v3.c;
 			return _Utils_eq(subKey, key) ? A2(_Browser_decodeEvent, decoder, event) : $elm$core$Maybe$Nothing;
 		};
-		var messages = A2($elm$core$List$filterMap, toMessage, state.cW);
+		var messages = A2($elm$core$List$filterMap, toMessage, state.c_);
 		return A2(
 			$elm$core$Task$andThen,
 			function (_v1) {
@@ -8056,7 +8114,7 @@ var $author$project$Model$RaceConfig = function (singularName) {
 																													return function (researchBiotech) {
 																														return function (techsStartHigh) {
 																															return function (leftoverPointsOn) {
-																																return {dp: colonistsPerResource, dN: factoriesUseLessGerm, dO: factoryCost, dP: factoryCount, dQ: factoryOutput, dV: gravityCenter, dW: gravityImmune, dX: gravityWidth, dY: growthRate, d2: icon, ei: leftoverPointsOn, ej: lrt, eo: mineCost, ep: mineCount, eq: mineOutput, eL: password, eR: pluralName, eS: prt, eV: radiationCenter, eW: radiationImmune, eX: radiationWidth, e0: researchBiotech, e1: researchConstruction, e2: researchElectronics, e3: researchEnergy, e4: researchPropulsion, e5: researchWeapons, fq: singularName, fy: techsStartHigh, fz: temperatureCenter, fA: temperatureImmune, fB: temperatureWidth};
+																																return {du: colonistsPerResource, dS: factoriesUseLessGerm, dT: factoryCost, dU: factoryCount, dV: factoryOutput, d_: gravityCenter, d$: gravityImmune, d0: gravityWidth, d1: growthRate, d7: icon, en: leftoverPointsOn, eo: lrt, et: mineCost, eu: mineCount, ev: mineOutput, eP: password, eV: pluralName, eW: prt, eZ: radiationCenter, e_: radiationImmune, e$: radiationWidth, e4: researchBiotech, e5: researchConstruction, e6: researchElectronics, e7: researchEnergy, e8: researchPropulsion, e9: researchWeapons, fu: singularName, fC: techsStartHigh, fD: temperatureCenter, fE: temperatureImmune, fF: temperatureWidth};
 																															};
 																														};
 																													};
@@ -8405,7 +8463,7 @@ var $author$project$Ports$raceTemplateReceived = _Platform_incomingPort('raceTem
 var $author$project$Ports$raceUploaded = _Platform_incomingPort('raceUploaded', $elm$json$Json$Decode$value);
 var $author$project$Model$RaceValidation = F7(
 	function (points, isValid, errors, warnings, habitability, prtInfos, lrtInfos) {
-		return {bm: errors, bD: habitability, bL: isValid, bR: lrtInfos, cf: points, ck: prtInfos, c7: warnings};
+		return {bo: errors, bF: habitability, bN: isValid, bT: lrtInfos, ci: points, cn: prtInfos, db: warnings};
 	});
 var $author$project$Model$HabitabilityDisplay = function (gravityMin) {
 	return function (gravityMax) {
@@ -8419,7 +8477,7 @@ var $author$project$Model$HabitabilityDisplay = function (gravityMin) {
 									return function (radiationMax) {
 										return function (radiationRange) {
 											return function (radiationImmune) {
-												return {dW: gravityImmune, bA: gravityMax, bB: gravityMin, bC: gravityRange, eW: radiationImmune, cn: radiationMax, co: radiationMin, cp: radiationRange, fA: temperatureImmune, cZ: temperatureMax, c_: temperatureMin, c$: temperatureRange};
+												return {d$: gravityImmune, bC: gravityMax, bD: gravityMin, bE: gravityRange, e_: radiationImmune, cq: radiationMax, cr: radiationMin, cs: radiationRange, fE: temperatureImmune, c1: temperatureMax, c2: temperatureMin, c3: temperatureRange};
 											};
 										};
 									};
@@ -8483,7 +8541,7 @@ var $author$project$Api$Decode$habitabilityDisplay = A3(
 												$elm$json$Json$Decode$succeed($author$project$Model$HabitabilityDisplay)))))))))))));
 var $author$project$Model$LRTInfo = F5(
 	function (index, code, name, desc, pointCost) {
-		return {a7: code, bh: desc, bH: index, et: name, ce: pointCost};
+		return {a8: code, bj: desc, bJ: index, ey: name, ch: pointCost};
 	});
 var $author$project$Api$Decode$lrtInfo = A3(
 	$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
@@ -8508,7 +8566,7 @@ var $author$project$Api$Decode$lrtInfo = A3(
 					$elm$json$Json$Decode$succeed($author$project$Model$LRTInfo))))));
 var $author$project$Model$PRTInfo = F5(
 	function (index, code, name, desc, pointCost) {
-		return {a7: code, bh: desc, bH: index, et: name, ce: pointCost};
+		return {a8: code, bj: desc, bJ: index, ey: name, ch: pointCost};
 	});
 var $author$project$Api$Decode$prtInfo = A3(
 	$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
@@ -8533,7 +8591,7 @@ var $author$project$Api$Decode$prtInfo = A3(
 					$elm$json$Json$Decode$succeed($author$project$Model$PRTInfo))))));
 var $author$project$Model$RaceValidationError = F2(
 	function (field, message) {
-		return {dS: field, bS: message};
+		return {dX: field, bU: message};
 	});
 var $author$project$Api$Decode$raceValidationError = A3(
 	$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$required,
@@ -8587,7 +8645,7 @@ var $author$project$Ports$sentInvitationCanceled = _Platform_incomingPort('sentI
 var $author$project$Ports$sentInvitationsReceived = _Platform_incomingPort('sentInvitationsReceived', $elm$json$Json$Decode$value);
 var $author$project$Api$Server$Server = F7(
 	function (url, name, iconUrl, hasCredentials, defaultUsername, isConnected, order) {
-		return {dt: defaultUsername, dZ: hasCredentials, d3: iconUrl, ec: isConnected, et: name, eJ: order, fI: url};
+		return {dy: defaultUsername, d2: hasCredentials, d8: iconUrl, eh: isConnected, ey: name, eN: order, fM: url};
 	});
 var $author$project$Api$Decode$server = A4(
 	$NoRedInk$elm_json_decode_pipeline$Json$Decode$Pipeline$optional,
@@ -8654,7 +8712,7 @@ var $author$project$Ports$useWineSet = _Platform_incomingPort('useWineSet', $elm
 var $author$project$Api$UserProfile$Active = 1;
 var $author$project$Api$UserProfile$UserProfile = F6(
 	function (id, nickname, email, state, isManager, message) {
-		return {dF: email, d4: id, ed: isManager, bS: message, ex: nickname, aT: state};
+		return {dK: email, d9: id, ei: isManager, bU: message, b$: nickname, aT: state};
 	});
 var $author$project$Api$UserProfile$Inactive = 2;
 var $author$project$Api$UserProfile$Pending = 0;
@@ -8719,7 +8777,7 @@ var $author$project$Api$Decode$wineCheckResult = A3(
 		$elm$json$Json$Decode$succeed(
 			F2(
 				function (v, m) {
-					return {bS: m, fM: v};
+					return {bU: m, fQ: v};
 				}))));
 var $author$project$Ports$wineInstallChecked = _Platform_incomingPort('wineInstallChecked', $elm$json$Json$Decode$value);
 var $author$project$Ports$winePrefixesDirSelected = _Platform_incomingPort('winePrefixesDirSelected', $elm$json$Json$Decode$value);
@@ -8727,7 +8785,7 @@ var $author$project$Ports$zoomKeyPressed = _Platform_incomingPort('zoomKeyPresse
 var $author$project$Ports$zoomLevelSet = _Platform_incomingPort('zoomLevelSet', $elm$json$Json$Decode$value);
 var $author$project$Subscriptions$subscriptions = function (model) {
 	var serverDragSubs = function () {
-		var _v6 = model.cF;
+		var _v6 = model.cI;
 		if (!_v6.$) {
 			return _List_fromArray(
 				[
@@ -8748,10 +8806,10 @@ var $author$project$Subscriptions$subscriptions = function (model) {
 		}
 	}();
 	var playerDragSubs = function () {
-		var _v4 = model.cH;
+		var _v4 = model.cK;
 		if (!_v4.$) {
 			var detail = _v4.a;
-			var _v5 = detail.dz;
+			var _v5 = detail.dE;
 			if (!_v5.$) {
 				return _List_fromArray(
 					[
@@ -8777,10 +8835,10 @@ var $author$project$Subscriptions$subscriptions = function (model) {
 		}
 	}();
 	var habButtonSubs = function () {
-		var _v1 = model.bi;
+		var _v1 = model.bk;
 		if ((!_v1.$) && (_v1.a.$ === 10)) {
 			var form = _v1.a.a;
-			var _v2 = form.bF;
+			var _v2 = form.bH;
 			if (!_v2.$) {
 				return _List_fromArray(
 					[
@@ -9046,6 +9104,7 @@ var $author$project$Subscriptions$subscriptions = function (model) {
 											A2($author$project$Update$Admin$SwitchToHumanResult, url, result));
 									}))),
 							$author$project$Ports$playerControlReceived($author$project$Subscriptions$decodePlayerControlResult),
+							$author$project$Ports$fileAccessesReceived($author$project$Subscriptions$decodeFileAccessesResult),
 							$author$project$Ports$turnFailureReceived($author$project$Subscriptions$decodeTurnFailureResult),
 							$author$project$Ports$turnUnblocked(
 							A2(
@@ -9126,6 +9185,8 @@ var $author$project$Subscriptions$subscriptions = function (model) {
 							$author$project$Ports$notificationSessionTurn($author$project$Subscriptions$decodeSessionTurnNotification),
 							$author$project$Ports$notificationOrderStatus(
 							$author$project$Subscriptions$decodeNotification($author$project$Update$Notifications$NotificationOrderStatus)),
+							$author$project$Ports$notificationFileAccess(
+							$author$project$Subscriptions$decodeNotification($author$project$Update$Notifications$NotificationFileAccess)),
 							$author$project$Ports$notificationTurnFailure(
 							$author$project$Subscriptions$decodeNotification($author$project$Update$Notifications$NotificationTurnFailure)),
 							$author$project$Ports$notificationPendingRegistration($author$project$Subscriptions$decodePendingRegistrationNotification),
@@ -9229,7 +9290,7 @@ var $author$project$Subscriptions$subscriptions = function (model) {
 									$elm$json$Json$Decode$map3,
 									F3(
 										function (serverUrl, sessionId, hasStarsExe) {
-											return {d_: hasStarsExe, fd: serverUrl, fg: sessionId};
+											return {d3: hasStarsExe, fh: serverUrl, fk: sessionId};
 										}),
 									A2($elm$json$Json$Decode$field, 'serverUrl', $elm$json$Json$Decode$string),
 									A2($elm$json$Json$Decode$field, 'sessionId', $elm$json$Json$Decode$string),
@@ -9261,7 +9322,7 @@ var $author$project$Subscriptions$subscriptions = function (model) {
 };
 var $elm$core$Platform$Cmd$map = _Platform_map;
 var $author$project$Model$UnblockTurnDialog = function (a) {
-	return {$: 20, a: a};
+	return {$: 21, a: a};
 };
 var $elm$core$List$filter = F2(
 	function (isGood, list) {
@@ -9278,14 +9339,14 @@ var $author$project$Api$TurnFailure$blockingPlayers = function (failure) {
 	return A2(
 		$elm$core$List$filterMap,
 		function ($) {
-			return $.eO;
+			return $.eS;
 		},
 		A2(
 			$elm$core$List$filter,
 			function ($) {
-				return $.a4;
+				return $.a5;
 			},
-			failure.a2));
+			failure.a3));
 };
 var $elm$core$Set$Set_elm_builtin = $elm$core$Basics$identity;
 var $elm$core$Set$empty = $elm$core$Dict$empty;
@@ -9300,11 +9361,11 @@ var $elm$core$Set$fromList = function (list) {
 var $author$project$Model$emptyUnblockTurnForm = F2(
 	function (sessionId, failure) {
 		return {
-			bj: $elm$core$Set$fromList(
+			bl: $elm$core$Set$fromList(
 				$author$project$Api$TurnFailure$blockingPlayers(failure)),
-			dI: $elm$core$Maybe$Nothing,
-			bo: failure,
-			fg: sessionId,
+			dN: $elm$core$Maybe$Nothing,
+			bq: failure,
+			fk: sessionId,
 			e: false
 		};
 	});
@@ -9328,14 +9389,14 @@ var $elm$json$Json$Encode$object = function (pairs) {
 var $elm$json$Json$Encode$string = _Json_wrap;
 var $author$project$Update$Admin$handleAddBotResult = F3(
 	function (model, serverUrl, result) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 18)) {
 			var form = _v0.a.a;
 			if (!result.$) {
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{bi: $elm$core$Maybe$Nothing}),
+						{bk: $elm$core$Maybe$Nothing}),
 					$author$project$Ports$getSession(
 						$elm$json$Json$Encode$object(
 							_List_fromArray(
@@ -9345,7 +9406,7 @@ var $author$project$Update$Admin$handleAddBotResult = F3(
 									$elm$json$Json$Encode$string(serverUrl)),
 									_Utils_Tuple2(
 									'sessionId',
-									$elm$json$Json$Encode$string(form.fg))
+									$elm$json$Json$Encode$string(form.fk))
 								]))));
 			} else {
 				var err = result.a;
@@ -9353,12 +9414,12 @@ var $author$project$Update$Admin$handleAddBotResult = F3(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$AddBotDialog(
 									_Utils_update(
 										form,
 										{
-											dI: $elm$core$Maybe$Just(err),
+											dN: $elm$core$Maybe$Just(err),
 											e: false
 										})))
 						}),
@@ -9382,12 +9443,12 @@ var $author$project$Ports$getUserProfiles = _Platform_outgoingPort('getUserProfi
 var $elm$core$Basics$neq = _Utils_notEqual;
 var $author$project$Update$Admin$handleApproveRegistrationResult = F3(
 	function (model, serverUrl, result) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 14)) {
 			var state = _v0.a.a;
 			if (!result.$) {
 				var nickname = function () {
-					var _v3 = state.b9;
+					var _v3 = state.cc;
 					if (_v3.$ === 3) {
 						var n = _v3.b;
 						return n;
@@ -9396,7 +9457,7 @@ var $author$project$Update$Admin$handleApproveRegistrationResult = F3(
 					}
 				}();
 				var approvedUserId = function () {
-					var _v2 = state.b9;
+					var _v2 = state.cc;
 					if (_v2.$ === 3) {
 						var uid = _v2.a;
 						return uid;
@@ -9407,27 +9468,27 @@ var $author$project$Update$Admin$handleApproveRegistrationResult = F3(
 				var updatedPending = A2(
 					$elm$core$List$filter,
 					function (u) {
-						return !_Utils_eq(u.d4, approvedUserId);
+						return !_Utils_eq(u.d9, approvedUserId);
 					},
-					state.cb);
+					state.ce);
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UsersListDialog(
 									_Utils_update(
 										state,
 										{
-											b9: $author$project$Model$ApproveComplete(nickname),
-											cb: updatedPending
+											cc: $author$project$Model$ApproveComplete(nickname),
+											ce: updatedPending
 										})))
 						}),
 					$author$project$Ports$getUserProfiles(serverUrl));
 			} else {
 				var err = result.a;
 				var nickname = function () {
-					var _v4 = state.b9;
+					var _v4 = state.cc;
 					if (_v4.$ === 3) {
 						var n = _v4.b;
 						return n;
@@ -9439,12 +9500,12 @@ var $author$project$Update$Admin$handleApproveRegistrationResult = F3(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UsersListDialog(
 									_Utils_update(
 										state,
 										{
-											b9: A2($author$project$Model$ApproveError, nickname, err)
+											cc: A2($author$project$Model$ApproveError, nickname, err)
 										})))
 						}),
 					$elm$core$Platform$Cmd$none);
@@ -9455,18 +9516,18 @@ var $author$project$Update$Admin$handleApproveRegistrationResult = F3(
 	});
 var $author$project$Model$NoPendingAction = {$: 0};
 var $author$project$Update$Admin$handleCancelApproveRegistration = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 14)) {
 		var state = _v0.a.a;
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$UsersListDialog(
 							_Utils_update(
 								state,
-								{b9: $author$project$Model$NoPendingAction})))
+								{cc: $author$project$Model$NoPendingAction})))
 				}),
 			$elm$core$Platform$Cmd$none);
 	} else {
@@ -9477,23 +9538,23 @@ var $author$project$Update$Admin$handleCancelChangeApikey = function (model) {
 	return _Utils_Tuple2(
 		_Utils_update(
 			model,
-			{bi: $elm$core$Maybe$Nothing}),
+			{bk: $elm$core$Maybe$Nothing}),
 		$elm$core$Platform$Cmd$none);
 };
 var $author$project$Model$NoDelete = {$: 0};
 var $author$project$Update$Admin$handleCancelDeleteUser = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 14)) {
 		var state = _v0.a.a;
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$UsersListDialog(
 							_Utils_update(
 								state,
-								{bg: $author$project$Model$NoDelete})))
+								{bi: $author$project$Model$NoDelete})))
 				}),
 			$elm$core$Platform$Cmd$none);
 	} else {
@@ -9501,18 +9562,18 @@ var $author$project$Update$Admin$handleCancelDeleteUser = function (model) {
 	}
 };
 var $author$project$Update$Admin$handleCancelRejectRegistration = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 14)) {
 		var state = _v0.a.a;
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$UsersListDialog(
 							_Utils_update(
 								state,
-								{b9: $author$project$Model$NoPendingAction})))
+								{cc: $author$project$Model$NoPendingAction})))
 				}),
 			$elm$core$Platform$Cmd$none);
 	} else {
@@ -9521,18 +9582,18 @@ var $author$project$Update$Admin$handleCancelRejectRegistration = function (mode
 };
 var $author$project$Model$NoReset = {$: 0};
 var $author$project$Update$Admin$handleCancelResetApikey = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 14)) {
 		var state = _v0.a.a;
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$UsersListDialog(
 							_Utils_update(
 								state,
-								{cs: $author$project$Model$NoReset})))
+								{cv: $author$project$Model$NoReset})))
 				}),
 			$elm$core$Platform$Cmd$none);
 	} else {
@@ -9547,7 +9608,7 @@ var $author$project$Model$ChangeComplete = function (a) {
 };
 var $author$project$Update$Admin$handleChangeApikeyResult = F2(
 	function (model, result) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 16)) {
 			if (!result.$) {
 				var newApikey = result.a;
@@ -9555,7 +9616,7 @@ var $author$project$Update$Admin$handleChangeApikeyResult = F2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$ChangeApikeyDialog(
 									$author$project$Model$ChangeComplete(newApikey)))
 						}),
@@ -9566,8 +9627,8 @@ var $author$project$Update$Admin$handleChangeApikeyResult = F2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Nothing,
-							dI: $elm$core$Maybe$Just(err)
+							bk: $elm$core$Maybe$Nothing,
+							dN: $elm$core$Maybe$Just(err)
 						}),
 					$elm$core$Platform$Cmd$none);
 			}
@@ -9576,18 +9637,18 @@ var $author$project$Update$Admin$handleChangeApikeyResult = F2(
 		}
 	});
 var $author$project$Update$Admin$handleCloseRegistrationMessage = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 14)) {
 		var state = _v0.a.a;
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$UsersListDialog(
 							_Utils_update(
 								state,
-								{b9: $author$project$Model$NoPendingAction})))
+								{cc: $author$project$Model$NoPendingAction})))
 				}),
 			$elm$core$Platform$Cmd$none);
 	} else {
@@ -9600,19 +9661,19 @@ var $author$project$Model$ConfirmingApprove = F2(
 	});
 var $author$project$Update$Admin$handleConfirmApproveRegistration = F3(
 	function (model, userId, nickname) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 14)) {
 			var state = _v0.a.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UsersListDialog(
 								_Utils_update(
 									state,
 									{
-										b9: A2($author$project$Model$ConfirmingApprove, userId, nickname)
+										cc: A2($author$project$Model$ConfirmingApprove, userId, nickname)
 									})))
 					}),
 				$elm$core$Platform$Cmd$none);
@@ -9626,19 +9687,19 @@ var $author$project$Model$ConfirmingDelete = F2(
 	});
 var $author$project$Update$Admin$handleConfirmDeleteUser = F3(
 	function (model, userId, nickname) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 14)) {
 			var state = _v0.a.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UsersListDialog(
 								_Utils_update(
 									state,
 									{
-										bg: A2($author$project$Model$ConfirmingDelete, userId, nickname)
+										bi: A2($author$project$Model$ConfirmingDelete, userId, nickname)
 									})))
 					}),
 				$elm$core$Platform$Cmd$none);
@@ -9652,19 +9713,19 @@ var $author$project$Model$ConfirmingReject = F2(
 	});
 var $author$project$Update$Admin$handleConfirmRejectRegistration = F3(
 	function (model, userId, nickname) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 14)) {
 			var state = _v0.a.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UsersListDialog(
 								_Utils_update(
 									state,
 									{
-										b9: A2($author$project$Model$ConfirmingReject, userId, nickname)
+										cc: A2($author$project$Model$ConfirmingReject, userId, nickname)
 									})))
 					}),
 				$elm$core$Platform$Cmd$none);
@@ -9706,7 +9767,7 @@ var $elm$core$Maybe$withDefault = F2(
 	});
 var $author$project$Update$Admin$handleConfirmResetApikey = F2(
 	function (model, userId) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 14)) {
 			var state = _v0.a.a;
 			var nickname = A2(
@@ -9715,25 +9776,25 @@ var $author$project$Update$Admin$handleConfirmResetApikey = F2(
 				A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.ex;
+						return $.b$;
 					},
 					$elm$core$List$head(
 						A2(
 							$elm$core$List$filter,
 							function (u) {
-								return _Utils_eq(u.d4, userId);
+								return _Utils_eq(u.d9, userId);
 							},
-							state.c4))));
+							state.c8))));
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UsersListDialog(
 								_Utils_update(
 									state,
 									{
-										cs: A2($author$project$Model$ConfirmingReset, userId, nickname)
+										cv: A2($author$project$Model$ConfirmingReset, userId, nickname)
 									})))
 					}),
 				$elm$core$Platform$Cmd$none);
@@ -9760,22 +9821,22 @@ var $author$project$Model$CreateUserDialog = function (a) {
 };
 var $author$project$Update$Admin$handleCreateUserResult = F3(
 	function (model, serverUrl, result) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 15)) {
 			var form = _v0.a.a;
 			if (!result.$) {
 				var user = result.a;
-				var createdProfile = {dF: user.dF, d4: user.d4, ed: false, bS: $elm$core$Maybe$Nothing, ex: user.ex, aT: 0};
+				var createdProfile = {dK: user.dK, d9: user.d9, ei: false, bU: $elm$core$Maybe$Nothing, b$: user.b$, aT: 0};
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$CreateUserDialog(
 									_Utils_update(
 										form,
 										{
-											bc: $elm$core$Maybe$Just(createdProfile),
+											bd: $elm$core$Maybe$Just(createdProfile),
 											e: false
 										})))
 						}),
@@ -9786,12 +9847,12 @@ var $author$project$Update$Admin$handleCreateUserResult = F3(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$CreateUserDialog(
 									_Utils_update(
 										form,
 										{
-											dI: $elm$core$Maybe$Just(err),
+											dN: $elm$core$Maybe$Just(err),
 											e: false
 										})))
 						}),
@@ -9807,12 +9868,12 @@ var $author$project$Model$DeleteError = F2(
 	});
 var $author$project$Update$Admin$handleDeleteUserResult = F3(
 	function (model, serverUrl, result) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 14)) {
 			var state = _v0.a.a;
 			if (!result.$) {
 				var deletedUserId = function () {
-					var _v2 = state.bg;
+					var _v2 = state.bi;
 					if (_v2.$ === 2) {
 						var uid = _v2.a;
 						return uid;
@@ -9823,24 +9884,24 @@ var $author$project$Update$Admin$handleDeleteUserResult = F3(
 				var updatedUsers = A2(
 					$elm$core$List$filter,
 					function (u) {
-						return !_Utils_eq(u.d4, deletedUserId);
+						return !_Utils_eq(u.d9, deletedUserId);
 					},
-					state.c4);
+					state.c8);
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UsersListDialog(
 									_Utils_update(
 										state,
-										{bg: $author$project$Model$NoDelete, c4: updatedUsers})))
+										{bi: $author$project$Model$NoDelete, c8: updatedUsers})))
 						}),
 					$author$project$Ports$getUserProfiles(serverUrl));
 			} else {
 				var err = result.a;
 				var nickname = function () {
-					var _v3 = state.bg;
+					var _v3 = state.bi;
 					if (_v3.$ === 2) {
 						var n = _v3.b;
 						return n;
@@ -9852,12 +9913,12 @@ var $author$project$Update$Admin$handleDeleteUserResult = F3(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UsersListDialog(
 									_Utils_update(
 										state,
 										{
-											bg: A2($author$project$Model$DeleteError, nickname, err)
+											bi: A2($author$project$Model$DeleteError, nickname, err)
 										})))
 						}),
 					$elm$core$Platform$Cmd$none);
@@ -9876,7 +9937,7 @@ var $author$project$Update$Admin$handleGotApiKey = F2(
 				_Utils_update(
 					model,
 					{
-						c1: $elm$core$Maybe$Just('API key copied to clipboard')
+						c5: $elm$core$Maybe$Just('API key copied to clipboard')
 					}),
 				$elm$core$Platform$Cmd$batch(
 					_List_fromArray(
@@ -9895,13 +9956,13 @@ var $author$project$Update$Admin$handleGotApiKey = F2(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
 	});
 var $author$project$Model$Disconnected = {$: 0};
-var $author$project$Model$emptyServerData = {a1: false, an: $author$project$Model$Disconnected, bp: $elm$core$Maybe$Nothing, bq: false, bJ: _List_Nil, bP: $elm$core$Maybe$Nothing, bQ: $elm$core$Maybe$Nothing, b2: $elm$core$Dict$empty, ca: 0, cm: _List_Nil, cE: _List_Nil, cJ: $elm$core$Dict$empty, cK: $elm$core$Dict$empty, cL: $elm$core$Dict$empty, cM: $elm$core$Dict$empty, cN: $elm$core$Dict$empty, cO: $elm$core$Dict$empty, cP: $elm$core$Dict$empty, cQ: _List_Nil, c3: _List_Nil};
+var $author$project$Model$emptyServerData = {a2: false, an: $author$project$Model$Disconnected, br: $elm$core$Maybe$Nothing, bs: false, bL: _List_Nil, bR: $elm$core$Maybe$Nothing, bS: $elm$core$Maybe$Nothing, b5: $elm$core$Dict$empty, cd: 0, cp: _List_Nil, cH: _List_Nil, cL: $elm$core$Dict$empty, cN: $elm$core$Dict$empty, cO: $elm$core$Dict$empty, cP: $elm$core$Dict$empty, cQ: $elm$core$Dict$empty, cR: $elm$core$Dict$empty, cS: $elm$core$Dict$empty, cT: $elm$core$Dict$empty, cU: _List_Nil, c7: _List_Nil};
 var $author$project$Model$getServerData = F2(
 	function (serverUrl, data) {
 		return A2(
@@ -9929,25 +9990,25 @@ var $author$project$Update$Admin$handleGotPendingRegistrations = F3(
 					return _Utils_update(
 						sd,
 						{
-							ca: $elm$core$List$length(pendingList)
+							cd: $elm$core$List$length(pendingList)
 						});
 				},
 				model.aQ);
 			var pendingProfiles = A2(
 				$elm$core$List$map,
 				function (p) {
-					return {dF: p.dF, d4: p.d4, ed: false, bS: p.bS, ex: p.ex, aT: 0};
+					return {dK: p.dK, d9: p.d9, ei: false, bU: p.bU, b$: p.b$, aT: 0};
 				},
 				pendingList);
 			var updatedDialog = function () {
-				var _v1 = model.bi;
+				var _v1 = model.bk;
 				if ((!_v1.$) && (_v1.a.$ === 14)) {
 					var state = _v1.a.a;
 					return $elm$core$Maybe$Just(
 						$author$project$Model$UsersListDialog(
 							_Utils_update(
 								state,
-								{cb: pendingProfiles})));
+								{ce: pendingProfiles})));
 				} else {
 					var other = _v1;
 					return other;
@@ -9956,7 +10017,7 @@ var $author$project$Update$Admin$handleGotPendingRegistrations = F3(
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
-					{bi: updatedDialog, aQ: updatedServerData}),
+					{bk: updatedDialog, aQ: updatedServerData}),
 				$elm$core$Platform$Cmd$none);
 		} else {
 			return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
@@ -10343,7 +10404,7 @@ var $author$project$Update$Admin$handleGotPlayerControl = F4(
 				return _Utils_update(
 					serverData,
 					{
-						cL: A3($elm$core$Dict$insert, sessionId, controlList, serverData.cL)
+						cP: A3($elm$core$Dict$insert, sessionId, controlList, serverData.cP)
 					});
 			};
 			return _Utils_Tuple2(
@@ -10373,13 +10434,13 @@ var $author$project$Update$Helpers$setTurnFailure = F4(
 						return _Utils_update(
 							sd,
 							{
-								cO: A3(
+								cS: A3(
 									$elm$core$Dict$update,
 									sessionId,
 									function (_v0) {
 										return maybeFailure;
 									},
-									sd.cO)
+									sd.cS)
 							});
 					},
 					model.aQ)
@@ -10400,13 +10461,13 @@ var $author$project$Update$Admin$handleHideUserMenu = function (model) {
 	return _Utils_Tuple2(
 		_Utils_update(
 			model,
-			{cR: false}),
+			{cV: false}),
 		$elm$core$Platform$Cmd$none);
 };
 var $author$project$Api$BotRace$Random = 0;
 var $author$project$Api$BotLevel$Standard = 2;
 var $author$project$Model$emptyAddBotForm = function (sessionId) {
-	return {dI: $elm$core$Maybe$Nothing, cy: 2, cz: 0, fg: sessionId, e: false};
+	return {dN: $elm$core$Maybe$Nothing, cB: 2, cC: 0, fk: sessionId, e: false};
 };
 var $author$project$Update$Admin$handleOpenAddBotDialog = F2(
 	function (model, sessionId) {
@@ -10414,7 +10475,7 @@ var $author$project$Update$Admin$handleOpenAddBotDialog = F2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$AddBotDialog(
 							$author$project$Model$emptyAddBotForm(sessionId)))
 				}),
@@ -10426,19 +10487,19 @@ var $author$project$Update$Admin$handleOpenChangeApikeyDialog = function (model)
 		_Utils_update(
 			model,
 			{
-				bi: $elm$core$Maybe$Just(
+				bk: $elm$core$Maybe$Just(
 					$author$project$Model$ChangeApikeyDialog($author$project$Model$ConfirmingChange)),
-				cR: false
+				cV: false
 			}),
 		$elm$core$Platform$Cmd$none);
 };
-var $author$project$Model$emptyCreateUserForm = {bc: $elm$core$Maybe$Nothing, dF: '', dI: $elm$core$Maybe$Nothing, ex: '', e: false};
+var $author$project$Model$emptyCreateUserForm = {bd: $elm$core$Maybe$Nothing, dK: '', dN: $elm$core$Maybe$Nothing, b$: '', e: false};
 var $author$project$Update$Admin$handleOpenCreateUserDialog = function (model) {
 	return _Utils_Tuple2(
 		_Utils_update(
 			model,
 			{
-				bi: $elm$core$Maybe$Just(
+				bk: $elm$core$Maybe$Just(
 					$author$project$Model$CreateUserDialog($author$project$Model$emptyCreateUserForm))
 			}),
 		$elm$core$Platform$Cmd$none);
@@ -10466,7 +10527,7 @@ var $author$project$Model$SwitchToAIDialog = function (a) {
 var $author$project$Api$AIType$HE = 0;
 var $author$project$Model$emptySwitchToAIForm = F3(
 	function (sessionId, playerOrder, nickname) {
-		return {dI: $elm$core$Maybe$Nothing, ex: nickname, eO: playerOrder, cx: 0, fg: sessionId, e: false};
+		return {dN: $elm$core$Maybe$Nothing, b$: nickname, eS: playerOrder, cA: 0, fk: sessionId, e: false};
 	});
 var $author$project$Update$Admin$handleOpenSwitchToAIDialog = F4(
 	function (model, sessionId, playerOrder, nickname) {
@@ -10474,7 +10535,7 @@ var $author$project$Update$Admin$handleOpenSwitchToAIDialog = F4(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$SwitchToAIDialog(
 							A3($author$project$Model$emptySwitchToAIForm, sessionId, playerOrder, nickname)))
 				}),
@@ -10485,13 +10546,13 @@ var $author$project$Model$emptyUsersListState = F2(
 	function (currentUserId, users) {
 		return {
 			aY: 0,
-			bd: currentUserId,
-			bg: $author$project$Model$NoDelete,
-			br: '',
-			b9: $author$project$Model$NoPendingAction,
-			cb: _List_Nil,
-			cs: $author$project$Model$NoReset,
-			c4: A2(
+			be: currentUserId,
+			bi: $author$project$Model$NoDelete,
+			bt: '',
+			cc: $author$project$Model$NoPendingAction,
+			ce: _List_Nil,
+			cv: $author$project$Model$NoReset,
+			c8: A2(
 				$elm$core$List$filter,
 				function (u) {
 					return !(!u.aT);
@@ -10509,7 +10570,7 @@ var $author$project$Update$Admin$handleOpenUsersListDialog = function (model) {
 			var _v1 = serverData.an;
 			if (_v1.$ === 2) {
 				var info = _v1.a;
-				return info.fK;
+				return info.fO;
 			} else {
 				return '';
 			}
@@ -10518,9 +10579,9 @@ var $author$project$Update$Admin$handleOpenUsersListDialog = function (model) {
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$UsersListDialog(
-							A2($author$project$Model$emptyUsersListState, currentUserId, serverData.c3)))
+							A2($author$project$Model$emptyUsersListState, currentUserId, serverData.c7)))
 				}),
 			$elm$core$Platform$Cmd$batch(
 				_List_fromArray(
@@ -10538,12 +10599,12 @@ var $author$project$Model$RejectError = F2(
 	});
 var $author$project$Update$Admin$handleRejectRegistrationResult = F2(
 	function (model, result) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 14)) {
 			var state = _v0.a.a;
 			if (!result.$) {
 				var rejectedUserId = function () {
-					var _v2 = state.b9;
+					var _v2 = state.cc;
 					if (_v2.$ === 7) {
 						var uid = _v2.a;
 						return uid;
@@ -10554,24 +10615,24 @@ var $author$project$Update$Admin$handleRejectRegistrationResult = F2(
 				var updatedPending = A2(
 					$elm$core$List$filter,
 					function (u) {
-						return !_Utils_eq(u.d4, rejectedUserId);
+						return !_Utils_eq(u.d9, rejectedUserId);
 					},
-					state.cb);
+					state.ce);
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UsersListDialog(
 									_Utils_update(
 										state,
-										{b9: $author$project$Model$NoPendingAction, cb: updatedPending})))
+										{cc: $author$project$Model$NoPendingAction, ce: updatedPending})))
 						}),
 					$elm$core$Platform$Cmd$none);
 			} else {
 				var err = result.a;
 				var nickname = function () {
-					var _v3 = state.b9;
+					var _v3 = state.cc;
 					if (_v3.$ === 7) {
 						var n = _v3.b;
 						return n;
@@ -10583,12 +10644,12 @@ var $author$project$Update$Admin$handleRejectRegistrationResult = F2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UsersListDialog(
 									_Utils_update(
 										state,
 										{
-											b9: A2($author$project$Model$RejectError, nickname, err)
+											cc: A2($author$project$Model$RejectError, nickname, err)
 										})))
 						}),
 					$elm$core$Platform$Cmd$none);
@@ -10636,7 +10697,7 @@ var $author$project$Update$Admin$handleRemoveBotResult = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -10647,13 +10708,13 @@ var $author$project$Model$ResetComplete = F2(
 	});
 var $author$project$Update$Admin$handleResetApikeyResult = F2(
 	function (model, result) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 14)) {
 			var state = _v0.a.a;
 			if (!result.$) {
 				var newApikey = result.a;
 				var nickname = function () {
-					var _v2 = state.cs;
+					var _v2 = state.cv;
 					switch (_v2.$) {
 						case 2:
 							var n = _v2.b;
@@ -10669,12 +10730,12 @@ var $author$project$Update$Admin$handleResetApikeyResult = F2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UsersListDialog(
 									_Utils_update(
 										state,
 										{
-											cs: A2($author$project$Model$ResetComplete, nickname, newApikey)
+											cv: A2($author$project$Model$ResetComplete, nickname, newApikey)
 										})))
 						}),
 					$elm$core$Platform$Cmd$none);
@@ -10684,12 +10745,12 @@ var $author$project$Update$Admin$handleResetApikeyResult = F2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UsersListDialog(
 									_Utils_update(
 										state,
-										{cs: $author$project$Model$NoReset}))),
-							dI: $elm$core$Maybe$Just(err)
+										{cv: $author$project$Model$NoReset}))),
+							dN: $elm$core$Maybe$Just(err)
 						}),
 					$elm$core$Platform$Cmd$none);
 			}
@@ -10699,18 +10760,18 @@ var $author$project$Update$Admin$handleResetApikeyResult = F2(
 	});
 var $author$project$Update$Admin$handleSelectAIType = F2(
 	function (model, aiType) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 19)) {
 			var form = _v0.a.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$SwitchToAIDialog(
 								_Utils_update(
 									form,
-									{cx: aiType})))
+									{cA: aiType})))
 					}),
 				$elm$core$Platform$Cmd$none);
 		} else {
@@ -10719,18 +10780,18 @@ var $author$project$Update$Admin$handleSelectAIType = F2(
 	});
 var $author$project$Update$Admin$handleSelectBotLevel = F2(
 	function (model, level) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 18)) {
 			var form = _v0.a.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$AddBotDialog(
 								_Utils_update(
 									form,
-									{cy: level})))
+									{cB: level})))
 					}),
 				$elm$core$Platform$Cmd$none);
 		} else {
@@ -10739,18 +10800,18 @@ var $author$project$Update$Admin$handleSelectBotLevel = F2(
 	});
 var $author$project$Update$Admin$handleSelectBotRace = F2(
 	function (model, race) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 18)) {
 			var form = _v0.a.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$AddBotDialog(
 								_Utils_update(
 									form,
-									{cz: race})))
+									{cC: race})))
 					}),
 				$elm$core$Platform$Cmd$none);
 		} else {
@@ -10792,7 +10853,7 @@ var $author$project$Api$BotRace$toInt = function (race) {
 	}
 };
 var $author$project$Update$Admin$handleSubmitAddBot = function (model) {
-	var _v0 = _Utils_Tuple2(model.bi, model.aP);
+	var _v0 = _Utils_Tuple2(model.bk, model.aP);
 	if (((!_v0.a.$) && (_v0.a.a.$ === 18)) && (!_v0.b.$)) {
 		var form = _v0.a.a.a;
 		var serverUrl = _v0.b.a;
@@ -10800,11 +10861,11 @@ var $author$project$Update$Admin$handleSubmitAddBot = function (model) {
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$AddBotDialog(
 							_Utils_update(
 								form,
-								{dI: $elm$core$Maybe$Nothing, e: true})))
+								{dN: $elm$core$Maybe$Nothing, e: true})))
 				}),
 			$author$project$Ports$addBotPlayer(
 				$elm$json$Json$Encode$object(
@@ -10815,16 +10876,16 @@ var $author$project$Update$Admin$handleSubmitAddBot = function (model) {
 							$elm$json$Json$Encode$string(serverUrl)),
 							_Utils_Tuple2(
 							'sessionId',
-							$elm$json$Json$Encode$string(form.fg)),
+							$elm$json$Json$Encode$string(form.fk)),
 							_Utils_Tuple2(
 							'raceId',
 							$elm$json$Json$Encode$string(
 								$elm$core$String$fromInt(
-									$author$project$Api$BotRace$toInt(form.cz)))),
+									$author$project$Api$BotRace$toInt(form.cC)))),
 							_Utils_Tuple2(
 							'botLevel',
 							$elm$json$Json$Encode$int(
-								$author$project$Api$BotLevel$toInt(form.cy)))
+								$author$project$Api$BotLevel$toInt(form.cB)))
 						]))));
 	} else {
 		return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
@@ -10850,7 +10911,7 @@ var $author$project$Api$Encode$approveRegistration = F2(
 var $author$project$Ports$approveRegistration = _Platform_outgoingPort('approveRegistration', $elm$core$Basics$identity);
 var $author$project$Update$Admin$handleSubmitApproveRegistration = F2(
 	function (model, userId) {
-		var _v0 = _Utils_Tuple2(model.aP, model.bi);
+		var _v0 = _Utils_Tuple2(model.aP, model.bk);
 		if (((!_v0.a.$) && (!_v0.b.$)) && (_v0.b.a.$ === 14)) {
 			var serverUrl = _v0.a.a;
 			var state = _v0.b.a.a;
@@ -10860,25 +10921,25 @@ var $author$project$Update$Admin$handleSubmitApproveRegistration = F2(
 				A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.ex;
+						return $.b$;
 					},
 					$elm$core$List$head(
 						A2(
 							$elm$core$List$filter,
 							function (u) {
-								return _Utils_eq(u.d4, userId);
+								return _Utils_eq(u.d9, userId);
 							},
-							state.cb))));
+							state.ce))));
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UsersListDialog(
 								_Utils_update(
 									state,
 									{
-										b9: A2($author$project$Model$ApprovingUser, userId, nickname)
+										cc: A2($author$project$Model$ApprovingUser, userId, nickname)
 									})))
 					}),
 				$author$project$Ports$approveRegistration(
@@ -10897,7 +10958,7 @@ var $author$project$Update$Admin$handleSubmitChangeApikey = function (model) {
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$ChangeApikeyDialog($author$project$Model$ChangingApikey))
 				}),
 			$author$project$Ports$changeMyApikey(serverUrl));
@@ -10923,34 +10984,34 @@ var $author$project$Api$Encode$createUser = F3(
 	});
 var $author$project$Ports$createUser = _Platform_outgoingPort('createUser', $elm$core$Basics$identity);
 var $author$project$Update$Admin$handleSubmitCreateUser = function (model) {
-	var _v0 = _Utils_Tuple2(model.bi, model.aP);
+	var _v0 = _Utils_Tuple2(model.bk, model.aP);
 	if (((!_v0.a.$) && (_v0.a.a.$ === 15)) && (!_v0.b.$)) {
 		var form = _v0.a.a.a;
 		var serverUrl = _v0.b.a;
-		return ($elm$core$String$isEmpty(form.ex) || $elm$core$String$isEmpty(form.dF)) ? _Utils_Tuple2(
+		return ($elm$core$String$isEmpty(form.b$) || $elm$core$String$isEmpty(form.dK)) ? _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$CreateUserDialog(
 							_Utils_update(
 								form,
 								{
-									dI: $elm$core$Maybe$Just('Nickname and email are required')
+									dN: $elm$core$Maybe$Just('Nickname and email are required')
 								})))
 				}),
 			$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$CreateUserDialog(
 							_Utils_update(
 								form,
-								{dI: $elm$core$Maybe$Nothing, e: true})))
+								{dN: $elm$core$Maybe$Nothing, e: true})))
 				}),
 			$author$project$Ports$createUser(
-				A3($author$project$Api$Encode$createUser, serverUrl, form.ex, form.dF)));
+				A3($author$project$Api$Encode$createUser, serverUrl, form.b$, form.dK)));
 	} else {
 		return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 	}
@@ -10975,7 +11036,7 @@ var $author$project$Api$Encode$deleteUser = F2(
 var $author$project$Ports$deleteUser = _Platform_outgoingPort('deleteUser', $elm$core$Basics$identity);
 var $author$project$Update$Admin$handleSubmitDeleteUser = F2(
 	function (model, userId) {
-		var _v0 = _Utils_Tuple2(model.aP, model.bi);
+		var _v0 = _Utils_Tuple2(model.aP, model.bk);
 		if (((!_v0.a.$) && (!_v0.b.$)) && (_v0.b.a.$ === 14)) {
 			var serverUrl = _v0.a.a;
 			var state = _v0.b.a.a;
@@ -10985,25 +11046,25 @@ var $author$project$Update$Admin$handleSubmitDeleteUser = F2(
 				A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.ex;
+						return $.b$;
 					},
 					$elm$core$List$head(
 						A2(
 							$elm$core$List$filter,
 							function (u) {
-								return _Utils_eq(u.d4, userId);
+								return _Utils_eq(u.d9, userId);
 							},
-							state.c4))));
+							state.c8))));
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UsersListDialog(
 								_Utils_update(
 									state,
 									{
-										bg: A2($author$project$Model$DeletingUser, userId, nickname)
+										bi: A2($author$project$Model$DeletingUser, userId, nickname)
 									})))
 					}),
 				$author$project$Ports$deleteUser(
@@ -11032,7 +11093,7 @@ var $author$project$Api$Encode$rejectRegistration = F2(
 var $author$project$Ports$rejectRegistration = _Platform_outgoingPort('rejectRegistration', $elm$core$Basics$identity);
 var $author$project$Update$Admin$handleSubmitRejectRegistration = F2(
 	function (model, userId) {
-		var _v0 = _Utils_Tuple2(model.aP, model.bi);
+		var _v0 = _Utils_Tuple2(model.aP, model.bk);
 		if (((!_v0.a.$) && (!_v0.b.$)) && (_v0.b.a.$ === 14)) {
 			var serverUrl = _v0.a.a;
 			var state = _v0.b.a.a;
@@ -11042,25 +11103,25 @@ var $author$project$Update$Admin$handleSubmitRejectRegistration = F2(
 				A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.ex;
+						return $.b$;
 					},
 					$elm$core$List$head(
 						A2(
 							$elm$core$List$filter,
 							function (u) {
-								return _Utils_eq(u.d4, userId);
+								return _Utils_eq(u.d9, userId);
 							},
-							state.cb))));
+							state.ce))));
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UsersListDialog(
 								_Utils_update(
 									state,
 									{
-										b9: A2($author$project$Model$RejectingUser, userId, nickname)
+										cc: A2($author$project$Model$RejectingUser, userId, nickname)
 									})))
 					}),
 				$author$project$Ports$rejectRegistration(
@@ -11076,7 +11137,7 @@ var $author$project$Model$ResettingApikey = F2(
 var $author$project$Ports$resetUserApikey = _Platform_outgoingPort('resetUserApikey', $elm$core$Basics$identity);
 var $author$project$Update$Admin$handleSubmitResetApikey = F2(
 	function (model, userId) {
-		var _v0 = _Utils_Tuple2(model.bi, model.aP);
+		var _v0 = _Utils_Tuple2(model.bk, model.aP);
 		if (((!_v0.a.$) && (_v0.a.a.$ === 14)) && (!_v0.b.$)) {
 			var state = _v0.a.a.a;
 			var serverUrl = _v0.b.a;
@@ -11086,25 +11147,25 @@ var $author$project$Update$Admin$handleSubmitResetApikey = F2(
 				A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.ex;
+						return $.b$;
 					},
 					$elm$core$List$head(
 						A2(
 							$elm$core$List$filter,
 							function (u) {
-								return _Utils_eq(u.d4, userId);
+								return _Utils_eq(u.d9, userId);
 							},
-							state.c4))));
+							state.c8))));
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UsersListDialog(
 								_Utils_update(
 									state,
 									{
-										cs: A2($author$project$Model$ResettingApikey, userId, nickname)
+										cv: A2($author$project$Model$ResettingApikey, userId, nickname)
 									})))
 					}),
 				$author$project$Ports$resetUserApikey(
@@ -11140,7 +11201,7 @@ var $author$project$Api$AIType$toString = function (aiType) {
 	}
 };
 var $author$project$Update$Admin$handleSubmitSwitchToAI = function (model) {
-	var _v0 = _Utils_Tuple2(model.aP, model.bi);
+	var _v0 = _Utils_Tuple2(model.aP, model.bk);
 	if (((!_v0.a.$) && (!_v0.b.$)) && (_v0.b.a.$ === 19)) {
 		var serverUrl = _v0.a.a;
 		var form = _v0.b.a.a;
@@ -11148,11 +11209,11 @@ var $author$project$Update$Admin$handleSubmitSwitchToAI = function (model) {
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$SwitchToAIDialog(
 							_Utils_update(
 								form,
-								{dI: $elm$core$Maybe$Nothing, e: true})))
+								{dN: $elm$core$Maybe$Nothing, e: true})))
 				}),
 			$author$project$Ports$switchPlayerToAI(
 				$elm$json$Json$Encode$object(
@@ -11163,14 +11224,14 @@ var $author$project$Update$Admin$handleSubmitSwitchToAI = function (model) {
 							$elm$json$Json$Encode$string(serverUrl)),
 							_Utils_Tuple2(
 							'sessionId',
-							$elm$json$Json$Encode$string(form.fg)),
+							$elm$json$Json$Encode$string(form.fk)),
 							_Utils_Tuple2(
 							'playerOrder',
-							$elm$json$Json$Encode$int(form.eO)),
+							$elm$json$Json$Encode$int(form.eS)),
 							_Utils_Tuple2(
 							'aiType',
 							$elm$json$Json$Encode$string(
-								$author$project$Api$AIType$toString(form.cx)))
+								$author$project$Api$AIType$toString(form.cA)))
 						]))));
 	} else {
 		return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
@@ -11206,27 +11267,27 @@ var $author$project$Api$Encode$unblockTurn = F4(
 	});
 var $author$project$Ports$unblockTurn = _Platform_outgoingPort('unblockTurn', $elm$core$Basics$identity);
 var $author$project$Update$Admin$handleSubmitUnblockTurn = function (model) {
-	var _v0 = _Utils_Tuple2(model.aP, model.bi);
-	if (((!_v0.a.$) && (!_v0.b.$)) && (_v0.b.a.$ === 20)) {
+	var _v0 = _Utils_Tuple2(model.aP, model.bk);
+	if (((!_v0.a.$) && (!_v0.b.$)) && (_v0.b.a.$ === 21)) {
 		var serverUrl = _v0.a.a;
 		var form = _v0.b.a.a;
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$UnblockTurnDialog(
 							_Utils_update(
 								form,
-								{dI: $elm$core$Maybe$Nothing, e: true})))
+								{dN: $elm$core$Maybe$Nothing, e: true})))
 				}),
 			$author$project$Ports$unblockTurn(
 				A4(
 					$author$project$Api$Encode$unblockTurn,
 					serverUrl,
-					form.fg,
-					form.bo.f9,
-					$elm$core$Set$toList(form.bj))));
+					form.fk,
+					form.bq.df,
+					$elm$core$Set$toList(form.bl))));
 	} else {
 		return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 	}
@@ -11235,15 +11296,15 @@ var $author$project$Ports$getPlayerControl = _Platform_outgoingPort('getPlayerCo
 var $author$project$Update$Admin$handleSwitchToAIResult = F3(
 	function (model, serverUrl, result) {
 		if (!result.$) {
-			var _v1 = model.bi;
+			var _v1 = model.bk;
 			if ((!_v1.$) && (_v1.a.$ === 19)) {
 				var form = _v1.a.a;
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Nothing,
-							c1: $elm$core$Maybe$Just('Player switched to AI control')
+							bk: $elm$core$Maybe$Nothing,
+							c5: $elm$core$Maybe$Just('Player switched to AI control')
 						}),
 					$elm$core$Platform$Cmd$batch(
 						_List_fromArray(
@@ -11257,7 +11318,7 @@ var $author$project$Update$Admin$handleSwitchToAIResult = F3(
 											$elm$json$Json$Encode$string(serverUrl)),
 											_Utils_Tuple2(
 											'sessionId',
-											$elm$json$Json$Encode$string(form.fg))
+											$elm$json$Json$Encode$string(form.fk))
 										]))),
 								A2(
 								$elm$core$Task$perform,
@@ -11271,19 +11332,19 @@ var $author$project$Update$Admin$handleSwitchToAIResult = F3(
 			}
 		} else {
 			var err = result.a;
-			var _v3 = model.bi;
+			var _v3 = model.bk;
 			if ((!_v3.$) && (_v3.a.$ === 19)) {
 				var form = _v3.a.a;
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$SwitchToAIDialog(
 									_Utils_update(
 										form,
 										{
-											dI: $elm$core$Maybe$Just(err),
+											dN: $elm$core$Maybe$Just(err),
 											e: false
 										})))
 						}),
@@ -11293,7 +11354,7 @@ var $author$project$Update$Admin$handleSwitchToAIResult = F3(
 					_Utils_update(
 						model,
 						{
-							dI: $elm$core$Maybe$Just(err)
+							dN: $elm$core$Maybe$Just(err)
 						}),
 					$elm$core$Platform$Cmd$none);
 			}
@@ -11328,14 +11389,14 @@ var $author$project$Update$Admin$handleSwitchToHuman = F3(
 var $author$project$Update$Admin$handleSwitchToHumanResult = F3(
 	function (model, serverUrl, result) {
 		if (!result.$) {
-			var _v1 = model.cB;
+			var _v1 = model.cE;
 			if (!_v1.$) {
 				var sessionId = _v1.a;
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
 						{
-							c1: $elm$core$Maybe$Just('Player switched to human control')
+							c5: $elm$core$Maybe$Just('Player switched to human control')
 						}),
 					$elm$core$Platform$Cmd$batch(
 						_List_fromArray(
@@ -11367,14 +11428,14 @@ var $author$project$Update$Admin$handleSwitchToHumanResult = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
 	});
 var $author$project$Model$PendingPane = 1;
 var $author$project$Update$Admin$handleSwitchUsersListPane = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 14)) {
 		var state = _v0.a.a;
 		var newPane = function () {
@@ -11399,7 +11460,7 @@ var $author$project$Update$Admin$handleSwitchUsersListPane = function (model) {
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$UsersListDialog(
 							_Utils_update(
 								state,
@@ -11431,19 +11492,19 @@ var $elm$core$Set$remove = F2(
 	});
 var $author$project$Update$Admin$handleToggleDiscardOrders = F2(
 	function (model, playerOrder) {
-		var _v0 = model.bi;
-		if ((!_v0.$) && (_v0.a.$ === 20)) {
+		var _v0 = model.bk;
+		if ((!_v0.$) && (_v0.a.$ === 21)) {
 			var form = _v0.a.a;
-			var discardOrders = A2($elm$core$Set$member, playerOrder, form.bj) ? A2($elm$core$Set$remove, playerOrder, form.bj) : A2($elm$core$Set$insert, playerOrder, form.bj);
+			var discardOrders = A2($elm$core$Set$member, playerOrder, form.bl) ? A2($elm$core$Set$remove, playerOrder, form.bl) : A2($elm$core$Set$insert, playerOrder, form.bl);
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UnblockTurnDialog(
 								_Utils_update(
 									form,
-									{bj: discardOrders})))
+									{bl: discardOrders})))
 					}),
 				$elm$core$Platform$Cmd$none);
 		} else {
@@ -11455,7 +11516,7 @@ var $author$project$Update$Admin$handleToggleUserMenu = function (model) {
 	return _Utils_Tuple2(
 		_Utils_update(
 			model,
-			{cR: !model.cR}),
+			{cV: !model.cV}),
 		$elm$core$Platform$Cmd$none);
 };
 var $elm$core$Dict$isEmpty = function (dict) {
@@ -11471,18 +11532,18 @@ var $elm$core$Set$isEmpty = function (_v0) {
 };
 var $author$project$Update$Admin$handleUnblockTurnResult = F3(
 	function (model, serverUrl, result) {
-		var _v0 = _Utils_Tuple2(result, model.bi);
+		var _v0 = _Utils_Tuple2(result, model.bk);
 		if (!_v0.a.$) {
-			if ((!_v0.b.$) && (_v0.b.a.$ === 20)) {
+			if ((!_v0.b.$) && (_v0.b.a.$ === 21)) {
 				var form = _v0.b.a.a;
-				var unblocked = A4($author$project$Update$Helpers$setTurnFailure, serverUrl, form.fg, $elm$core$Maybe$Nothing, model);
-				var message = $elm$core$Set$isEmpty(form.bj) ? 'The server is trying again' : 'Orders discarded, new ones can be submitted';
+				var unblocked = A4($author$project$Update$Helpers$setTurnFailure, serverUrl, form.fk, $elm$core$Maybe$Nothing, model);
+				var message = $elm$core$Set$isEmpty(form.bl) ? 'The server is trying again' : 'Orders discarded, new ones can be submitted';
 				return _Utils_Tuple2(
 					_Utils_update(
 						unblocked,
 						{
-							bi: $elm$core$Maybe$Nothing,
-							c1: $elm$core$Maybe$Just(message)
+							bk: $elm$core$Maybe$Nothing,
+							c5: $elm$core$Maybe$Just(message)
 						}),
 					A2(
 						$elm$core$Task$perform,
@@ -11494,19 +11555,19 @@ var $author$project$Update$Admin$handleUnblockTurnResult = F3(
 				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 			}
 		} else {
-			if ((!_v0.b.$) && (_v0.b.a.$ === 20)) {
+			if ((!_v0.b.$) && (_v0.b.a.$ === 21)) {
 				var err = _v0.a.a;
 				var form = _v0.b.a.a;
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UnblockTurnDialog(
 									_Utils_update(
 										form,
 										{
-											dI: $elm$core$Maybe$Just(err),
+											dN: $elm$core$Maybe$Just(err),
 											e: false
 										})))
 						}),
@@ -11517,7 +11578,7 @@ var $author$project$Update$Admin$handleUnblockTurnResult = F3(
 					_Utils_update(
 						model,
 						{
-							dI: $elm$core$Maybe$Just(err)
+							dN: $elm$core$Maybe$Just(err)
 						}),
 					$elm$core$Platform$Cmd$none);
 			}
@@ -11525,18 +11586,18 @@ var $author$project$Update$Admin$handleUnblockTurnResult = F3(
 	});
 var $author$project$Update$Admin$handleUpdateCreateUserEmail = F2(
 	function (model, email) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 15)) {
 			var form = _v0.a.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$CreateUserDialog(
 								_Utils_update(
 									form,
-									{dF: email})))
+									{dK: email})))
 					}),
 				$elm$core$Platform$Cmd$none);
 		} else {
@@ -11545,18 +11606,18 @@ var $author$project$Update$Admin$handleUpdateCreateUserEmail = F2(
 	});
 var $author$project$Update$Admin$handleUpdateCreateUserNickname = F2(
 	function (model, nickname) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 15)) {
 			var form = _v0.a.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$CreateUserDialog(
 								_Utils_update(
 									form,
-									{ex: nickname})))
+									{b$: nickname})))
 					}),
 				$elm$core$Platform$Cmd$none);
 		} else {
@@ -11565,18 +11626,18 @@ var $author$project$Update$Admin$handleUpdateCreateUserNickname = F2(
 	});
 var $author$project$Update$Admin$handleUpdateUsersListFilter = F2(
 	function (model, query) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 14)) {
 			var state = _v0.a.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UsersListDialog(
 								_Utils_update(
 									state,
-									{br: query})))
+									{bt: query})))
 					}),
 				$elm$core$Platform$Cmd$none);
 		} else {
@@ -11589,19 +11650,19 @@ var $author$project$Model$ViewingMessage = F3(
 	});
 var $author$project$Update$Admin$handleViewRegistrationMessage = F4(
 	function (model, userId, nickname, message) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 14)) {
 			var state = _v0.a.a;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$UsersListDialog(
 								_Utils_update(
 									state,
 									{
-										b9: A3($author$project$Model$ViewingMessage, userId, nickname, message)
+										cc: A3($author$project$Model$ViewingMessage, userId, nickname, message)
 									})))
 					}),
 				$elm$core$Platform$Cmd$none);
@@ -11742,7 +11803,7 @@ var $author$project$Update$Admin$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{c1: $elm$core$Maybe$Nothing}),
+						{c5: $elm$core$Maybe$Nothing}),
 					$elm$core$Platform$Cmd$none);
 			case 44:
 				var serverUrl = msg.a;
@@ -11787,7 +11848,7 @@ var $author$project$Update$Admin$update = F2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UnblockTurnDialog(
 									A2($author$project$Model$emptyUnblockTurnForm, sessionId, failure)))
 						}),
@@ -11836,8 +11897,8 @@ var $author$project$Api$Encode$connect = F3(
 	});
 var $author$project$Ports$connect = _Platform_outgoingPort('connect', $elm$core$Basics$identity);
 var $author$project$Ports$disconnect = _Platform_outgoingPort('disconnect', $elm$json$Json$Encode$string);
-var $author$project$Model$emptyConnectForm = {dI: $elm$core$Maybe$Nothing, eL: '', e: false, aX: ''};
-var $author$project$Model$emptyRegisterForm = {dF: '', dI: $elm$core$Maybe$Nothing, bS: '', ex: '', b8: false, e: false, cX: false};
+var $author$project$Model$emptyConnectForm = {dN: $elm$core$Maybe$Nothing, eP: '', e: false, aX: ''};
+var $author$project$Model$emptyRegisterForm = {dK: '', dN: $elm$core$Maybe$Nothing, bU: '', b$: '', cb: false, e: false, c$: false};
 var $author$project$Ports$getInvitations = _Platform_outgoingPort('getInvitations', $elm$json$Json$Encode$string);
 var $author$project$Ports$getSentInvitations = _Platform_outgoingPort('getSentInvitations', $elm$json$Json$Encode$string);
 var $author$project$Model$getServerByUrl = F2(
@@ -11846,7 +11907,7 @@ var $author$project$Model$getServerByUrl = F2(
 			A2(
 				$elm$core$List$filter,
 				function (s) {
-					return _Utils_eq(s.fI, url);
+					return _Utils_eq(s.fM, url);
 				},
 				servers));
 	});
@@ -11888,7 +11949,7 @@ var $author$project$Update$Helpers$setConnectionState = F3(
 	});
 var $author$project$Update$Helpers$updateConnectForm = F2(
 	function (model, updater) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 3)) {
 			var _v1 = _v0.a;
 			var url = _v1.a;
@@ -11896,7 +11957,7 @@ var $author$project$Update$Helpers$updateConnectForm = F2(
 			return _Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						A2(
 							$author$project$Model$ConnectDialog,
 							url,
@@ -11927,7 +11988,7 @@ var $author$project$Model$SetupRaceDialog = function (a) {
 };
 var $author$project$Update$Helpers$updateDialogError = F2(
 	function (model, err) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		_v0$8:
 		while (true) {
 			if (!_v0.$) {
@@ -11937,12 +11998,12 @@ var $author$project$Update$Helpers$updateDialogError = F2(
 						return _Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									$author$project$Model$AddServerDialog(
 										_Utils_update(
 											form,
 											{
-												dI: $elm$core$Maybe$Just(err),
+												dN: $elm$core$Maybe$Just(err),
 												e: false
 											})))
 							});
@@ -11953,14 +12014,14 @@ var $author$project$Update$Helpers$updateDialogError = F2(
 						return _Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									A2(
 										$author$project$Model$EditServerDialog,
 										url,
 										_Utils_update(
 											form,
 											{
-												dI: $elm$core$Maybe$Just(err),
+												dN: $elm$core$Maybe$Just(err),
 												e: false
 											})))
 							});
@@ -11971,14 +12032,14 @@ var $author$project$Update$Helpers$updateDialogError = F2(
 						return _Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									A2(
 										$author$project$Model$ConnectDialog,
 										url,
 										_Utils_update(
 											form,
 											{
-												dI: $elm$core$Maybe$Just(err),
+												dN: $elm$core$Maybe$Just(err),
 												e: false
 											})))
 							});
@@ -11989,14 +12050,14 @@ var $author$project$Update$Helpers$updateDialogError = F2(
 						return _Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									A2(
 										$author$project$Model$RegisterDialog,
 										url,
 										_Utils_update(
 											form,
 											{
-												dI: $elm$core$Maybe$Just(err),
+												dN: $elm$core$Maybe$Just(err),
 												e: false
 											})))
 							});
@@ -12005,12 +12066,12 @@ var $author$project$Update$Helpers$updateDialogError = F2(
 						return _Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									$author$project$Model$CreateSessionDialog(
 										_Utils_update(
 											form,
 											{
-												dI: $elm$core$Maybe$Just(err),
+												dN: $elm$core$Maybe$Just(err),
 												e: false
 											})))
 							});
@@ -12019,12 +12080,12 @@ var $author$project$Update$Helpers$updateDialogError = F2(
 						return _Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									$author$project$Model$InviteUserDialog(
 										_Utils_update(
 											form,
 											{
-												dI: $elm$core$Maybe$Just(err),
+												dN: $elm$core$Maybe$Just(err),
 												e: false
 											})))
 							});
@@ -12033,12 +12094,12 @@ var $author$project$Update$Helpers$updateDialogError = F2(
 						return _Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									$author$project$Model$SetupRaceDialog(
 										_Utils_update(
 											form,
 											{
-												dI: $elm$core$Maybe$Just(err),
+												dN: $elm$core$Maybe$Just(err),
 												e: false
 											})))
 							});
@@ -12047,12 +12108,12 @@ var $author$project$Update$Helpers$updateDialogError = F2(
 						return _Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									$author$project$Model$RulesDialog(
 										_Utils_update(
 											form,
 											{
-												dI: $elm$core$Maybe$Just(err),
+												dN: $elm$core$Maybe$Just(err),
 												e: false
 											})))
 							});
@@ -12067,7 +12128,7 @@ var $author$project$Update$Helpers$updateDialogError = F2(
 	});
 var $author$project$Update$Helpers$updateRegisterForm = F2(
 	function (model, updater) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 4)) {
 			var _v1 = _v0.a;
 			var url = _v1.a;
@@ -12075,7 +12136,7 @@ var $author$project$Update$Helpers$updateRegisterForm = F2(
 			return _Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						A2(
 							$author$project$Model$RegisterDialog,
 							url,
@@ -12109,7 +12170,7 @@ var $author$project$Update$Auth$update = F2(
 						function (form) {
 							return _Utils_update(
 								form,
-								{eL: password});
+								{eP: password});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 4:
@@ -12121,7 +12182,7 @@ var $author$project$Update$Auth$update = F2(
 						function (form) {
 							return _Utils_update(
 								form,
-								{ex: nickname});
+								{b$: nickname});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 5:
@@ -12133,7 +12194,7 @@ var $author$project$Update$Auth$update = F2(
 						function (form) {
 							return _Utils_update(
 								form,
-								{dF: email});
+								{dK: email});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 6:
@@ -12145,11 +12206,11 @@ var $author$project$Update$Auth$update = F2(
 						function (form) {
 							return _Utils_update(
 								form,
-								{bS: message});
+								{bU: message});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 0:
-				var _v1 = model.bi;
+				var _v1 = model.bk;
 				if ((!_v1.$) && (_v1.a.$ === 3)) {
 					var _v2 = _v1.a;
 					var serverUrl = _v2.a;
@@ -12157,7 +12218,7 @@ var $author$project$Update$Auth$update = F2(
 						_Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									A2($author$project$Model$RegisterDialog, serverUrl, $author$project$Model$emptyRegisterForm))
 							}),
 						$elm$core$Platform$Cmd$none);
@@ -12165,7 +12226,7 @@ var $author$project$Update$Auth$update = F2(
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 1:
-				var _v3 = model.bi;
+				var _v3 = model.bk;
 				if ((!_v3.$) && (_v3.a.$ === 4)) {
 					var _v4 = _v3.a;
 					var serverUrl = _v4.a;
@@ -12173,7 +12234,7 @@ var $author$project$Update$Auth$update = F2(
 						_Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									A2($author$project$Model$ConnectDialog, serverUrl, $author$project$Model$emptyConnectForm))
 							}),
 						$elm$core$Platform$Cmd$none);
@@ -12182,11 +12243,11 @@ var $author$project$Update$Auth$update = F2(
 				}
 			case 7:
 				var serverUrl = msg.a;
-				var _v5 = model.bi;
+				var _v5 = model.bk;
 				if ((!_v5.$) && (_v5.a.$ === 3)) {
 					var _v6 = _v5.a;
 					var form = _v6.b;
-					return ($elm$core$String$isEmpty(form.aX) || $elm$core$String$isEmpty(form.eL)) ? _Utils_Tuple2(
+					return ($elm$core$String$isEmpty(form.aX) || $elm$core$String$isEmpty(form.eP)) ? _Utils_Tuple2(
 						A2($author$project$Update$Helpers$updateDialogError, model, 'Username and password are required'),
 						$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
 						A2(
@@ -12195,20 +12256,20 @@ var $author$project$Update$Auth$update = F2(
 							function (f) {
 								return _Utils_update(
 									f,
-									{dI: $elm$core$Maybe$Nothing, e: true});
+									{dN: $elm$core$Maybe$Nothing, e: true});
 							}),
 						$author$project$Ports$connect(
-							A3($author$project$Api$Encode$connect, serverUrl, form.aX, form.eL)));
+							A3($author$project$Api$Encode$connect, serverUrl, form.aX, form.eP)));
 				} else {
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 8:
 				var serverUrl = msg.a;
-				var _v7 = model.bi;
+				var _v7 = model.bk;
 				if ((!_v7.$) && (_v7.a.$ === 4)) {
 					var _v8 = _v7.a;
 					var form = _v8.b;
-					return ($elm$core$String$isEmpty(form.ex) || $elm$core$String$isEmpty(form.dF)) ? _Utils_Tuple2(
+					return ($elm$core$String$isEmpty(form.b$) || $elm$core$String$isEmpty(form.dK)) ? _Utils_Tuple2(
 						A2($author$project$Update$Helpers$updateDialogError, model, 'Nickname and email are required'),
 						$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
 						A2(
@@ -12217,10 +12278,10 @@ var $author$project$Update$Auth$update = F2(
 							function (f) {
 								return _Utils_update(
 									f,
-									{dI: $elm$core$Maybe$Nothing, e: true});
+									{dN: $elm$core$Maybe$Nothing, e: true});
 							}),
 						$author$project$Ports$register(
-							A4($author$project$Api$Encode$register, serverUrl, form.ex, form.dF, form.bS)));
+							A4($author$project$Api$Encode$register, serverUrl, form.b$, form.dK, form.bU)));
 				} else {
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
@@ -12236,7 +12297,7 @@ var $author$project$Update$Auth$update = F2(
 							$author$project$Ports$getSentInvitations(serverUrl),
 							$author$project$Ports$getUserProfiles(serverUrl)
 						]);
-					var allCmds = info.ed ? _Utils_ap(
+					var allCmds = info.ei ? _Utils_ap(
 						baseCmds,
 						_List_fromArray(
 							[
@@ -12247,10 +12308,10 @@ var $author$project$Update$Auth$update = F2(
 							$author$project$Update$Helpers$setConnectionState,
 							serverUrl,
 							$author$project$Model$Connected(
-								{ed: info.ed, fc: info.fc, fK: info.fK, aX: info.aX}),
+								{ei: info.ei, fg: info.fg, fO: info.fO, aX: info.aX}),
 							_Utils_update(
 								model,
-								{bi: $elm$core$Maybe$Nothing})),
+								{bk: $elm$core$Maybe$Nothing})),
 						$elm$core$Platform$Cmd$batch(allCmds));
 				} else {
 					var err = result.a;
@@ -12259,7 +12320,7 @@ var $author$project$Update$Auth$update = F2(
 						serverUrl,
 						$author$project$Model$ConnectionError(err),
 						model);
-					var _v10 = model.bi;
+					var _v10 = model.bk;
 					if (!_v10.$) {
 						if (_v10.a.$ === 3) {
 							var _v11 = _v10.a;
@@ -12271,7 +12332,7 @@ var $author$project$Update$Auth$update = F2(
 										return _Utils_update(
 											f,
 											{
-												dI: $elm$core$Maybe$Just(err),
+												dN: $elm$core$Maybe$Just(err),
 												e: false
 											});
 									}),
@@ -12281,20 +12342,20 @@ var $author$project$Update$Auth$update = F2(
 						}
 					} else {
 						var form = function () {
-							var _v12 = A2($author$project$Model$getServerByUrl, serverUrl, model.cG);
+							var _v12 = A2($author$project$Model$getServerByUrl, serverUrl, model.cJ);
 							if (!_v12.$) {
 								var server = _v12.a;
 								return _Utils_update(
 									$author$project$Model$emptyConnectForm,
 									{
-										dI: $elm$core$Maybe$Just(err),
-										aX: A2($elm$core$Maybe$withDefault, '', server.dt)
+										dN: $elm$core$Maybe$Just(err),
+										aX: A2($elm$core$Maybe$withDefault, '', server.dy)
 									});
 							} else {
 								return _Utils_update(
 									$author$project$Model$emptyConnectForm,
 									{
-										dI: $elm$core$Maybe$Just(err)
+										dN: $elm$core$Maybe$Just(err)
 									});
 							}
 						}();
@@ -12302,7 +12363,7 @@ var $author$project$Update$Auth$update = F2(
 							_Utils_update(
 								modelWithError,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										A2($author$project$Model$ConnectDialog, serverUrl, form))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -12319,7 +12380,7 @@ var $author$project$Update$Auth$update = F2(
 							function (f) {
 								return _Utils_update(
 									f,
-									{b8: regResult.b8, e: false, cX: true});
+									{cb: regResult.cb, e: false, c$: true});
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -12332,7 +12393,7 @@ var $author$project$Update$Auth$update = F2(
 								return _Utils_update(
 									f,
 									{
-										dI: $elm$core$Maybe$Just(err),
+										dN: $elm$core$Maybe$Just(err),
 										e: false
 									});
 							}),
@@ -12343,7 +12404,7 @@ var $author$project$Update$Auth$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{ba: $elm$core$Maybe$Nothing, cR: false}),
+						{bb: $elm$core$Maybe$Nothing, cV: false}),
 					$author$project$Ports$disconnect(serverUrl));
 			default:
 				var serverUrl = msg.a;
@@ -12353,7 +12414,7 @@ var $author$project$Update$Auth$update = F2(
 						_Utils_update(
 							model,
 							{
-								cB: $elm$core$Maybe$Nothing,
+								cE: $elm$core$Maybe$Nothing,
 								aQ: A3(
 									$author$project$Model$updateServerData,
 									serverUrl,
@@ -12361,8 +12422,8 @@ var $author$project$Update$Auth$update = F2(
 										return $author$project$Model$emptyServerData;
 									},
 									model.aQ),
-								cH: $elm$core$Maybe$Nothing,
-								cR: false
+								cK: $elm$core$Maybe$Nothing,
+								cV: false
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -12371,7 +12432,7 @@ var $author$project$Update$Auth$update = F2(
 						_Utils_update(
 							model,
 							{
-								dI: $elm$core$Maybe$Just(err)
+								dN: $elm$core$Maybe$Just(err)
 							}),
 						$elm$core$Platform$Cmd$none);
 				}
@@ -12401,7 +12462,7 @@ var $author$project$Model$getSessionById = F2(
 			A2(
 				$elm$core$List$filter,
 				function (s) {
-					return _Utils_eq(s.d4, id);
+					return _Utils_eq(s.d9, id);
 				},
 				sessions));
 	});
@@ -12599,19 +12660,19 @@ var $author$project$Update$DragDrop$update = F2(
 				var playerName = msg.b;
 				var mouseX = msg.c;
 				var mouseY = msg.d;
-				var _v1 = model.cH;
+				var _v1 = model.cK;
 				if (!_v1.$) {
 					var detail = _v1.a;
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
-								cH: $elm$core$Maybe$Just(
+								cK: $elm$core$Maybe$Just(
 									_Utils_update(
 										detail,
 										{
-											dz: $elm$core$Maybe$Just(
-												{dx: $elm$core$Maybe$Nothing, dA: playerId, dB: playerName, es: mouseX, bV: mouseY})
+											dE: $elm$core$Maybe$Just(
+												{dC: $elm$core$Maybe$Nothing, dF: playerId, dG: playerName, ex: mouseX, bX: mouseY})
 										}))
 							}),
 						$author$project$Ports$clearSelection(0));
@@ -12621,24 +12682,24 @@ var $author$project$Update$DragDrop$update = F2(
 			case 1:
 				var mouseX = msg.a;
 				var mouseY = msg.b;
-				var _v2 = model.cH;
+				var _v2 = model.cK;
 				if (!_v2.$) {
 					var detail = _v2.a;
-					var _v3 = detail.dz;
+					var _v3 = detail.dE;
 					if (!_v3.$) {
 						var dragState = _v3.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									cH: $elm$core$Maybe$Just(
+									cK: $elm$core$Maybe$Just(
 										_Utils_update(
 											detail,
 											{
-												dz: $elm$core$Maybe$Just(
+												dE: $elm$core$Maybe$Just(
 													_Utils_update(
 														dragState,
-														{es: mouseX, bV: mouseY}))
+														{ex: mouseX, bX: mouseY}))
 											}))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -12650,25 +12711,25 @@ var $author$project$Update$DragDrop$update = F2(
 				}
 			case 2:
 				var playerId = msg.a;
-				var _v4 = model.cH;
+				var _v4 = model.cK;
 				if (!_v4.$) {
 					var detail = _v4.a;
-					var _v5 = detail.dz;
+					var _v5 = detail.dE;
 					if (!_v5.$) {
 						var dragState = _v5.a;
-						return (!_Utils_eq(dragState.dA, playerId)) ? _Utils_Tuple2(
+						return (!_Utils_eq(dragState.dF, playerId)) ? _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									cH: $elm$core$Maybe$Just(
+									cK: $elm$core$Maybe$Just(
 										_Utils_update(
 											detail,
 											{
-												dz: $elm$core$Maybe$Just(
+												dE: $elm$core$Maybe$Just(
 													_Utils_update(
 														dragState,
 														{
-															dx: $elm$core$Maybe$Just(playerId)
+															dC: $elm$core$Maybe$Just(playerId)
 														}))
 											}))
 								}),
@@ -12680,24 +12741,24 @@ var $author$project$Update$DragDrop$update = F2(
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 3:
-				var _v6 = model.cH;
+				var _v6 = model.cK;
 				if (!_v6.$) {
 					var detail = _v6.a;
-					var _v7 = detail.dz;
+					var _v7 = detail.dE;
 					if (!_v7.$) {
 						var dragState = _v7.a;
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
 								{
-									cH: $elm$core$Maybe$Just(
+									cK: $elm$core$Maybe$Just(
 										_Utils_update(
 											detail,
 											{
-												dz: $elm$core$Maybe$Just(
+												dE: $elm$core$Maybe$Just(
 													_Utils_update(
 														dragState,
-														{dx: $elm$core$Maybe$Nothing}))
+														{dC: $elm$core$Maybe$Nothing}))
 											}))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -12708,18 +12769,18 @@ var $author$project$Update$DragDrop$update = F2(
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 4:
-				var _v8 = _Utils_Tuple2(model.aP, model.cH);
+				var _v8 = _Utils_Tuple2(model.aP, model.cK);
 				if ((!_v8.a.$) && (!_v8.b.$)) {
 					var serverUrl = _v8.a.a;
 					var detail = _v8.b.a;
-					var _v9 = detail.dz;
+					var _v9 = detail.dE;
 					if (!_v9.$) {
 						var dragState = _v9.a;
-						var _v10 = dragState.dx;
+						var _v10 = dragState.dC;
 						if (!_v10.$) {
 							var targetPlayerId = _v10.a;
 							var currentData = A2($author$project$Model$getServerData, serverUrl, model.aQ);
-							var maybeSession = A2($author$project$Model$getSessionById, detail.fg, currentData.cQ);
+							var maybeSession = A2($author$project$Model$getSessionById, detail.fk, currentData.cU);
 							if (!maybeSession.$) {
 								var session = maybeSession.a;
 								var targetIndex = A2(
@@ -12730,9 +12791,9 @@ var $author$project$Update$DragDrop$update = F2(
 											$elm$core$List$filter,
 											function (_v14) {
 												var p = _v14.b;
-												return _Utils_eq(p.fL, targetPlayerId);
+												return _Utils_eq(p.fP, targetPlayerId);
 											},
-											A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, session.eP))));
+											A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, session.eT))));
 								var draggedIndex = A2(
 									$elm$core$Maybe$map,
 									$elm$core$Tuple$first,
@@ -12741,15 +12802,15 @@ var $author$project$Update$DragDrop$update = F2(
 											$elm$core$List$filter,
 											function (_v13) {
 												var p = _v13.b;
-												return _Utils_eq(p.fL, dragState.dA);
+												return _Utils_eq(p.fP, dragState.dF);
 											},
-											A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, session.eP))));
+											A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, session.eT))));
 								var _v12 = _Utils_Tuple2(draggedIndex, targetIndex);
 								if ((!_v12.a.$) && (!_v12.b.$)) {
 									var fromIdx = _v12.a.a;
 									var toIdx = _v12.b.a;
 									if (!_Utils_eq(fromIdx, toIdx)) {
-										var reorderedPlayers = A3($author$project$Update$Helpers$moveItem, fromIdx, toIdx, session.eP);
+										var reorderedPlayers = A3($author$project$Update$Helpers$moveItem, fromIdx, toIdx, session.eT);
 										var playerOrders = A2(
 											$elm$core$List$indexedMap,
 											F2(
@@ -12759,7 +12820,7 @@ var $author$project$Update$DragDrop$update = F2(
 															[
 																_Utils_Tuple2(
 																'userProfileId',
-																$elm$json$Json$Encode$string(p.fL)),
+																$elm$json$Json$Encode$string(p.fP)),
 																_Utils_Tuple2(
 																'playerOrder',
 																$elm$json$Json$Encode$int(idx))
@@ -12770,10 +12831,10 @@ var $author$project$Update$DragDrop$update = F2(
 											_Utils_update(
 												model,
 												{
-													cH: $elm$core$Maybe$Just(
+													cK: $elm$core$Maybe$Just(
 														_Utils_update(
 															detail,
-															{dz: $elm$core$Maybe$Nothing}))
+															{dE: $elm$core$Maybe$Nothing}))
 												}),
 											$author$project$Ports$reorderPlayers(
 												$elm$json$Json$Encode$object(
@@ -12784,7 +12845,7 @@ var $author$project$Update$DragDrop$update = F2(
 															$elm$json$Json$Encode$string(serverUrl)),
 															_Utils_Tuple2(
 															'sessionId',
-															$elm$json$Json$Encode$string(detail.fg)),
+															$elm$json$Json$Encode$string(detail.fk)),
 															_Utils_Tuple2(
 															'playerOrders',
 															A2($elm$json$Json$Encode$list, $elm$core$Basics$identity, playerOrders))
@@ -12794,10 +12855,10 @@ var $author$project$Update$DragDrop$update = F2(
 											_Utils_update(
 												model,
 												{
-													cH: $elm$core$Maybe$Just(
+													cK: $elm$core$Maybe$Just(
 														_Utils_update(
 															detail,
-															{dz: $elm$core$Maybe$Nothing}))
+															{dE: $elm$core$Maybe$Nothing}))
 												}),
 											$elm$core$Platform$Cmd$none);
 									}
@@ -12806,10 +12867,10 @@ var $author$project$Update$DragDrop$update = F2(
 										_Utils_update(
 											model,
 											{
-												cH: $elm$core$Maybe$Just(
+												cK: $elm$core$Maybe$Just(
 													_Utils_update(
 														detail,
-														{dz: $elm$core$Maybe$Nothing}))
+														{dE: $elm$core$Maybe$Nothing}))
 											}),
 										$elm$core$Platform$Cmd$none);
 								}
@@ -12818,10 +12879,10 @@ var $author$project$Update$DragDrop$update = F2(
 									_Utils_update(
 										model,
 										{
-											cH: $elm$core$Maybe$Just(
+											cK: $elm$core$Maybe$Just(
 												_Utils_update(
 													detail,
-													{dz: $elm$core$Maybe$Nothing}))
+													{dE: $elm$core$Maybe$Nothing}))
 										}),
 									$elm$core$Platform$Cmd$none);
 							}
@@ -12830,10 +12891,10 @@ var $author$project$Update$DragDrop$update = F2(
 								_Utils_update(
 									model,
 									{
-										cH: $elm$core$Maybe$Just(
+										cK: $elm$core$Maybe$Just(
 											_Utils_update(
 												detail,
-												{dz: $elm$core$Maybe$Nothing}))
+												{dE: $elm$core$Maybe$Nothing}))
 									}),
 								$elm$core$Platform$Cmd$none);
 						}
@@ -12847,13 +12908,13 @@ var $author$project$Update$DragDrop$update = F2(
 				var serverUrl = msg.a;
 				var result = msg.b;
 				if (!result.$) {
-					var _v16 = model.cH;
+					var _v16 = model.cK;
 					if (!_v16.$) {
 						var detail = _v16.a;
 						return _Utils_Tuple2(
 							model,
 							$author$project$Ports$getSession(
-								A2($author$project$Api$Encode$getSession, serverUrl, detail.fg)));
+								A2($author$project$Api$Encode$getSession, serverUrl, detail.fk)));
 					} else {
 						return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 					}
@@ -12863,7 +12924,7 @@ var $author$project$Update$DragDrop$update = F2(
 						_Utils_update(
 							model,
 							{
-								dI: $elm$core$Maybe$Just(err)
+								dN: $elm$core$Maybe$Just(err)
 							}),
 						$elm$core$Platform$Cmd$none);
 				}
@@ -12874,23 +12935,23 @@ var $author$project$Update$DragDrop$update = F2(
 					_Utils_update(
 						model,
 						{
-							cF: $elm$core$Maybe$Just(
-								{dy: $elm$core$Maybe$Nothing, dC: serverUrl, bV: mouseY})
+							cI: $elm$core$Maybe$Just(
+								{dD: $elm$core$Maybe$Nothing, dH: serverUrl, bX: mouseY})
 						}),
 					$author$project$Ports$clearSelection(0));
 			case 7:
 				var mouseY = msg.a;
-				var _v17 = model.cF;
+				var _v17 = model.cI;
 				if (!_v17.$) {
 					var dragState = _v17.a;
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
-								cF: $elm$core$Maybe$Just(
+								cI: $elm$core$Maybe$Just(
 									_Utils_update(
 										dragState,
-										{bV: mouseY}))
+										{bX: mouseY}))
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -12898,18 +12959,18 @@ var $author$project$Update$DragDrop$update = F2(
 				}
 			case 8:
 				var serverUrl = msg.a;
-				var _v18 = model.cF;
+				var _v18 = model.cI;
 				if (!_v18.$) {
 					var dragState = _v18.a;
-					return (!_Utils_eq(dragState.dC, serverUrl)) ? _Utils_Tuple2(
+					return (!_Utils_eq(dragState.dH, serverUrl)) ? _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
-								cF: $elm$core$Maybe$Just(
+								cI: $elm$core$Maybe$Just(
 									_Utils_update(
 										dragState,
 										{
-											dy: $elm$core$Maybe$Just(serverUrl)
+											dD: $elm$core$Maybe$Just(serverUrl)
 										}))
 							}),
 						$elm$core$Platform$Cmd$none) : _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
@@ -12917,27 +12978,27 @@ var $author$project$Update$DragDrop$update = F2(
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 9:
-				var _v19 = model.cF;
+				var _v19 = model.cI;
 				if (!_v19.$) {
 					var dragState = _v19.a;
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
-								cF: $elm$core$Maybe$Just(
+								cI: $elm$core$Maybe$Just(
 									_Utils_update(
 										dragState,
-										{dy: $elm$core$Maybe$Nothing}))
+										{dD: $elm$core$Maybe$Nothing}))
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 10:
-				var _v20 = model.cF;
+				var _v20 = model.cI;
 				if (!_v20.$) {
 					var dragState = _v20.a;
-					var _v21 = dragState.dy;
+					var _v21 = dragState.dD;
 					if (!_v21.$) {
 						var targetUrl = _v21.a;
 						var targetIndex = A2(
@@ -12948,9 +13009,9 @@ var $author$project$Update$DragDrop$update = F2(
 									$elm$core$List$filter,
 									function (_v24) {
 										var s = _v24.b;
-										return _Utils_eq(s.fI, targetUrl);
+										return _Utils_eq(s.fM, targetUrl);
 									},
-									A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, model.cG))));
+									A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, model.cJ))));
 						var draggedIndex = A2(
 							$elm$core$Maybe$map,
 							$elm$core$Tuple$first,
@@ -12959,15 +13020,15 @@ var $author$project$Update$DragDrop$update = F2(
 									$elm$core$List$filter,
 									function (_v23) {
 										var s = _v23.b;
-										return _Utils_eq(s.fI, dragState.dC);
+										return _Utils_eq(s.fM, dragState.dH);
 									},
-									A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, model.cG))));
+									A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, model.cJ))));
 						var _v22 = _Utils_Tuple2(draggedIndex, targetIndex);
 						if ((!_v22.a.$) && (!_v22.b.$)) {
 							var fromIdx = _v22.a.a;
 							var toIdx = _v22.b.a;
 							if (!_Utils_eq(fromIdx, toIdx)) {
-								var reorderedServers = A3($author$project$Update$Helpers$moveItem, fromIdx, toIdx, model.cG);
+								var reorderedServers = A3($author$project$Update$Helpers$moveItem, fromIdx, toIdx, model.cJ);
 								var serverOrders = A2(
 									$elm$core$List$indexedMap,
 									F2(
@@ -12977,7 +13038,7 @@ var $author$project$Update$DragDrop$update = F2(
 													[
 														_Utils_Tuple2(
 														'url',
-														$elm$json$Json$Encode$string(s.fI)),
+														$elm$json$Json$Encode$string(s.fM)),
 														_Utils_Tuple2(
 														'order',
 														$elm$json$Json$Encode$int(idx))
@@ -12987,7 +13048,7 @@ var $author$project$Update$DragDrop$update = F2(
 								return _Utils_Tuple2(
 									_Utils_update(
 										model,
-										{cF: $elm$core$Maybe$Nothing, cG: reorderedServers}),
+										{cI: $elm$core$Maybe$Nothing, cJ: reorderedServers}),
 									$author$project$Ports$reorderServers(
 										$elm$json$Json$Encode$object(
 											_List_fromArray(
@@ -13000,21 +13061,21 @@ var $author$project$Update$DragDrop$update = F2(
 								return _Utils_Tuple2(
 									_Utils_update(
 										model,
-										{cF: $elm$core$Maybe$Nothing}),
+										{cI: $elm$core$Maybe$Nothing}),
 									$elm$core$Platform$Cmd$none);
 							}
 						} else {
 							return _Utils_Tuple2(
 								_Utils_update(
 									model,
-									{cF: $elm$core$Maybe$Nothing}),
+									{cI: $elm$core$Maybe$Nothing}),
 								$elm$core$Platform$Cmd$none);
 						}
 					} else {
 						return _Utils_Tuple2(
 							_Utils_update(
 								model,
-								{cF: $elm$core$Maybe$Nothing}),
+								{cI: $elm$core$Maybe$Nothing}),
 							$elm$core$Platform$Cmd$none);
 					}
 				} else {
@@ -13030,7 +13091,7 @@ var $author$project$Update$DragDrop$update = F2(
 						_Utils_update(
 							model,
 							{
-								dI: $elm$core$Maybe$Just(err)
+								dN: $elm$core$Maybe$Just(err)
 							}),
 						$author$project$Ports$getServers(0));
 				}
@@ -13056,13 +13117,13 @@ var $elm$core$Basics$clamp = F3(
 	});
 var $author$project$Update$Helpers$updateMapViewerForm = F2(
 	function (model, updater) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 17)) {
 			var form = _v0.a.a;
 			return _Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$MapViewerDialog(
 							updater(form)))
 				});
@@ -13077,13 +13138,13 @@ var $author$project$Update$Helpers$clearMapContent = function (model) {
 		function (form) {
 			return _Utils_update(
 				form,
-				{dI: $elm$core$Maybe$Nothing, bt: $elm$core$Maybe$Nothing, bu: $elm$core$Maybe$Nothing});
+				{dN: $elm$core$Maybe$Nothing, bv: $elm$core$Maybe$Nothing, bw: $elm$core$Maybe$Nothing});
 		});
 };
-var $author$project$Model$defaultMapOptions = {dU: 500, d$: 768, b6: 0, fi: 4, fj: true, fl: true, fm: true, fn: false, fo: true, fp: true, f4: 1024};
+var $author$project$Model$defaultMapOptions = {dZ: 500, d4: 768, b9: 0, fm: 4, fn: true, fp: true, fq: true, fr: false, fs: true, ft: true, f8: 1024};
 var $author$project$Model$emptyMapViewerForm = F4(
 	function (sessionId, year, raceName, playerNumber) {
-		return {dI: $elm$core$Maybe$Nothing, bt: $elm$core$Maybe$Nothing, bu: $elm$core$Maybe$Nothing, bv: false, bw: false, b1: $author$project$Model$defaultMapOptions, aw: playerNumber, ax: raceName, cu: false, fg: sessionId, f9: year};
+		return {dN: $elm$core$Maybe$Nothing, bv: $elm$core$Maybe$Nothing, bw: $elm$core$Maybe$Nothing, bx: false, by: false, b4: $author$project$Model$defaultMapOptions, aw: playerNumber, ax: raceName, cx: false, fk: sessionId, df: year};
 	});
 var $elm$json$Json$Encode$bool = _Json_wrap;
 var $author$project$Api$Encode$encodeMapOptions = function (options) {
@@ -13092,31 +13153,31 @@ var $author$project$Api$Encode$encodeMapOptions = function (options) {
 			[
 				_Utils_Tuple2(
 				'width',
-				$elm$json$Json$Encode$int(options.f4)),
+				$elm$json$Json$Encode$int(options.f8)),
 				_Utils_Tuple2(
 				'height',
-				$elm$json$Json$Encode$int(options.d$)),
+				$elm$json$Json$Encode$int(options.d4)),
 				_Utils_Tuple2(
 				'showNames',
-				$elm$json$Json$Encode$bool(options.fn)),
+				$elm$json$Json$Encode$bool(options.fr)),
 				_Utils_Tuple2(
 				'showFleets',
-				$elm$json$Json$Encode$bool(options.fj)),
+				$elm$json$Json$Encode$bool(options.fn)),
 				_Utils_Tuple2(
 				'showFleetPaths',
-				$elm$json$Json$Encode$int(options.fi)),
+				$elm$json$Json$Encode$int(options.fm)),
 				_Utils_Tuple2(
 				'showMines',
-				$elm$json$Json$Encode$bool(options.fm)),
+				$elm$json$Json$Encode$bool(options.fq)),
 				_Utils_Tuple2(
 				'showWormholes',
-				$elm$json$Json$Encode$bool(options.fp)),
+				$elm$json$Json$Encode$bool(options.ft)),
 				_Utils_Tuple2(
 				'showLegend',
-				$elm$json$Json$Encode$bool(options.fl)),
+				$elm$json$Json$Encode$bool(options.fp)),
 				_Utils_Tuple2(
 				'showScannerCoverage',
-				$elm$json$Json$Encode$bool(options.fo))
+				$elm$json$Json$Encode$bool(options.fs))
 			]));
 };
 var $author$project$Api$Encode$generateAnimatedMap = F3(
@@ -13135,7 +13196,7 @@ var $author$project$Api$Encode$generateAnimatedMap = F3(
 					$author$project$Api$Encode$encodeMapOptions(options)),
 					_Utils_Tuple2(
 					'delay',
-					$elm$json$Json$Encode$int(options.dU))
+					$elm$json$Json$Encode$int(options.dZ))
 				]));
 	});
 var $author$project$Ports$generateAnimatedMap = _Platform_outgoingPort('generateAnimatedMap', $elm$core$Basics$identity);
@@ -13158,10 +13219,10 @@ var $author$project$Api$Encode$generateMap = F5(
 					$author$project$Api$Encode$encodeMapOptions(options)),
 					_Utils_Tuple2(
 					'universeB64',
-					$elm$json$Json$Encode$string(turnFiles.fF)),
+					$elm$json$Json$Encode$string(turnFiles.fJ)),
 					_Utils_Tuple2(
 					'turnB64',
-					$elm$json$Json$Encode$string(turnFiles.fD))
+					$elm$json$Json$Encode$string(turnFiles.fH))
 				]));
 	});
 var $author$project$Ports$generateMap = _Platform_outgoingPort('generateMap', $elm$core$Basics$identity);
@@ -13224,7 +13285,7 @@ var $author$project$Update$Helpers$updateMapOptions = F2(
 				return _Utils_update(
 					form,
 					{
-						b1: optionsUpdater(form.b1)
+						b4: optionsUpdater(form.b4)
 					});
 			});
 	});
@@ -13240,7 +13301,7 @@ var $author$project$Update$MapViewer$update = F2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$MapViewerDialog(
 									A4($author$project$Model$emptyMapViewerForm, sessionId, year, raceName, playerNumber)))
 						}),
@@ -13258,7 +13319,7 @@ var $author$project$Update$MapViewer$update = F2(
 								return _Utils_update(
 									opts,
 									{
-										f4: A3($elm$core$Basics$clamp, 400, 4096, width)
+										f8: A3($elm$core$Basics$clamp, 400, 4096, width)
 									});
 							}),
 						$elm$core$Platform$Cmd$none);
@@ -13278,7 +13339,7 @@ var $author$project$Update$MapViewer$update = F2(
 								return _Utils_update(
 									opts,
 									{
-										d$: A3($elm$core$Basics$clamp, 300, 4096, height)
+										d4: A3($elm$core$Basics$clamp, 300, 4096, height)
 									});
 							}),
 						$elm$core$Platform$Cmd$none);
@@ -13310,7 +13371,7 @@ var $author$project$Update$MapViewer$update = F2(
 						function (opts) {
 							return _Utils_update(
 								opts,
-								{d$: height, f4: width});
+								{d4: height, f8: width});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 4:
@@ -13321,7 +13382,7 @@ var $author$project$Update$MapViewer$update = F2(
 						function (opts) {
 							return _Utils_update(
 								opts,
-								{fn: !opts.fn});
+								{fr: !opts.fr});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 5:
@@ -13332,7 +13393,7 @@ var $author$project$Update$MapViewer$update = F2(
 						function (opts) {
 							return _Utils_update(
 								opts,
-								{fj: !opts.fj});
+								{fn: !opts.fn});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 6:
@@ -13348,7 +13409,7 @@ var $author$project$Update$MapViewer$update = F2(
 								return _Utils_update(
 									opts,
 									{
-										fi: A3($elm$core$Basics$clamp, 0, 10, years)
+										fm: A3($elm$core$Basics$clamp, 0, 10, years)
 									});
 							}),
 						$elm$core$Platform$Cmd$none);
@@ -13363,7 +13424,7 @@ var $author$project$Update$MapViewer$update = F2(
 						function (opts) {
 							return _Utils_update(
 								opts,
-								{fm: !opts.fm});
+								{fq: !opts.fq});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 8:
@@ -13374,7 +13435,7 @@ var $author$project$Update$MapViewer$update = F2(
 						function (opts) {
 							return _Utils_update(
 								opts,
-								{fp: !opts.fp});
+								{ft: !opts.ft});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 9:
@@ -13385,7 +13446,7 @@ var $author$project$Update$MapViewer$update = F2(
 						function (opts) {
 							return _Utils_update(
 								opts,
-								{fl: !opts.fl});
+								{fp: !opts.fp});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 10:
@@ -13396,7 +13457,7 @@ var $author$project$Update$MapViewer$update = F2(
 						function (opts) {
 							return _Utils_update(
 								opts,
-								{fo: !opts.fo});
+								{fs: !opts.fs});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 15:
@@ -13414,7 +13475,7 @@ var $author$project$Update$MapViewer$update = F2(
 							function (opts) {
 								return _Utils_update(
 									opts,
-									{b6: format});
+									{b9: format});
 							})),
 					$elm$core$Platform$Cmd$none);
 			case 17:
@@ -13430,7 +13491,7 @@ var $author$project$Update$MapViewer$update = F2(
 								return _Utils_update(
 									opts,
 									{
-										dU: A3($elm$core$Basics$clamp, 100, 2000, delay)
+										dZ: A3($elm$core$Basics$clamp, 100, 2000, delay)
 									});
 							}),
 						$elm$core$Platform$Cmd$none);
@@ -13438,7 +13499,7 @@ var $author$project$Update$MapViewer$update = F2(
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 11:
-				var _v7 = model.bi;
+				var _v7 = model.bk;
 				if ((!_v7.$) && (_v7.a.$ === 17)) {
 					var form = _v7.a.a;
 					var _v8 = model.aP;
@@ -13447,33 +13508,33 @@ var $author$project$Update$MapViewer$update = F2(
 						var serverData = A2($author$project$Model$getServerData, serverUrl, model.aQ);
 						var maybeTurnFiles = A2(
 							$elm$core$Maybe$andThen,
-							$elm$core$Dict$get(form.f9),
-							A2($elm$core$Dict$get, form.fg, serverData.cP));
+							$elm$core$Dict$get(form.df),
+							A2($elm$core$Dict$get, form.fk, serverData.cT));
 						if (!maybeTurnFiles.$) {
 							var turnFiles = maybeTurnFiles.a;
 							return _Utils_Tuple2(
 								_Utils_update(
 									model,
 									{
-										bi: $elm$core$Maybe$Just(
+										bk: $elm$core$Maybe$Just(
 											$author$project$Model$MapViewerDialog(
 												_Utils_update(
 													form,
-													{dI: $elm$core$Maybe$Nothing, bv: true})))
+													{dN: $elm$core$Maybe$Nothing, bx: true})))
 									}),
 								$author$project$Ports$generateMap(
-									A5($author$project$Api$Encode$generateMap, serverUrl, form.fg, form.f9, form.b1, turnFiles)));
+									A5($author$project$Api$Encode$generateMap, serverUrl, form.fk, form.df, form.b4, turnFiles)));
 						} else {
 							return _Utils_Tuple2(
 								_Utils_update(
 									model,
 									{
-										bi: $elm$core$Maybe$Just(
+										bk: $elm$core$Maybe$Just(
 											$author$project$Model$MapViewerDialog(
 												_Utils_update(
 													form,
 													{
-														dI: $elm$core$Maybe$Just('Turn files not available. Please open the Turn Files dialog first.')
+														dN: $elm$core$Maybe$Just('Turn files not available. Please open the Turn Files dialog first.')
 													})))
 									}),
 								$elm$core$Platform$Cmd$none);
@@ -13486,7 +13547,7 @@ var $author$project$Update$MapViewer$update = F2(
 				}
 			case 12:
 				var result = msg.a;
-				var _v10 = model.bi;
+				var _v10 = model.bk;
 				if ((!_v10.$) && (_v10.a.$ === 17)) {
 					var form = _v10.a.a;
 					if (!result.$) {
@@ -13495,13 +13556,13 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
 												{
-													bu: $elm$core$Maybe$Just(svg),
-													bv: false
+													bw: $elm$core$Maybe$Just(svg),
+													bx: false
 												})))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -13511,13 +13572,13 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
 												{
-													dI: $elm$core$Maybe$Just(err),
-													bv: false
+													dN: $elm$core$Maybe$Just(err),
+													bx: false
 												})))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -13526,10 +13587,10 @@ var $author$project$Update$MapViewer$update = F2(
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 13:
-				var _v12 = model.bi;
+				var _v12 = model.bk;
 				if ((!_v12.$) && (_v12.a.$ === 17)) {
 					var form = _v12.a.a;
-					var _v13 = _Utils_Tuple2(model.aP, form.bu);
+					var _v13 = _Utils_Tuple2(model.aP, form.bw);
 					if ((!_v13.a.$) && (!_v13.b.$)) {
 						var serverUrl = _v13.a.a;
 						var svg = _v13.b.a;
@@ -13537,14 +13598,14 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
-												{cu: true})))
+												{cx: true})))
 								}),
 							$author$project$Ports$saveMap(
-								A6($author$project$Api$Encode$saveMap, serverUrl, form.fg, form.f9, form.ax, form.aw, svg)));
+								A6($author$project$Api$Encode$saveMap, serverUrl, form.fk, form.df, form.ax, form.aw, svg)));
 					} else {
 						return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 					}
@@ -13553,7 +13614,7 @@ var $author$project$Update$MapViewer$update = F2(
 				}
 			case 14:
 				var result = msg.a;
-				var _v14 = model.bi;
+				var _v14 = model.bk;
 				if ((!_v14.$) && (_v14.a.$ === 17)) {
 					var form = _v14.a.a;
 					if (!result.$) {
@@ -13561,11 +13622,11 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
-												{cu: false})))
+												{cx: false})))
 								}),
 							$elm$core$Platform$Cmd$none);
 					} else {
@@ -13574,13 +13635,13 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
 												{
-													dI: $elm$core$Maybe$Just(err),
-													cu: false
+													dN: $elm$core$Maybe$Just(err),
+													cx: false
 												})))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -13589,7 +13650,7 @@ var $author$project$Update$MapViewer$update = F2(
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 18:
-				var _v16 = model.bi;
+				var _v16 = model.bk;
 				if ((!_v16.$) && (_v16.a.$ === 17)) {
 					var form = _v16.a.a;
 					var _v17 = model.aP;
@@ -13599,14 +13660,14 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
-												{dI: $elm$core$Maybe$Nothing, bt: $elm$core$Maybe$Nothing, bw: true})))
+												{dN: $elm$core$Maybe$Nothing, bv: $elm$core$Maybe$Nothing, by: true})))
 								}),
 							$author$project$Ports$generateAnimatedMap(
-								A3($author$project$Api$Encode$generateAnimatedMap, serverUrl, form.fg, form.b1)));
+								A3($author$project$Api$Encode$generateAnimatedMap, serverUrl, form.fk, form.b4)));
 					} else {
 						return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 					}
@@ -13615,7 +13676,7 @@ var $author$project$Update$MapViewer$update = F2(
 				}
 			case 19:
 				var result = msg.a;
-				var _v18 = model.bi;
+				var _v18 = model.bk;
 				if ((!_v18.$) && (_v18.a.$ === 17)) {
 					var form = _v18.a.a;
 					if (!result.$) {
@@ -13624,14 +13685,14 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
 												{
-													bt: $elm$core$Maybe$Just(gifB64),
-													bu: $elm$core$Maybe$Nothing,
-													bw: false
+													bv: $elm$core$Maybe$Just(gifB64),
+													bw: $elm$core$Maybe$Nothing,
+													by: false
 												})))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -13641,13 +13702,13 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
 												{
-													dI: $elm$core$Maybe$Just(err),
-													bw: false
+													dN: $elm$core$Maybe$Just(err),
+													by: false
 												})))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -13656,10 +13717,10 @@ var $author$project$Update$MapViewer$update = F2(
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 20:
-				var _v20 = model.bi;
+				var _v20 = model.bk;
 				if ((!_v20.$) && (_v20.a.$ === 17)) {
 					var form = _v20.a.a;
-					var _v21 = _Utils_Tuple2(model.aP, form.bt);
+					var _v21 = _Utils_Tuple2(model.aP, form.bv);
 					if ((!_v21.a.$) && (!_v21.b.$)) {
 						var serverUrl = _v21.a.a;
 						var gifB64 = _v21.b.a;
@@ -13667,14 +13728,14 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
-												{cu: true})))
+												{cx: true})))
 								}),
 							$author$project$Ports$saveGif(
-								A5($author$project$Api$Encode$saveGif, serverUrl, form.fg, form.ax, form.aw, gifB64)));
+								A5($author$project$Api$Encode$saveGif, serverUrl, form.fk, form.ax, form.aw, gifB64)));
 					} else {
 						return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 					}
@@ -13683,7 +13744,7 @@ var $author$project$Update$MapViewer$update = F2(
 				}
 			default:
 				var result = msg.a;
-				var _v22 = model.bi;
+				var _v22 = model.bk;
 				if ((!_v22.$) && (_v22.a.$ === 17)) {
 					var form = _v22.a.a;
 					if (!result.$) {
@@ -13691,11 +13752,11 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
-												{cu: false})))
+												{cx: false})))
 								}),
 							$elm$core$Platform$Cmd$none);
 					} else {
@@ -13704,13 +13765,13 @@ var $author$project$Update$MapViewer$update = F2(
 							_Utils_update(
 								model,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										$author$project$Model$MapViewerDialog(
 											_Utils_update(
 												form,
 												{
-													dI: $elm$core$Maybe$Just(err),
-													cu: false
+													dN: $elm$core$Maybe$Just(err),
+													cx: false
 												})))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -13720,12 +13781,26 @@ var $author$project$Update$MapViewer$update = F2(
 				}
 		}
 	});
-var $author$project$Update$Notifications$HideToast = {$: 11};
+var $author$project$Update$Notifications$HideToast = {$: 12};
 var $author$project$Ports$autoConnect = _Platform_outgoingPort('autoConnect', $elm$json$Json$Encode$string);
 var $author$project$Model$getConnectionState = F2(
 	function (serverUrl, data) {
 		return A2($author$project$Model$getServerData, serverUrl, data).an;
 	});
+var $author$project$Api$Encode$getFileAccesses = F2(
+	function (serverUrl, sessionId) {
+		return $elm$json$Json$Encode$object(
+			_List_fromArray(
+				[
+					_Utils_Tuple2(
+					'serverUrl',
+					$elm$json$Json$Encode$string(serverUrl)),
+					_Utils_Tuple2(
+					'sessionId',
+					$elm$json$Json$Encode$string(sessionId))
+				]));
+	});
+var $author$project$Ports$getFileAccesses = _Platform_outgoingPort('getFileAccesses', $elm$core$Basics$identity);
 var $author$project$Api$Encode$getLatestTurn = F2(
 	function (serverUrl, sessionId) {
 		return $elm$json$Json$Encode$object(
@@ -13815,12 +13890,12 @@ var $author$project$Update$Helpers$removeSessionTurn = F4(
 						var currentTurns = A2(
 							$elm$core$Maybe$withDefault,
 							$elm$core$Dict$empty,
-							A2($elm$core$Dict$get, sessionId, sd.cP));
+							A2($elm$core$Dict$get, sessionId, sd.cT));
 						var newTurns = A2($elm$core$Dict$remove, year, currentTurns);
 						return _Utils_update(
 							sd,
 							{
-								cP: A3($elm$core$Dict$insert, sessionId, newTurns, sd.cP)
+								cT: A3($elm$core$Dict$insert, sessionId, newTurns, sd.cT)
 							});
 					},
 					model.aQ)
@@ -13859,11 +13934,11 @@ var $author$project$Update$Notifications$update = F2(
 						A2(
 							$elm$core$Maybe$withDefault,
 							$elm$core$Set$empty,
-							A2($elm$core$Dict$get, sessionId, data.b2)));
+							A2($elm$core$Dict$get, sessionId, data.b5)));
 					return _Utils_update(
 						data,
 						{
-							b2: A3($elm$core$Dict$insert, sessionId, sessionConflicts, data.b2)
+							b5: A3($elm$core$Dict$insert, sessionId, sessionConflicts, data.b5)
 						});
 				};
 				return _Utils_Tuple2(
@@ -13888,23 +13963,23 @@ var $author$project$Update$Notifications$update = F2(
 							return _Utils_update(
 								sd,
 								{
-									bQ: _Utils_eq(
-										sd.bQ,
-										$elm$core$Maybe$Just(sessionId)) ? $elm$core$Maybe$Nothing : sd.bQ,
-									cQ: A2(
+									bS: _Utils_eq(
+										sd.bS,
+										$elm$core$Maybe$Just(sessionId)) ? $elm$core$Maybe$Nothing : sd.bS,
+									cU: A2(
 										$elm$core$List$filter,
 										function (s) {
-											return !_Utils_eq(s.d4, sessionId);
+											return !_Utils_eq(s.d9, sessionId);
 										},
-										sd.cQ)
+										sd.cU)
 								});
 						},
 						model.aQ);
 					var closeDetail = isSelectedServer && function () {
-						var _v3 = model.cH;
+						var _v3 = model.cK;
 						if (!_v3.$) {
 							var detail = _v3.a;
-							return _Utils_eq(detail.fg, sessionId);
+							return _Utils_eq(detail.fk, sessionId);
 						} else {
 							return false;
 						}
@@ -13912,7 +13987,7 @@ var $author$project$Update$Notifications$update = F2(
 					return _Utils_Tuple2(
 						closeDetail ? _Utils_update(
 							model,
-							{aQ: updatedServerData, cH: $elm$core$Maybe$Nothing}) : _Utils_update(
+							{aQ: updatedServerData, cK: $elm$core$Maybe$Nothing}) : _Utils_update(
 							model,
 							{aQ: updatedServerData}),
 						$elm$core$Platform$Cmd$none);
@@ -13938,18 +14013,18 @@ var $author$project$Update$Notifications$update = F2(
 										return _Utils_update(
 											sd,
 											{
-												bJ: A2(
+												bL: A2(
 													$elm$core$List$filter,
 													function (inv) {
-														return !_Utils_eq(inv.d4, invitationId);
+														return !_Utils_eq(inv.d9, invitationId);
 													},
-													sd.bJ),
-												cE: A2(
+													sd.bL),
+												cH: A2(
 													$elm$core$List$filter,
 													function (inv) {
-														return !_Utils_eq(inv.d4, invitationId);
+														return !_Utils_eq(inv.d9, invitationId);
 													},
-													sd.cE)
+													sd.cH)
 											});
 									},
 									model.aQ)
@@ -13983,11 +14058,11 @@ var $author$project$Update$Notifications$update = F2(
 								$author$project$Ports$getSessions(serverUrl),
 								function () {
 								if (isSelectedServer) {
-									var _v5 = model.cH;
+									var _v5 = model.cK;
 									if (!_v5.$) {
 										var detail = _v5.a;
 										return $author$project$Ports$getSession(
-											A2($author$project$Api$Encode$getSession, serverUrl, detail.fg));
+											A2($author$project$Api$Encode$getSession, serverUrl, detail.fk));
 									} else {
 										return $elm$core$Platform$Cmd$none;
 									}
@@ -14013,17 +14088,17 @@ var $author$project$Update$Notifications$update = F2(
 									return _Utils_update(
 										sd,
 										{
-											cN: A2($elm$core$Dict$remove, sessionId, sd.cN)
+											cR: A2($elm$core$Dict$remove, sessionId, sd.cR)
 										});
 								},
 								model.aQ)
 						}),
 					function () {
 						if (isSelectedServer) {
-							var _v6 = model.bi;
+							var _v6 = model.bk;
 							if ((!_v6.$) && (_v6.a.$ === 11)) {
 								var form = _v6.a.a;
-								return _Utils_eq(form.fg, sessionId) ? $author$project$Ports$getRules(
+								return _Utils_eq(form.fk, sessionId) ? $author$project$Ports$getRules(
 									A2($author$project$Api$Encode$getRules, serverUrl, sessionId)) : $elm$core$Platform$Cmd$none;
 							} else {
 								return $elm$core$Platform$Cmd$none;
@@ -14089,6 +14164,13 @@ var $author$project$Update$Notifications$update = F2(
 			case 9:
 				var serverUrl = msg.a;
 				var sessionId = msg.b;
+				return _Utils_Tuple2(
+					model,
+					$author$project$Ports$getFileAccesses(
+						A2($author$project$Api$Encode$getFileAccesses, serverUrl, sessionId)));
+			case 10:
+				var serverUrl = msg.a;
+				var sessionId = msg.b;
 				var action = msg.c;
 				return (action === 'deleted') ? _Utils_Tuple2(
 					A4($author$project$Update$Helpers$setTurnFailure, serverUrl, sessionId, $elm$core$Maybe$Nothing, model),
@@ -14096,7 +14178,7 @@ var $author$project$Update$Notifications$update = F2(
 					model,
 					$author$project$Ports$getTurnFailure(
 						A2($author$project$Api$Encode$getTurnFailure, serverUrl, sessionId)));
-			case 10:
+			case 11:
 				var serverUrl = msg.a;
 				var action = msg.c;
 				var maybeUserProfileId = msg.d;
@@ -14105,7 +14187,7 @@ var $author$project$Update$Notifications$update = F2(
 					var _v12 = serverData.an;
 					if (_v12.$ === 2) {
 						var info = _v12.a;
-						return $elm$core$Maybe$Just(info.fK);
+						return $elm$core$Maybe$Just(info.fO);
 					} else {
 						return $elm$core$Maybe$Nothing;
 					}
@@ -14122,7 +14204,7 @@ var $author$project$Update$Notifications$update = F2(
 					_Utils_update(
 						model,
 						{
-							c1: $elm$core$Maybe$Just('Your registration has been approved! Reconnecting...')
+							c5: $elm$core$Maybe$Just('Your registration has been approved! Reconnecting...')
 						}),
 					A2(
 						$elm$core$Task$perform,
@@ -14133,7 +14215,7 @@ var $author$project$Update$Notifications$update = F2(
 					_Utils_update(
 						model,
 						{
-							c1: $elm$core$Maybe$Just('Your registration has been rejected.')
+							c5: $elm$core$Maybe$Just('Your registration has been rejected.')
 						}),
 					A2(
 						$elm$core$Task$perform,
@@ -14156,7 +14238,7 @@ var $author$project$Update$Notifications$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{c1: $elm$core$Maybe$Nothing}),
+						{c5: $elm$core$Maybe$Nothing}),
 					$elm$core$Platform$Cmd$none);
 		}
 	});
@@ -14166,13 +14248,13 @@ var $author$project$Model$RaceBuilderDialog = function (a) {
 };
 var $author$project$Update$Helpers$updateRaceBuilderForm = F2(
 	function (model, updater) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 10)) {
 			var form = _v0.a.a;
 			return _Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$RaceBuilderDialog(
 							updater(form)))
 				});
@@ -14188,7 +14270,7 @@ var $author$project$Update$RaceBuilder$handleCreateRaceFromExisting = function (
 			function (f) {
 				return _Utils_update(
 					f,
-					{bT: $author$project$Model$EditMode});
+					{bV: $author$project$Model$EditMode});
 			}),
 		$elm$core$Platform$Cmd$none);
 };
@@ -14278,111 +14360,111 @@ var $author$project$Api$Encode$encodeRaceConfig = function (config) {
 			[
 				_Utils_Tuple2(
 				'singularName',
-				$elm$json$Json$Encode$string(config.fq)),
+				$elm$json$Json$Encode$string(config.fu)),
 				_Utils_Tuple2(
 				'pluralName',
-				$elm$json$Json$Encode$string(config.eR)),
+				$elm$json$Json$Encode$string(config.eV)),
 				_Utils_Tuple2(
 				'password',
-				$elm$json$Json$Encode$string(config.eL)),
+				$elm$json$Json$Encode$string(config.eP)),
 				_Utils_Tuple2(
 				'icon',
-				$elm$json$Json$Encode$int(config.d2)),
+				$elm$json$Json$Encode$int(config.d7)),
 				_Utils_Tuple2(
 				'prt',
 				$elm$json$Json$Encode$int(
-					$author$project$Api$PRT$toInt(config.eS))),
+					$author$project$Api$PRT$toInt(config.eW))),
 				_Utils_Tuple2(
 				'lrt',
 				A2(
 					$elm$json$Json$Encode$list,
 					A2($elm$core$Basics$composeL, $elm$json$Json$Encode$int, $author$project$Api$LRT$toInt),
-					config.ej)),
+					config.eo)),
 				_Utils_Tuple2(
 				'gravityCenter',
-				$elm$json$Json$Encode$int(config.dV)),
+				$elm$json$Json$Encode$int(config.d_)),
 				_Utils_Tuple2(
 				'gravityWidth',
-				$elm$json$Json$Encode$int(config.dX)),
+				$elm$json$Json$Encode$int(config.d0)),
 				_Utils_Tuple2(
 				'gravityImmune',
-				$elm$json$Json$Encode$bool(config.dW)),
+				$elm$json$Json$Encode$bool(config.d$)),
 				_Utils_Tuple2(
 				'temperatureCenter',
-				$elm$json$Json$Encode$int(config.fz)),
+				$elm$json$Json$Encode$int(config.fD)),
 				_Utils_Tuple2(
 				'temperatureWidth',
-				$elm$json$Json$Encode$int(config.fB)),
+				$elm$json$Json$Encode$int(config.fF)),
 				_Utils_Tuple2(
 				'temperatureImmune',
-				$elm$json$Json$Encode$bool(config.fA)),
+				$elm$json$Json$Encode$bool(config.fE)),
 				_Utils_Tuple2(
 				'radiationCenter',
-				$elm$json$Json$Encode$int(config.eV)),
+				$elm$json$Json$Encode$int(config.eZ)),
 				_Utils_Tuple2(
 				'radiationWidth',
-				$elm$json$Json$Encode$int(config.eX)),
+				$elm$json$Json$Encode$int(config.e$)),
 				_Utils_Tuple2(
 				'radiationImmune',
-				$elm$json$Json$Encode$bool(config.eW)),
+				$elm$json$Json$Encode$bool(config.e_)),
 				_Utils_Tuple2(
 				'growthRate',
-				$elm$json$Json$Encode$int(config.dY)),
+				$elm$json$Json$Encode$int(config.d1)),
 				_Utils_Tuple2(
 				'colonistsPerResource',
-				$elm$json$Json$Encode$int(config.dp)),
+				$elm$json$Json$Encode$int(config.du)),
 				_Utils_Tuple2(
 				'factoryOutput',
-				$elm$json$Json$Encode$int(config.dQ)),
+				$elm$json$Json$Encode$int(config.dV)),
 				_Utils_Tuple2(
 				'factoryCost',
-				$elm$json$Json$Encode$int(config.dO)),
+				$elm$json$Json$Encode$int(config.dT)),
 				_Utils_Tuple2(
 				'factoryCount',
-				$elm$json$Json$Encode$int(config.dP)),
+				$elm$json$Json$Encode$int(config.dU)),
 				_Utils_Tuple2(
 				'factoriesUseLessGerm',
-				$elm$json$Json$Encode$bool(config.dN)),
+				$elm$json$Json$Encode$bool(config.dS)),
 				_Utils_Tuple2(
 				'mineOutput',
-				$elm$json$Json$Encode$int(config.eq)),
+				$elm$json$Json$Encode$int(config.ev)),
 				_Utils_Tuple2(
 				'mineCost',
-				$elm$json$Json$Encode$int(config.eo)),
+				$elm$json$Json$Encode$int(config.et)),
 				_Utils_Tuple2(
 				'mineCount',
-				$elm$json$Json$Encode$int(config.ep)),
+				$elm$json$Json$Encode$int(config.eu)),
 				_Utils_Tuple2(
 				'researchEnergy',
 				$elm$json$Json$Encode$int(
-					$author$project$Api$ResearchLevel$toInt(config.e3))),
+					$author$project$Api$ResearchLevel$toInt(config.e7))),
 				_Utils_Tuple2(
 				'researchWeapons',
 				$elm$json$Json$Encode$int(
-					$author$project$Api$ResearchLevel$toInt(config.e5))),
+					$author$project$Api$ResearchLevel$toInt(config.e9))),
 				_Utils_Tuple2(
 				'researchPropulsion',
 				$elm$json$Json$Encode$int(
-					$author$project$Api$ResearchLevel$toInt(config.e4))),
+					$author$project$Api$ResearchLevel$toInt(config.e8))),
 				_Utils_Tuple2(
 				'researchConstruction',
 				$elm$json$Json$Encode$int(
-					$author$project$Api$ResearchLevel$toInt(config.e1))),
+					$author$project$Api$ResearchLevel$toInt(config.e5))),
 				_Utils_Tuple2(
 				'researchElectronics',
 				$elm$json$Json$Encode$int(
-					$author$project$Api$ResearchLevel$toInt(config.e2))),
+					$author$project$Api$ResearchLevel$toInt(config.e6))),
 				_Utils_Tuple2(
 				'researchBiotech',
 				$elm$json$Json$Encode$int(
-					$author$project$Api$ResearchLevel$toInt(config.e0))),
+					$author$project$Api$ResearchLevel$toInt(config.e4))),
 				_Utils_Tuple2(
 				'techsStartHigh',
-				$elm$json$Json$Encode$bool(config.fy)),
+				$elm$json$Json$Encode$bool(config.fC)),
 				_Utils_Tuple2(
 				'leftoverPointsOn',
 				$elm$json$Json$Encode$int(
-					$author$project$Api$LeftoverPointsOption$toInt(config.ei)))
+					$author$project$Api$LeftoverPointsOption$toInt(config.en)))
 			]));
 };
 var $author$project$Api$Encode$validateRaceConfig = F2(
@@ -14401,18 +14483,18 @@ var $author$project$Api$Encode$validateRaceConfig = F2(
 var $author$project$Ports$validateRaceConfig = _Platform_outgoingPort('validateRaceConfig', $elm$core$Basics$identity);
 var $author$project$Update$RaceBuilder$updateRaceConfigAndValidate = F2(
 	function (model, configUpdater) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 10)) {
 			var form = _v0.a.a;
-			var newConfig = configUpdater(form.a8);
+			var newConfig = configUpdater(form.a9);
 			var newModel = _Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$RaceBuilderDialog(
 							_Utils_update(
 								form,
-								{a8: newConfig, cC: 'custom'})))
+								{a9: newConfig, cF: 'custom'})))
 				});
 			var _v1 = model.aP;
 			if (!_v1.$) {
@@ -14437,7 +14519,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								dV: A3($elm$core$Basics$clamp, 0, 100, c.dV + 1)
+								d_: A3($elm$core$Basics$clamp, 0, 100, c.d_ + 1)
 							});
 					};
 				case 2:
@@ -14445,7 +14527,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								dV: A3($elm$core$Basics$clamp, 0, 100, c.dV - 1)
+								d_: A3($elm$core$Basics$clamp, 0, 100, c.d_ - 1)
 							});
 					};
 				case 0:
@@ -14453,7 +14535,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								dX: A3($elm$core$Basics$clamp, 0, 50, c.dX + 1)
+								d0: A3($elm$core$Basics$clamp, 0, 50, c.d0 + 1)
 							});
 					};
 				case 1:
@@ -14461,7 +14543,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								dX: A3($elm$core$Basics$clamp, 0, 50, c.dX - 1)
+								d0: A3($elm$core$Basics$clamp, 0, 50, c.d0 - 1)
 							});
 					};
 				case 7:
@@ -14469,7 +14551,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								fz: A3($elm$core$Basics$clamp, 0, 100, c.fz + 1)
+								fD: A3($elm$core$Basics$clamp, 0, 100, c.fD + 1)
 							});
 					};
 				case 6:
@@ -14477,7 +14559,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								fz: A3($elm$core$Basics$clamp, 0, 100, c.fz - 1)
+								fD: A3($elm$core$Basics$clamp, 0, 100, c.fD - 1)
 							});
 					};
 				case 4:
@@ -14485,7 +14567,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								fB: A3($elm$core$Basics$clamp, 0, 50, c.fB + 1)
+								fF: A3($elm$core$Basics$clamp, 0, 50, c.fF + 1)
 							});
 					};
 				case 5:
@@ -14493,7 +14575,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								fB: A3($elm$core$Basics$clamp, 0, 50, c.fB - 1)
+								fF: A3($elm$core$Basics$clamp, 0, 50, c.fF - 1)
 							});
 					};
 				case 11:
@@ -14501,7 +14583,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								eV: A3($elm$core$Basics$clamp, 0, 100, c.eV + 1)
+								eZ: A3($elm$core$Basics$clamp, 0, 100, c.eZ + 1)
 							});
 					};
 				case 10:
@@ -14509,7 +14591,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								eV: A3($elm$core$Basics$clamp, 0, 100, c.eV - 1)
+								eZ: A3($elm$core$Basics$clamp, 0, 100, c.eZ - 1)
 							});
 					};
 				case 8:
@@ -14517,7 +14599,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								eX: A3($elm$core$Basics$clamp, 0, 50, c.eX + 1)
+								e$: A3($elm$core$Basics$clamp, 0, 50, c.e$ + 1)
 							});
 					};
 				default:
@@ -14525,7 +14607,7 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 						return _Utils_update(
 							c,
 							{
-								eX: A3($elm$core$Basics$clamp, 0, 50, c.eX - 1)
+								e$: A3($elm$core$Basics$clamp, 0, 50, c.e$ - 1)
 							});
 					};
 			}
@@ -14534,18 +14616,18 @@ var $author$project$Update$RaceBuilder$performHabButtonAction = F2(
 	});
 var $author$project$Update$RaceBuilder$handleHabButtonPressed = F2(
 	function (model, btn) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 10)) {
 			var form = _v0.a.a;
 			var newForm = _Utils_update(
 				form,
 				{
-					bF: $elm$core$Maybe$Just(btn)
+					bH: $elm$core$Maybe$Just(btn)
 				});
 			var modelWithHeld = _Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$RaceBuilderDialog(newForm))
 				});
 			return A2($author$project$Update$RaceBuilder$performHabButtonAction, modelWithHeld, btn);
@@ -14554,17 +14636,17 @@ var $author$project$Update$RaceBuilder$handleHabButtonPressed = F2(
 		}
 	});
 var $author$project$Update$RaceBuilder$handleHabButtonReleased = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 10)) {
 		var form = _v0.a.a;
 		var newForm = _Utils_update(
 			form,
-			{bF: $elm$core$Maybe$Nothing});
+			{bH: $elm$core$Maybe$Nothing});
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$RaceBuilderDialog(newForm))
 				}),
 			$elm$core$Platform$Cmd$none);
@@ -14573,10 +14655,10 @@ var $author$project$Update$RaceBuilder$handleHabButtonReleased = function (model
 	}
 };
 var $author$project$Update$RaceBuilder$handleHabButtonTick = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 10)) {
 		var form = _v0.a.a;
-		var _v1 = form.bF;
+		var _v1 = form.bH;
 		if (!_v1.$) {
 			var btn = _v1.a;
 			return A2($author$project$Update$RaceBuilder$performHabButtonAction, model, btn);
@@ -14613,7 +14695,7 @@ var $author$project$Update$RaceBuilder$handleLoadRaceTemplate = F2(
 					function (f) {
 						return _Utils_update(
 							f,
-							{cC: templateName});
+							{cF: templateName});
 					}),
 				$author$project$Ports$getRaceTemplate(
 					A2($author$project$Api$Encode$getRaceTemplate, serverUrl, templateName)));
@@ -14622,20 +14704,20 @@ var $author$project$Update$RaceBuilder$handleLoadRaceTemplate = F2(
 		}
 	});
 var $author$project$Model$IdentityTab = 0;
-var $author$project$Model$defaultRaceConfig = {dp: 1000, dN: false, dO: 10, dP: 10, dQ: 10, dV: 50, dW: false, dX: 35, dY: 15, d2: 1, ei: 0, ej: _List_Nil, eo: 5, ep: 10, eq: 10, eL: '', eR: 'Humanoids', eS: 9, eV: 50, eW: false, eX: 35, e0: 1, e1: 1, e2: 1, e3: 1, e4: 1, e5: 1, fq: 'Humanoid', fy: false, fz: 50, fA: false, fB: 35};
-var $author$project$Model$emptyHabitabilityDisplay = {dW: false, bA: '', bB: '', bC: '', eW: false, cn: '', co: '', cp: '', fA: false, cZ: '', c_: '', c$: ''};
+var $author$project$Model$defaultRaceConfig = {du: 1000, dS: false, dT: 10, dU: 10, dV: 10, d_: 50, d$: false, d0: 35, d1: 15, d7: 1, en: 0, eo: _List_Nil, et: 5, eu: 10, ev: 10, eP: '', eV: 'Humanoids', eW: 9, eZ: 50, e_: false, e$: 35, e4: 1, e5: 1, e6: 1, e7: 1, e8: 1, e9: 1, fu: 'Humanoid', fC: false, fD: 50, fE: false, fF: 35};
+var $author$project$Model$emptyHabitabilityDisplay = {d$: false, bC: '', bD: '', bE: '', e_: false, cq: '', cr: '', cs: '', fE: false, c1: '', c2: '', c3: ''};
 var $author$project$Model$emptyRaceBuilderForm = function (origin) {
 	return {
 		aZ: 0,
-		a8: $author$project$Model$defaultRaceConfig,
-		dI: $elm$core$Maybe$Nothing,
-		bF: $elm$core$Maybe$Nothing,
+		a9: $author$project$Model$defaultRaceConfig,
+		dN: $elm$core$Maybe$Nothing,
+		bH: $elm$core$Maybe$Nothing,
 		R: false,
-		bT: $author$project$Model$EditMode,
-		b4: origin,
-		cC: 'humanoid',
+		bV: $author$project$Model$EditMode,
+		b7: origin,
+		cF: 'humanoid',
 		e: false,
-		c5: {bm: _List_Nil, bD: $author$project$Model$emptyHabitabilityDisplay, bL: false, bR: _List_Nil, cf: 0, ck: _List_Nil, c7: _List_Nil}
+		c9: {bo: _List_Nil, bF: $author$project$Model$emptyHabitabilityDisplay, bN: false, bT: _List_Nil, ci: 0, cn: _List_Nil, db: _List_Nil}
 	};
 };
 var $author$project$Update$RaceBuilder$handleOpenRaceBuilder = F2(
@@ -14648,7 +14730,7 @@ var $author$project$Update$RaceBuilder$handleOpenRaceBuilder = F2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$RaceBuilderDialog(form))
 					}),
 				$author$project$Ports$getRaceTemplate(
@@ -14674,7 +14756,7 @@ var $author$project$Ports$getSessionPlayerRace = _Platform_outgoingPort('getSess
 var $author$project$Update$RaceBuilder$handleRaceBuilderSaved = F2(
 	function (model, result) {
 		if (!result.$) {
-			var _v1 = _Utils_Tuple2(model.bi, model.aP);
+			var _v1 = _Utils_Tuple2(model.bk, model.aP);
 			if (((!_v1.a.$) && (_v1.a.a.$ === 10)) && (!_v1.b.$)) {
 				var form = _v1.a.a.a;
 				var serverUrl = _v1.b.a;
@@ -14683,7 +14765,7 @@ var $author$project$Update$RaceBuilder$handleRaceBuilderSaved = F2(
 						$author$project$Ports$getRaces(serverUrl)
 					]);
 				var allCmds = function () {
-					var _v2 = form.b4;
+					var _v2 = form.b7;
 					if (_v2.$ === 1) {
 						var sessionId = _v2.a;
 						return _Utils_ap(
@@ -14701,13 +14783,13 @@ var $author$project$Update$RaceBuilder$handleRaceBuilderSaved = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{bi: $elm$core$Maybe$Nothing}),
+						{bk: $elm$core$Maybe$Nothing}),
 					$elm$core$Platform$Cmd$batch(allCmds));
 			} else {
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{bi: $elm$core$Maybe$Nothing}),
+						{bk: $elm$core$Maybe$Nothing}),
 					$elm$core$Platform$Cmd$none);
 			}
 		} else {
@@ -14720,7 +14802,7 @@ var $author$project$Update$RaceBuilder$handleRaceBuilderSaved = F2(
 						return _Utils_update(
 							f,
 							{
-								dI: $elm$core$Maybe$Just(err),
+								dN: $elm$core$Maybe$Just(err),
 								e: false
 							});
 					}),
@@ -14738,7 +14820,7 @@ var $author$project$Update$RaceBuilder$handleRaceBuilderValidationReceived = F2(
 					function (f) {
 						return _Utils_update(
 							f,
-							{c5: validation});
+							{c9: validation});
 					}),
 				$elm$core$Platform$Cmd$none);
 		} else {
@@ -14751,7 +14833,7 @@ var $author$project$Update$RaceBuilder$handleRaceBuilderValidationReceived = F2(
 						return _Utils_update(
 							f,
 							{
-								dI: $elm$core$Maybe$Just(err)
+								dN: $elm$core$Maybe$Just(err)
 							});
 					}),
 				$elm$core$Platform$Cmd$none);
@@ -14771,7 +14853,7 @@ var $author$project$Update$RaceBuilder$handleRaceFileLoaded = F2(
 						function (f) {
 							return _Utils_update(
 								f,
-								{a8: config, R: false});
+								{a9: config, R: false});
 						}),
 					$author$project$Ports$validateRaceConfig(
 						A2($author$project$Api$Encode$validateRaceConfig, serverUrl, config)));
@@ -14783,7 +14865,7 @@ var $author$project$Update$RaceBuilder$handleRaceFileLoaded = F2(
 						function (f) {
 							return _Utils_update(
 								f,
-								{a8: config, R: false});
+								{a9: config, R: false});
 						}),
 					$elm$core$Platform$Cmd$none);
 			}
@@ -14797,7 +14879,7 @@ var $author$project$Update$RaceBuilder$handleRaceFileLoaded = F2(
 						return _Utils_update(
 							f,
 							{
-								dI: $elm$core$Maybe$Just(err),
+								dN: $elm$core$Maybe$Just(err),
 								R: false
 							});
 					}),
@@ -14814,7 +14896,7 @@ var $author$project$Update$RaceBuilder$handleRaceTemplateLoaded = F2(
 				function (f) {
 					return _Utils_update(
 						f,
-						{a8: config});
+						{a9: config});
 				});
 			var _v1 = model.aP;
 			if (!_v1.$) {
@@ -14836,8 +14918,8 @@ var $author$project$Update$RaceBuilder$handleRaceTemplateLoaded = F2(
 						return _Utils_update(
 							f,
 							{
-								dI: $elm$core$Maybe$Just(err),
-								cC: 'custom'
+								dN: $elm$core$Maybe$Just(err),
+								cF: 'custom'
 							});
 					}),
 				$elm$core$Platform$Cmd$none);
@@ -14851,7 +14933,7 @@ var $author$project$Update$RaceBuilder$handleSelectCustomTemplate = function (mo
 			function (f) {
 				return _Utils_update(
 					f,
-					{cC: 'custom'});
+					{cF: 'custom'});
 			}),
 		$elm$core$Platform$Cmd$none);
 };
@@ -14897,13 +14979,13 @@ var $author$project$Api$Encode$buildAndSaveRace = F3(
 	});
 var $author$project$Ports$buildAndSaveRace = _Platform_outgoingPort('buildAndSaveRace', $elm$core$Basics$identity);
 var $author$project$Update$RaceBuilder$handleSubmitRaceBuilder = function (model) {
-	var _v0 = _Utils_Tuple2(model.bi, model.aP);
+	var _v0 = _Utils_Tuple2(model.bk, model.aP);
 	if (((!_v0.a.$) && (_v0.a.a.$ === 10)) && (!_v0.b.$)) {
 		var form = _v0.a.a.a;
 		var serverUrl = _v0.b.a;
-		if (form.c5.bL) {
+		if (form.c9.bN) {
 			var maybeSessionId = function () {
-				var _v1 = form.b4;
+				var _v1 = form.b7;
 				if (_v1.$ === 1) {
 					var sessionId = _v1.a;
 					return $elm$core$Maybe$Just(sessionId);
@@ -14918,10 +15000,10 @@ var $author$project$Update$RaceBuilder$handleSubmitRaceBuilder = function (model
 					function (f) {
 						return _Utils_update(
 							f,
-							{dI: $elm$core$Maybe$Nothing, e: true});
+							{dN: $elm$core$Maybe$Nothing, e: true});
 					}),
 				$author$project$Ports$buildAndSaveRace(
-					A3($author$project$Api$Encode$buildAndSaveRace, serverUrl, form.a8, maybeSessionId)));
+					A3($author$project$Api$Encode$buildAndSaveRace, serverUrl, form.a9, maybeSessionId)));
 		} else {
 			return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 		}
@@ -14965,19 +15047,19 @@ var $author$project$Update$RaceBuilder$handleToggleRaceBuilderLRT = F2(
 			$author$project$Update$RaceBuilder$updateRaceConfigAndValidate,
 			model,
 			function (c) {
-				return A2($elm$core$List$member, lrt, c.ej) ? _Utils_update(
+				return A2($elm$core$List$member, lrt, c.eo) ? _Utils_update(
 					c,
 					{
-						ej: A2(
+						eo: A2(
 							$elm$core$List$filter,
 							function (l) {
 								return !_Utils_eq(l, lrt);
 							},
-							c.ej)
+							c.eo)
 					}) : _Utils_update(
 					c,
 					{
-						ej: A2($elm$core$List$cons, lrt, c.ej)
+						eo: A2($elm$core$List$cons, lrt, c.eo)
 					});
 			});
 	});
@@ -14989,7 +15071,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderColonistsPerResour
 			function (c) {
 				return _Utils_update(
 					c,
-					{dp: val});
+					{du: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderFactoriesUseLessGerm = F2(
@@ -15000,7 +15082,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderFactoriesUseLessGe
 			function (c) {
 				return _Utils_update(
 					c,
-					{dN: val});
+					{dS: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderFactoryCost = F2(
@@ -15011,7 +15093,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderFactoryCost = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{dO: val});
+					{dT: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderFactoryCount = F2(
@@ -15022,7 +15104,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderFactoryCount = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{dP: val});
+					{dU: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderFactoryOutput = F2(
@@ -15033,7 +15115,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderFactoryOutput = F2
 			function (c) {
 				return _Utils_update(
 					c,
-					{dQ: val});
+					{dV: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderGravityCenter = F2(
@@ -15044,7 +15126,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderGravityCenter = F2
 			function (c) {
 				return _Utils_update(
 					c,
-					{dV: val});
+					{d_: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderGravityImmune = F2(
@@ -15055,7 +15137,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderGravityImmune = F2
 			function (c) {
 				return _Utils_update(
 					c,
-					{dW: val});
+					{d$: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderGravityWidth = F2(
@@ -15066,7 +15148,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderGravityWidth = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{dX: val});
+					{d0: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderGrowthRate = F2(
@@ -15077,7 +15159,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderGrowthRate = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{dY: val});
+					{d1: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderIcon = F2(
@@ -15088,7 +15170,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderIcon = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{d2: icon});
+					{d7: icon});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderLeftoverPoints = F2(
@@ -15099,7 +15181,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderLeftoverPoints = F
 			function (c) {
 				return _Utils_update(
 					c,
-					{ei: option});
+					{en: option});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderMineCost = F2(
@@ -15110,7 +15192,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderMineCost = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{eo: val});
+					{et: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderMineCount = F2(
@@ -15121,7 +15203,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderMineCount = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{ep: val});
+					{eu: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderMineOutput = F2(
@@ -15132,7 +15214,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderMineOutput = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{eq: val});
+					{ev: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderPRT = F2(
@@ -15143,7 +15225,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderPRT = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{eS: prt});
+					{eW: prt});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderPassword = F2(
@@ -15154,7 +15236,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderPassword = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{eL: password});
+					{eP: password});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderPluralName = F2(
@@ -15165,7 +15247,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderPluralName = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{eR: name});
+					{eV: name});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderRadiationCenter = F2(
@@ -15176,7 +15258,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderRadiationCenter = 
 			function (c) {
 				return _Utils_update(
 					c,
-					{eV: val});
+					{eZ: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderRadiationImmune = F2(
@@ -15187,7 +15269,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderRadiationImmune = 
 			function (c) {
 				return _Utils_update(
 					c,
-					{eW: val});
+					{e_: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderRadiationWidth = F2(
@@ -15198,7 +15280,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderRadiationWidth = F
 			function (c) {
 				return _Utils_update(
 					c,
-					{eX: val});
+					{e$: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchBiotech = F2(
@@ -15209,7 +15291,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchBiotech = 
 			function (c) {
 				return _Utils_update(
 					c,
-					{e0: val});
+					{e4: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchConstruction = F2(
@@ -15220,7 +15302,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchConstructi
 			function (c) {
 				return _Utils_update(
 					c,
-					{e1: val});
+					{e5: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchElectronics = F2(
@@ -15231,7 +15313,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchElectronic
 			function (c) {
 				return _Utils_update(
 					c,
-					{e2: val});
+					{e6: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchEnergy = F2(
@@ -15242,7 +15324,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchEnergy = F
 			function (c) {
 				return _Utils_update(
 					c,
-					{e3: val});
+					{e7: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchPropulsion = F2(
@@ -15253,7 +15335,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchPropulsion
 			function (c) {
 				return _Utils_update(
 					c,
-					{e4: val});
+					{e8: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchWeapons = F2(
@@ -15264,7 +15346,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderResearchWeapons = 
 			function (c) {
 				return _Utils_update(
 					c,
-					{e5: val});
+					{e9: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderSingularName = F2(
@@ -15275,7 +15357,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderSingularName = F2(
 			function (c) {
 				return _Utils_update(
 					c,
-					{fq: name});
+					{fu: name});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderTechsStartHigh = F2(
@@ -15286,7 +15368,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderTechsStartHigh = F
 			function (c) {
 				return _Utils_update(
 					c,
-					{fy: val});
+					{fC: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderTemperatureCenter = F2(
@@ -15297,7 +15379,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderTemperatureCenter 
 			function (c) {
 				return _Utils_update(
 					c,
-					{fz: val});
+					{fD: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderTemperatureImmune = F2(
@@ -15308,7 +15390,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderTemperatureImmune 
 			function (c) {
 				return _Utils_update(
 					c,
-					{fA: val});
+					{fE: val});
 			});
 	});
 var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderTemperatureWidth = F2(
@@ -15319,7 +15401,7 @@ var $author$project$Update$RaceBuilder$handleUpdateRaceBuilderTemperatureWidth =
 			function (c) {
 				return _Utils_update(
 					c,
-					{fB: val});
+					{fF: val});
 			});
 	});
 var $author$project$Model$FromRacesDialog = {$: 0};
@@ -15347,22 +15429,22 @@ var $author$project$Update$RaceBuilder$handleViewRaceInBuilder = F3(
 			var serverUrl = _v0.a;
 			var form = {
 				aZ: 0,
-				a8: $author$project$Model$defaultRaceConfig,
-				dI: $elm$core$Maybe$Nothing,
-				bF: $elm$core$Maybe$Nothing,
+				a9: $author$project$Model$defaultRaceConfig,
+				dN: $elm$core$Maybe$Nothing,
+				bH: $elm$core$Maybe$Nothing,
 				R: true,
-				bT: $author$project$Model$ViewMode(
-					{eU: raceId, ax: raceName}),
-				b4: $author$project$Model$FromRacesDialog,
-				cC: 'custom',
+				bV: $author$project$Model$ViewMode(
+					{eY: raceId, ax: raceName}),
+				b7: $author$project$Model$FromRacesDialog,
+				cF: 'custom',
 				e: false,
-				c5: {bm: _List_Nil, bD: $author$project$Model$emptyHabitabilityDisplay, bL: false, bR: _List_Nil, cf: 0, ck: _List_Nil, c7: _List_Nil}
+				c9: {bo: _List_Nil, bF: $author$project$Model$emptyHabitabilityDisplay, bN: false, bT: _List_Nil, ci: 0, cn: _List_Nil, db: _List_Nil}
 			};
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$RaceBuilderDialog(form))
 					}),
 				$author$project$Ports$loadRaceFileConfig(
@@ -15570,7 +15652,7 @@ var $author$project$Update$Races$handleGotRaces = F3(
 							function (sd) {
 								return _Utils_update(
 									sd,
-									{cm: races});
+									{cp: races});
 							},
 							model.aQ)
 					}),
@@ -15586,7 +15668,7 @@ var $author$project$Update$Races$handleGotRaces = F3(
 							function (sd) {
 								return _Utils_update(
 									sd,
-									{cm: _List_Nil});
+									{cp: _List_Nil});
 							},
 							model.aQ)
 					}),
@@ -15608,7 +15690,7 @@ var $author$project$Update$Races$handleGotSessionPlayerRace = F4(
 								return _Utils_update(
 									sd,
 									{
-										cM: A3($elm$core$Dict$insert, sessionId, race, sd.cM)
+										cQ: A3($elm$core$Dict$insert, sessionId, race, sd.cQ)
 									});
 							},
 							model.aQ)
@@ -15629,7 +15711,7 @@ var $author$project$Update$Races$handleOpenRacesDialog = function (model) {
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$RacesDialog($elm$core$Maybe$Nothing))
 				}),
 			$author$project$Ports$getRaces(serverUrl));
@@ -15638,7 +15720,7 @@ var $author$project$Update$Races$handleOpenRacesDialog = function (model) {
 	}
 };
 var $author$project$Model$emptySetupRaceForm = function (sessionId) {
-	return {dI: $elm$core$Maybe$Nothing, cA: $elm$core$Maybe$Nothing, fg: sessionId, e: false};
+	return {dN: $elm$core$Maybe$Nothing, cD: $elm$core$Maybe$Nothing, fk: sessionId, e: false};
 };
 var $author$project$Update$Races$handleOpenSetupRaceDialog = F2(
 	function (model, sessionId) {
@@ -15649,7 +15731,7 @@ var $author$project$Update$Races$handleOpenSetupRaceDialog = F2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$SetupRaceDialog(
 								$author$project$Model$emptySetupRaceForm(sessionId)))
 					}),
@@ -15665,7 +15747,7 @@ var $author$project$Update$Races$handleRaceDeleted = F3(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$RacesDialog($elm$core$Maybe$Nothing))
 					}),
 				$author$project$Ports$getRaces(serverUrl));
@@ -15675,7 +15757,7 @@ var $author$project$Update$Races$handleRaceDeleted = F3(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$RacesDialog(
 								$elm$core$Maybe$Just(err)))
 					}),
@@ -15692,7 +15774,7 @@ var $author$project$Update$Races$handleRaceDownloaded = F2(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -15713,7 +15795,7 @@ var $author$project$Update$Races$handleRaceUploaded = F3(
 								return _Utils_update(
 									sd,
 									{
-										cm: A2($elm$core$List$cons, newRace, currentData.cm)
+										cp: A2($elm$core$List$cons, newRace, currentData.cp)
 									});
 							},
 							model.aQ)
@@ -15725,20 +15807,20 @@ var $author$project$Update$Races$handleRaceUploaded = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
 	});
 var $author$project$Update$Helpers$updateSetupRaceForm = F2(
 	function (model, updater) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 9)) {
 			var form = _v0.a.a;
 			return _Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$SetupRaceDialog(
 							updater(form)))
 				});
@@ -15756,7 +15838,7 @@ var $author$project$Update$Races$handleSelectRaceForSession = F2(
 					return _Utils_update(
 						f,
 						{
-							cA: $elm$core$Maybe$Just(raceId)
+							cD: $elm$core$Maybe$Just(raceId)
 						});
 				}),
 			$elm$core$Platform$Cmd$none);
@@ -15765,10 +15847,10 @@ var $author$project$Update$Races$handleSetupRaceResult = F3(
 	function (model, serverUrl, result) {
 		if (!result.$) {
 			var sessionId = function () {
-				var _v2 = model.bi;
+				var _v2 = model.bk;
 				if ((!_v2.$) && (_v2.a.$ === 9)) {
 					var form = _v2.a.a;
-					return $elm$core$Maybe$Just(form.fg);
+					return $elm$core$Maybe$Just(form.fk);
 				} else {
 					return $elm$core$Maybe$Nothing;
 				}
@@ -15790,7 +15872,7 @@ var $author$project$Update$Races$handleSetupRaceResult = F3(
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
-					{bi: $elm$core$Maybe$Nothing}),
+					{bk: $elm$core$Maybe$Nothing}),
 				cmds);
 		} else {
 			var err = result.a;
@@ -15802,7 +15884,7 @@ var $author$project$Update$Races$handleSetupRaceResult = F3(
 						return _Utils_update(
 							f,
 							{
-								dI: $elm$core$Maybe$Just(err),
+								dN: $elm$core$Maybe$Just(err),
 								e: false
 							});
 					}),
@@ -15811,10 +15893,10 @@ var $author$project$Update$Races$handleSetupRaceResult = F3(
 	});
 var $author$project$Ports$setSessionRace = _Platform_outgoingPort('setSessionRace', $elm$core$Basics$identity);
 var $author$project$Update$Races$handleSubmitSetupRace = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 9)) {
 		var form = _v0.a.a;
-		var _v1 = _Utils_Tuple2(model.aP, form.cA);
+		var _v1 = _Utils_Tuple2(model.aP, form.cD);
 		if ((!_v1.a.$) && (!_v1.b.$)) {
 			var serverUrl = _v1.a.a;
 			var raceId = _v1.b.a;
@@ -15825,7 +15907,7 @@ var $author$project$Update$Races$handleSubmitSetupRace = function (model) {
 					function (f) {
 						return _Utils_update(
 							f,
-							{dI: $elm$core$Maybe$Nothing, e: true});
+							{dN: $elm$core$Maybe$Nothing, e: true});
 					}),
 				$author$project$Ports$setSessionRace(
 					$elm$json$Json$Encode$object(
@@ -15836,7 +15918,7 @@ var $author$project$Update$Races$handleSubmitSetupRace = function (model) {
 								$elm$json$Json$Encode$string(serverUrl)),
 								_Utils_Tuple2(
 								'sessionId',
-								$elm$json$Json$Encode$string(form.fg)),
+								$elm$json$Json$Encode$string(form.fk)),
 								_Utils_Tuple2(
 								'raceId',
 								$elm$json$Json$Encode$string(raceId))
@@ -15852,7 +15934,7 @@ var $author$project$Update$Races$handleSubmitSetupRace = function (model) {
 };
 var $author$project$Ports$uploadAndSetSessionRace = _Platform_outgoingPort('uploadAndSetSessionRace', $elm$core$Basics$identity);
 var $author$project$Update$Races$handleUploadAndSetRace = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 9)) {
 		var form = _v0.a.a;
 		var _v1 = model.aP;
@@ -15869,7 +15951,7 @@ var $author$project$Update$Races$handleUploadAndSetRace = function (model) {
 								$elm$json$Json$Encode$string(serverUrl)),
 								_Utils_Tuple2(
 								'sessionId',
-								$elm$json$Json$Encode$string(form.fg))
+								$elm$json$Json$Encode$string(form.fk))
 							]))));
 		} else {
 			return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
@@ -15948,13 +16030,13 @@ var $author$project$Update$Races$update = F2(
 	});
 var $author$project$Update$Helpers$updateRulesForm = F2(
 	function (model, updater) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 11)) {
 			var form = _v0.a.a;
 			return _Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$RulesDialog(
 							updater(form)))
 				});
@@ -15970,15 +16052,15 @@ var $author$project$Update$Rules$handleGotRules = F4(
 				_Utils_update(
 					model,
 					{
-						bi: function () {
-							var _v1 = model.bi;
+						bk: function () {
+							var _v1 = model.bk;
 							if ((!_v1.$) && (_v1.a.$ === 11)) {
 								var form = _v1.a.a;
 								return $elm$core$Maybe$Just(
 									$author$project$Model$RulesDialog(
 										_Utils_update(
 											form,
-											{R: false, e9: rules})));
+											{R: false, fd: rules})));
 							} else {
 								var other = _v1;
 								return other;
@@ -15991,7 +16073,7 @@ var $author$project$Update$Rules$handleGotRules = F4(
 								return _Utils_update(
 									sd,
 									{
-										cN: A3($elm$core$Dict$insert, sessionId, rules, sd.cN)
+										cR: A3($elm$core$Dict$insert, sessionId, rules, sd.cR)
 									});
 							},
 							model.aQ)
@@ -16007,14 +16089,14 @@ var $author$project$Update$Rules$handleGotRules = F4(
 						return _Utils_update(
 							f,
 							{
-								dI: $elm$core$Maybe$Just(err),
+								dN: $elm$core$Maybe$Just(err),
 								R: false
 							});
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
 	});
-var $author$project$Api$Rules$defaultRules = {db: false, dq: false, du: 1, dT: false, el: false, ey: false, eT: false, eY: $elm$core$Maybe$Nothing, fr: false, fs: 1, fG: 1, fO: true, fP: 4, fQ: 22, fR: true, fS: 100, fT: false, fU: 11000, fV: false, fW: 100, fX: false, fY: 100, fZ: 50, f_: false, f$: 100, f0: true, f1: 60, f2: 1};
+var $author$project$Api$Rules$defaultRules = {dg: false, dv: false, dz: 1, dY: false, eq: false, eC: false, eX: false, e0: $elm$core$Maybe$Nothing, fv: false, fw: 1, fK: 1, fS: true, fT: 4, fU: 22, fV: true, fW: 100, fX: false, fY: 11000, fZ: false, f_: 100, f$: false, f0: 100, f1: 50, f2: false, f3: 100, f4: true, f5: 60, f6: 1};
 var $author$project$Update$Rules$handleOpenRulesDialog = F3(
 	function (model, sessionId, rulesIsSet) {
 		var _v0 = model.aP;
@@ -16025,7 +16107,7 @@ var $author$project$Update$Rules$handleOpenRulesDialog = F3(
 				var _v5 = currentData.an;
 				if (_v5.$ === 2) {
 					var info = _v5.a;
-					return $elm$core$Maybe$Just(info.fK);
+					return $elm$core$Maybe$Just(info.fO);
 				} else {
 					return $elm$core$Maybe$Nothing;
 				}
@@ -16033,34 +16115,34 @@ var $author$project$Update$Rules$handleOpenRulesDialog = F3(
 			var isManager = function () {
 				var _v4 = _Utils_Tuple2(
 					currentUserId,
-					A2($author$project$Model$getSessionById, sessionId, currentData.cQ));
+					A2($author$project$Model$getSessionById, sessionId, currentData.cU));
 				if ((!_v4.a.$) && (!_v4.b.$)) {
 					var userId = _v4.a.a;
 					var session = _v4.b.a;
-					return A2($elm$core$List$member, userId, session.ek);
+					return A2($elm$core$List$member, userId, session.ep);
 				} else {
 					return false;
 				}
 			}();
-			var cachedRules = A2($elm$core$Dict$get, sessionId, currentData.cN);
+			var cachedRules = A2($elm$core$Dict$get, sessionId, currentData.cR);
 			var _v1 = function () {
 				var _v2 = _Utils_Tuple2(rulesIsSet, cachedRules);
 				if (_v2.a) {
 					if (!_v2.b.$) {
 						var rules = _v2.b.a;
 						return _Utils_Tuple2(
-							{dI: $elm$core$Maybe$Nothing, ed: isManager, R: false, e9: rules, fg: sessionId, e: false},
+							{dN: $elm$core$Maybe$Nothing, ei: isManager, R: false, fd: rules, fk: sessionId, e: false},
 							$elm$core$Platform$Cmd$none);
 					} else {
 						var _v3 = _v2.b;
 						return _Utils_Tuple2(
-							{dI: $elm$core$Maybe$Nothing, ed: isManager, R: true, e9: $author$project$Api$Rules$defaultRules, fg: sessionId, e: false},
+							{dN: $elm$core$Maybe$Nothing, ei: isManager, R: true, fd: $author$project$Api$Rules$defaultRules, fk: sessionId, e: false},
 							$author$project$Ports$getRules(
 								A2($author$project$Api$Encode$getRules, serverUrl, sessionId)));
 					}
 				} else {
 					return _Utils_Tuple2(
-						{dI: $elm$core$Maybe$Nothing, ed: isManager, R: false, e9: $author$project$Api$Rules$defaultRules, fg: sessionId, e: false},
+						{dN: $elm$core$Maybe$Nothing, ei: isManager, R: false, fd: $author$project$Api$Rules$defaultRules, fk: sessionId, e: false},
 						$elm$core$Platform$Cmd$none);
 				}
 			}();
@@ -16070,7 +16152,7 @@ var $author$project$Update$Rules$handleOpenRulesDialog = F3(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$RulesDialog(initialForm))
 					}),
 				cmd);
@@ -16080,7 +16162,7 @@ var $author$project$Update$Rules$handleOpenRulesDialog = F3(
 	});
 var $author$project$Update$Rules$handleRulesSet = F3(
 	function (model, serverUrl, result) {
-		var _v0 = _Utils_Tuple2(result, model.bi);
+		var _v0 = _Utils_Tuple2(result, model.bk);
 		if (!_v0.a.$) {
 			if ((!_v0.b.$) && (_v0.b.a.$ === 11)) {
 				var rules = _v0.a.a;
@@ -16089,7 +16171,7 @@ var $author$project$Update$Rules$handleRulesSet = F3(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Nothing,
+							bk: $elm$core$Maybe$Nothing,
 							aQ: A3(
 								$author$project$Model$updateServerData,
 								serverUrl,
@@ -16097,18 +16179,18 @@ var $author$project$Update$Rules$handleRulesSet = F3(
 									return _Utils_update(
 										sd,
 										{
-											cN: A3($elm$core$Dict$insert, form.fg, rules, sd.cN)
+											cR: A3($elm$core$Dict$insert, form.fk, rules, sd.cR)
 										});
 								},
 								model.aQ)
 						}),
 					$author$project$Ports$getSession(
-						A2($author$project$Api$Encode$getSession, serverUrl, form.fg)));
+						A2($author$project$Api$Encode$getSession, serverUrl, form.fk)));
 			} else {
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{bi: $elm$core$Maybe$Nothing}),
+						{bk: $elm$core$Maybe$Nothing}),
 					$elm$core$Platform$Cmd$none);
 			}
 		} else {
@@ -16121,7 +16203,7 @@ var $author$project$Update$Rules$handleRulesSet = F3(
 						return _Utils_update(
 							f,
 							{
-								dI: $elm$core$Maybe$Just(err),
+								dN: $elm$core$Maybe$Just(err),
 								e: false
 							});
 					}),
@@ -16188,92 +16270,92 @@ var $author$project$Api$Encode$encodeRules = function (r) {
 					_Utils_Tuple2(
 					'universeSize',
 					$elm$json$Json$Encode$int(
-						$author$project$Api$UniverseSize$toInt(r.fG))),
+						$author$project$Api$UniverseSize$toInt(r.fK))),
 					_Utils_Tuple2(
 					'density',
 					$elm$json$Json$Encode$int(
-						$author$project$Api$Density$toInt(r.du))),
+						$author$project$Api$Density$toInt(r.dz))),
 					_Utils_Tuple2(
 					'startingDistance',
 					$elm$json$Json$Encode$int(
-						$author$project$Api$StartingDistance$toInt(r.fs)))
+						$author$project$Api$StartingDistance$toInt(r.fw)))
 				]),
 			_Utils_ap(
-				A2($author$project$Api$Encode$encodeMaybeInt, 'randomSeed', r.eY),
+				A2($author$project$Api$Encode$encodeMaybeInt, 'randomSeed', r.e0),
 				_List_fromArray(
 					[
 						_Utils_Tuple2(
 						'maximumMinerals',
-						$elm$json$Json$Encode$bool(r.el)),
+						$elm$json$Json$Encode$bool(r.eq)),
 						_Utils_Tuple2(
 						'slowerTechAdvances',
-						$elm$json$Json$Encode$bool(r.fr)),
+						$elm$json$Json$Encode$bool(r.fv)),
 						_Utils_Tuple2(
 						'acceleratedBbsPlay',
-						$elm$json$Json$Encode$bool(r.db)),
+						$elm$json$Json$Encode$bool(r.dg)),
 						_Utils_Tuple2(
 						'noRandomEvents',
-						$elm$json$Json$Encode$bool(r.ey)),
+						$elm$json$Json$Encode$bool(r.eC)),
 						_Utils_Tuple2(
 						'computerPlayersFormAlliances',
-						$elm$json$Json$Encode$bool(r.dq)),
+						$elm$json$Json$Encode$bool(r.dv)),
 						_Utils_Tuple2(
 						'publicPlayerScores',
-						$elm$json$Json$Encode$bool(r.eT)),
+						$elm$json$Json$Encode$bool(r.eX)),
 						_Utils_Tuple2(
 						'galaxyClumping',
-						$elm$json$Json$Encode$bool(r.dT)),
+						$elm$json$Json$Encode$bool(r.dY)),
 						_Utils_Tuple2(
 						'vcOwnsPercentOfPlanets',
-						$elm$json$Json$Encode$bool(r.f0)),
+						$elm$json$Json$Encode$bool(r.f4)),
 						_Utils_Tuple2(
 						'vcOwnsPercentOfPlanetsValue',
-						$elm$json$Json$Encode$int(r.f1)),
+						$elm$json$Json$Encode$int(r.f5)),
 						_Utils_Tuple2(
 						'vcAttainTechInFields',
-						$elm$json$Json$Encode$bool(r.fO)),
+						$elm$json$Json$Encode$bool(r.fS)),
 						_Utils_Tuple2(
 						'vcAttainTechInFieldsTechValue',
-						$elm$json$Json$Encode$int(r.fQ)),
-						_Utils_Tuple2(
-						'vcAttainTechInFieldsFieldsValue',
-						$elm$json$Json$Encode$int(r.fP)),
-						_Utils_Tuple2(
-						'vcExceedScoreOf',
-						$elm$json$Json$Encode$bool(r.fT)),
-						_Utils_Tuple2(
-						'vcExceedScoreOfValue',
 						$elm$json$Json$Encode$int(r.fU)),
 						_Utils_Tuple2(
-						'vcExceedNextPlayerScoreBy',
-						$elm$json$Json$Encode$bool(r.fR)),
+						'vcAttainTechInFieldsFieldsValue',
+						$elm$json$Json$Encode$int(r.fT)),
 						_Utils_Tuple2(
-						'vcExceedNextPlayerScoreByValue',
-						$elm$json$Json$Encode$int(r.fS)),
-						_Utils_Tuple2(
-						'vcHasProductionCapacityOf',
-						$elm$json$Json$Encode$bool(r.fV)),
-						_Utils_Tuple2(
-						'vcHasProductionCapacityOfValue',
-						$elm$json$Json$Encode$int(r.fW)),
-						_Utils_Tuple2(
-						'vcOwnsCapitalShips',
-						$elm$json$Json$Encode$bool(r.f_)),
-						_Utils_Tuple2(
-						'vcOwnsCapitalShipsValue',
-						$elm$json$Json$Encode$int(r.f$)),
-						_Utils_Tuple2(
-						'vcHaveHighestScoreAfterYears',
+						'vcExceedScoreOf',
 						$elm$json$Json$Encode$bool(r.fX)),
 						_Utils_Tuple2(
-						'vcHaveHighestScoreAfterYearsValue',
+						'vcExceedScoreOfValue',
 						$elm$json$Json$Encode$int(r.fY)),
 						_Utils_Tuple2(
+						'vcExceedNextPlayerScoreBy',
+						$elm$json$Json$Encode$bool(r.fV)),
+						_Utils_Tuple2(
+						'vcExceedNextPlayerScoreByValue',
+						$elm$json$Json$Encode$int(r.fW)),
+						_Utils_Tuple2(
+						'vcHasProductionCapacityOf',
+						$elm$json$Json$Encode$bool(r.fZ)),
+						_Utils_Tuple2(
+						'vcHasProductionCapacityOfValue',
+						$elm$json$Json$Encode$int(r.f_)),
+						_Utils_Tuple2(
+						'vcOwnsCapitalShips',
+						$elm$json$Json$Encode$bool(r.f2)),
+						_Utils_Tuple2(
+						'vcOwnsCapitalShipsValue',
+						$elm$json$Json$Encode$int(r.f3)),
+						_Utils_Tuple2(
+						'vcHaveHighestScoreAfterYears',
+						$elm$json$Json$Encode$bool(r.f$)),
+						_Utils_Tuple2(
+						'vcHaveHighestScoreAfterYearsValue',
+						$elm$json$Json$Encode$int(r.f0)),
+						_Utils_Tuple2(
 						'vcWinnerMustMeet',
-						$elm$json$Json$Encode$int(r.f2)),
+						$elm$json$Json$Encode$int(r.f6)),
 						_Utils_Tuple2(
 						'vcMinYearsBeforeWinner',
-						$elm$json$Json$Encode$int(r.fZ))
+						$elm$json$Json$Encode$int(r.f1))
 					]))));
 };
 var $author$project$Api$Encode$setRules = F3(
@@ -16294,7 +16376,7 @@ var $author$project$Api$Encode$setRules = F3(
 	});
 var $author$project$Ports$setRules = _Platform_outgoingPort('setRules', $elm$core$Basics$identity);
 var $author$project$Update$Rules$handleSubmitRules = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 11)) {
 		var form = _v0.a.a;
 		var _v1 = model.aP;
@@ -16307,10 +16389,10 @@ var $author$project$Update$Rules$handleSubmitRules = function (model) {
 					function (f) {
 						return _Utils_update(
 							f,
-							{dI: $elm$core$Maybe$Nothing, e: true});
+							{dN: $elm$core$Maybe$Nothing, e: true});
 					}),
 				$author$project$Ports$setRules(
-					A3($author$project$Api$Encode$setRules, serverUrl, form.fg, form.e9)));
+					A3($author$project$Api$Encode$setRules, serverUrl, form.fk, form.fd)));
 		} else {
 			return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 		}
@@ -16327,7 +16409,7 @@ var $author$project$Update$Helpers$updateRules = F2(
 				return _Utils_update(
 					form,
 					{
-						e9: rulesUpdater(form.e9)
+						fd: rulesUpdater(form.fd)
 					});
 			});
 	});
@@ -16340,7 +16422,7 @@ var $author$project$Update$Rules$handleUpdateRulesAcceleratedBbsPlay = F2(
 				function (r) {
 					return _Utils_update(
 						r,
-						{db: val});
+						{dg: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16353,7 +16435,7 @@ var $author$project$Update$Rules$handleUpdateRulesComputerPlayersFormAlliances =
 				function (r) {
 					return _Utils_update(
 						r,
-						{dq: val});
+						{dv: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16366,7 +16448,7 @@ var $author$project$Update$Rules$handleUpdateRulesDensity = F2(
 				function (r) {
 					return _Utils_update(
 						r,
-						{du: val});
+						{dz: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16379,7 +16461,7 @@ var $author$project$Update$Rules$handleUpdateRulesGalaxyClumping = F2(
 				function (r) {
 					return _Utils_update(
 						r,
-						{dT: val});
+						{dY: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16392,7 +16474,7 @@ var $author$project$Update$Rules$handleUpdateRulesMaximumMinerals = F2(
 				function (r) {
 					return _Utils_update(
 						r,
-						{el: val});
+						{eq: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16405,7 +16487,7 @@ var $author$project$Update$Rules$handleUpdateRulesNoRandomEvents = F2(
 				function (r) {
 					return _Utils_update(
 						r,
-						{ey: val});
+						{eC: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16418,7 +16500,7 @@ var $author$project$Update$Rules$handleUpdateRulesPublicPlayerScores = F2(
 				function (r) {
 					return _Utils_update(
 						r,
-						{eT: val});
+						{eX: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16431,7 +16513,7 @@ var $author$project$Update$Rules$handleUpdateRulesSlowerTechAdvances = F2(
 				function (r) {
 					return _Utils_update(
 						r,
-						{fr: val});
+						{fv: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16444,7 +16526,7 @@ var $author$project$Update$Rules$handleUpdateRulesStartingDistance = F2(
 				function (r) {
 					return _Utils_update(
 						r,
-						{fs: val});
+						{fw: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16457,7 +16539,7 @@ var $author$project$Update$Rules$handleUpdateRulesUniverseSize = F2(
 				function (r) {
 					return _Utils_update(
 						r,
-						{fG: val});
+						{fK: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16470,7 +16552,7 @@ var $author$project$Update$Rules$handleUpdateRulesVcAttainTechInFields = F2(
 				function (r) {
 					return _Utils_update(
 						r,
-						{fO: val});
+						{fS: val});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -16484,77 +16566,15 @@ var $author$project$Update$Rules$handleUpdateRulesVcAttainTechInFieldsFieldsValu
 					return _Utils_update(
 						r,
 						{
-							fP: A2(
+							fT: A2(
 								$elm$core$Maybe$withDefault,
-								r.fP,
+								r.fT,
 								$elm$core$String$toInt(val))
 						});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
 var $author$project$Update$Rules$handleUpdateRulesVcAttainTechInFieldsTechValue = F2(
-	function (model, val) {
-		return _Utils_Tuple2(
-			A2(
-				$author$project$Update$Helpers$updateRules,
-				model,
-				function (r) {
-					return _Utils_update(
-						r,
-						{
-							fQ: A2(
-								$elm$core$Maybe$withDefault,
-								r.fQ,
-								$elm$core$String$toInt(val))
-						});
-				}),
-			$elm$core$Platform$Cmd$none);
-	});
-var $author$project$Update$Rules$handleUpdateRulesVcExceedNextPlayerScoreBy = F2(
-	function (model, val) {
-		return _Utils_Tuple2(
-			A2(
-				$author$project$Update$Helpers$updateRules,
-				model,
-				function (r) {
-					return _Utils_update(
-						r,
-						{fR: val});
-				}),
-			$elm$core$Platform$Cmd$none);
-	});
-var $author$project$Update$Rules$handleUpdateRulesVcExceedNextPlayerScoreByValue = F2(
-	function (model, val) {
-		return _Utils_Tuple2(
-			A2(
-				$author$project$Update$Helpers$updateRules,
-				model,
-				function (r) {
-					return _Utils_update(
-						r,
-						{
-							fS: A2(
-								$elm$core$Maybe$withDefault,
-								r.fS,
-								$elm$core$String$toInt(val))
-						});
-				}),
-			$elm$core$Platform$Cmd$none);
-	});
-var $author$project$Update$Rules$handleUpdateRulesVcExceedScoreOf = F2(
-	function (model, val) {
-		return _Utils_Tuple2(
-			A2(
-				$author$project$Update$Helpers$updateRules,
-				model,
-				function (r) {
-					return _Utils_update(
-						r,
-						{fT: val});
-				}),
-			$elm$core$Platform$Cmd$none);
-	});
-var $author$project$Update$Rules$handleUpdateRulesVcExceedScoreOfValue = F2(
 	function (model, val) {
 		return _Utils_Tuple2(
 			A2(
@@ -16572,7 +16592,7 @@ var $author$project$Update$Rules$handleUpdateRulesVcExceedScoreOfValue = F2(
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
-var $author$project$Update$Rules$handleUpdateRulesVcHasProductionCapacityOf = F2(
+var $author$project$Update$Rules$handleUpdateRulesVcExceedNextPlayerScoreBy = F2(
 	function (model, val) {
 		return _Utils_Tuple2(
 			A2(
@@ -16585,7 +16605,7 @@ var $author$project$Update$Rules$handleUpdateRulesVcHasProductionCapacityOf = F2
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
-var $author$project$Update$Rules$handleUpdateRulesVcHasProductionCapacityOfValue = F2(
+var $author$project$Update$Rules$handleUpdateRulesVcExceedNextPlayerScoreByValue = F2(
 	function (model, val) {
 		return _Utils_Tuple2(
 			A2(
@@ -16603,7 +16623,7 @@ var $author$project$Update$Rules$handleUpdateRulesVcHasProductionCapacityOfValue
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
-var $author$project$Update$Rules$handleUpdateRulesVcHaveHighestScoreAfterYears = F2(
+var $author$project$Update$Rules$handleUpdateRulesVcExceedScoreOf = F2(
 	function (model, val) {
 		return _Utils_Tuple2(
 			A2(
@@ -16616,7 +16636,7 @@ var $author$project$Update$Rules$handleUpdateRulesVcHaveHighestScoreAfterYears =
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
-var $author$project$Update$Rules$handleUpdateRulesVcHaveHighestScoreAfterYearsValue = F2(
+var $author$project$Update$Rules$handleUpdateRulesVcExceedScoreOfValue = F2(
 	function (model, val) {
 		return _Utils_Tuple2(
 			A2(
@@ -16634,69 +16654,69 @@ var $author$project$Update$Rules$handleUpdateRulesVcHaveHighestScoreAfterYearsVa
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
+var $author$project$Update$Rules$handleUpdateRulesVcHasProductionCapacityOf = F2(
+	function (model, val) {
+		return _Utils_Tuple2(
+			A2(
+				$author$project$Update$Helpers$updateRules,
+				model,
+				function (r) {
+					return _Utils_update(
+						r,
+						{fZ: val});
+				}),
+			$elm$core$Platform$Cmd$none);
+	});
+var $author$project$Update$Rules$handleUpdateRulesVcHasProductionCapacityOfValue = F2(
+	function (model, val) {
+		return _Utils_Tuple2(
+			A2(
+				$author$project$Update$Helpers$updateRules,
+				model,
+				function (r) {
+					return _Utils_update(
+						r,
+						{
+							f_: A2(
+								$elm$core$Maybe$withDefault,
+								r.f_,
+								$elm$core$String$toInt(val))
+						});
+				}),
+			$elm$core$Platform$Cmd$none);
+	});
+var $author$project$Update$Rules$handleUpdateRulesVcHaveHighestScoreAfterYears = F2(
+	function (model, val) {
+		return _Utils_Tuple2(
+			A2(
+				$author$project$Update$Helpers$updateRules,
+				model,
+				function (r) {
+					return _Utils_update(
+						r,
+						{f$: val});
+				}),
+			$elm$core$Platform$Cmd$none);
+	});
+var $author$project$Update$Rules$handleUpdateRulesVcHaveHighestScoreAfterYearsValue = F2(
+	function (model, val) {
+		return _Utils_Tuple2(
+			A2(
+				$author$project$Update$Helpers$updateRules,
+				model,
+				function (r) {
+					return _Utils_update(
+						r,
+						{
+							f0: A2(
+								$elm$core$Maybe$withDefault,
+								r.f0,
+								$elm$core$String$toInt(val))
+						});
+				}),
+			$elm$core$Platform$Cmd$none);
+	});
 var $author$project$Update$Rules$handleUpdateRulesVcMinYearsBeforeWinner = F2(
-	function (model, val) {
-		return _Utils_Tuple2(
-			A2(
-				$author$project$Update$Helpers$updateRules,
-				model,
-				function (r) {
-					return _Utils_update(
-						r,
-						{
-							fZ: A2(
-								$elm$core$Maybe$withDefault,
-								r.fZ,
-								$elm$core$String$toInt(val))
-						});
-				}),
-			$elm$core$Platform$Cmd$none);
-	});
-var $author$project$Update$Rules$handleUpdateRulesVcOwnsCapitalShips = F2(
-	function (model, val) {
-		return _Utils_Tuple2(
-			A2(
-				$author$project$Update$Helpers$updateRules,
-				model,
-				function (r) {
-					return _Utils_update(
-						r,
-						{f_: val});
-				}),
-			$elm$core$Platform$Cmd$none);
-	});
-var $author$project$Update$Rules$handleUpdateRulesVcOwnsCapitalShipsValue = F2(
-	function (model, val) {
-		return _Utils_Tuple2(
-			A2(
-				$author$project$Update$Helpers$updateRules,
-				model,
-				function (r) {
-					return _Utils_update(
-						r,
-						{
-							f$: A2(
-								$elm$core$Maybe$withDefault,
-								r.f$,
-								$elm$core$String$toInt(val))
-						});
-				}),
-			$elm$core$Platform$Cmd$none);
-	});
-var $author$project$Update$Rules$handleUpdateRulesVcOwnsPercentOfPlanets = F2(
-	function (model, val) {
-		return _Utils_Tuple2(
-			A2(
-				$author$project$Update$Helpers$updateRules,
-				model,
-				function (r) {
-					return _Utils_update(
-						r,
-						{f0: val});
-				}),
-			$elm$core$Platform$Cmd$none);
-	});
-var $author$project$Update$Rules$handleUpdateRulesVcOwnsPercentOfPlanetsValue = F2(
 	function (model, val) {
 		return _Utils_Tuple2(
 			A2(
@@ -16714,6 +16734,68 @@ var $author$project$Update$Rules$handleUpdateRulesVcOwnsPercentOfPlanetsValue = 
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
+var $author$project$Update$Rules$handleUpdateRulesVcOwnsCapitalShips = F2(
+	function (model, val) {
+		return _Utils_Tuple2(
+			A2(
+				$author$project$Update$Helpers$updateRules,
+				model,
+				function (r) {
+					return _Utils_update(
+						r,
+						{f2: val});
+				}),
+			$elm$core$Platform$Cmd$none);
+	});
+var $author$project$Update$Rules$handleUpdateRulesVcOwnsCapitalShipsValue = F2(
+	function (model, val) {
+		return _Utils_Tuple2(
+			A2(
+				$author$project$Update$Helpers$updateRules,
+				model,
+				function (r) {
+					return _Utils_update(
+						r,
+						{
+							f3: A2(
+								$elm$core$Maybe$withDefault,
+								r.f3,
+								$elm$core$String$toInt(val))
+						});
+				}),
+			$elm$core$Platform$Cmd$none);
+	});
+var $author$project$Update$Rules$handleUpdateRulesVcOwnsPercentOfPlanets = F2(
+	function (model, val) {
+		return _Utils_Tuple2(
+			A2(
+				$author$project$Update$Helpers$updateRules,
+				model,
+				function (r) {
+					return _Utils_update(
+						r,
+						{f4: val});
+				}),
+			$elm$core$Platform$Cmd$none);
+	});
+var $author$project$Update$Rules$handleUpdateRulesVcOwnsPercentOfPlanetsValue = F2(
+	function (model, val) {
+		return _Utils_Tuple2(
+			A2(
+				$author$project$Update$Helpers$updateRules,
+				model,
+				function (r) {
+					return _Utils_update(
+						r,
+						{
+							f5: A2(
+								$elm$core$Maybe$withDefault,
+								r.f5,
+								$elm$core$String$toInt(val))
+						});
+				}),
+			$elm$core$Platform$Cmd$none);
+	});
 var $author$project$Update$Rules$handleUpdateRulesVcWinnerMustMeet = F2(
 	function (model, val) {
 		return _Utils_Tuple2(
@@ -16724,9 +16806,9 @@ var $author$project$Update$Rules$handleUpdateRulesVcWinnerMustMeet = F2(
 					return _Utils_update(
 						r,
 						{
-							f2: A2(
+							f6: A2(
 								$elm$core$Maybe$withDefault,
-								r.f2,
+								r.f6,
 								$elm$core$String$toInt(val))
 						});
 				}),
@@ -16856,7 +16938,7 @@ var $author$project$Api$Encode$addServer = F2(
 				]));
 	});
 var $author$project$Ports$addServer = _Platform_outgoingPort('addServer', $elm$core$Basics$identity);
-var $author$project$Model$emptyServerForm = {dI: $elm$core$Maybe$Nothing, et: '', b5: $elm$core$Maybe$Nothing, e: false, fI: ''};
+var $author$project$Model$emptyServerForm = {dN: $elm$core$Maybe$Nothing, ey: '', b8: $elm$core$Maybe$Nothing, e: false, fM: ''};
 var $author$project$Ports$getAppSettings = _Platform_outgoingPort(
 	'getAppSettings',
 	function ($) {
@@ -16894,7 +16976,7 @@ var $author$project$Api$Encode$updateServer = F3(
 var $author$project$Ports$updateServer = _Platform_outgoingPort('updateServer', $elm$core$Basics$identity);
 var $author$project$Update$Helpers$updateServerForm = F2(
 	function (model, updater) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		_v0$2:
 		while (true) {
 			if (!_v0.$) {
@@ -16904,7 +16986,7 @@ var $author$project$Update$Helpers$updateServerForm = F2(
 						return _Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									$author$project$Model$AddServerDialog(
 										updater(form)))
 							});
@@ -16915,7 +16997,7 @@ var $author$project$Update$Helpers$updateServerForm = F2(
 						return _Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Just(
+								bk: $elm$core$Maybe$Just(
 									A2(
 										$author$project$Model$EditServerDialog,
 										url,
@@ -16940,7 +17022,7 @@ var $author$project$Update$Server$update = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{dI: $elm$core$Maybe$Nothing, R: false, cG: servers}),
+							{dN: $elm$core$Maybe$Nothing, R: false, cJ: servers}),
 						$author$project$Ports$getAppSettings(0));
 				} else {
 					var err = result.a;
@@ -16948,7 +17030,7 @@ var $author$project$Update$Server$update = F2(
 						_Utils_update(
 							model,
 							{
-								dI: $elm$core$Maybe$Just(err),
+								dN: $elm$core$Maybe$Just(err),
 								R: false
 							}),
 						$elm$core$Platform$Cmd$none);
@@ -16956,7 +17038,7 @@ var $author$project$Update$Server$update = F2(
 			case 1:
 				var serverUrl = msg.a;
 				var serverDataWithSavedView = function () {
-					var _v8 = _Utils_Tuple2(model.aP, model.cH);
+					var _v8 = _Utils_Tuple2(model.aP, model.cK);
 					if (!_v8.a.$) {
 						if (!_v8.b.$) {
 							var prevServerUrl = _v8.a.a;
@@ -16968,7 +17050,7 @@ var $author$project$Update$Server$update = F2(
 									return _Utils_update(
 										sd,
 										{
-											bQ: $elm$core$Maybe$Just(detail.fg)
+											bS: $elm$core$Maybe$Just(detail.fk)
 										});
 								},
 								model.aQ);
@@ -16981,7 +17063,7 @@ var $author$project$Update$Server$update = F2(
 								function (sd) {
 									return _Utils_update(
 										sd,
-										{bQ: $elm$core$Maybe$Nothing});
+										{bS: $elm$core$Maybe$Nothing});
 								},
 								model.aQ);
 						}
@@ -16990,27 +17072,27 @@ var $author$project$Update$Server$update = F2(
 					}
 				}();
 				var newServerData = A2($author$project$Model$getServerData, serverUrl, serverDataWithSavedView);
-				var maybeServer = A2($author$project$Model$getServerByUrl, serverUrl, model.cG);
+				var maybeServer = A2($author$project$Model$getServerByUrl, serverUrl, model.cJ);
 				var _v2 = function () {
-					var _v3 = newServerData.bQ;
+					var _v3 = newServerData.bS;
 					if (!_v3.$) {
 						var sessionId = _v3.a;
 						var _v4 = $elm$core$List$head(
 							A2(
 								$elm$core$List$filter,
 								function (s) {
-									return _Utils_eq(s.d4, sessionId);
+									return _Utils_eq(s.d9, sessionId);
 								},
-								newServerData.cQ));
+								newServerData.cU));
 						if (!_v4.$) {
 							var session = _v4.a;
 							return _Utils_Tuple2(
 								$elm$core$Maybe$Just(
 									{
-										dz: $elm$core$Maybe$Nothing,
-										eQ: !$author$project$Api$Session$isStarted(session),
-										fg: sessionId,
-										fk: false
+										dE: $elm$core$Maybe$Nothing,
+										eU: !$author$project$Api$Session$isStarted(session),
+										fk: sessionId,
+										fo: false
 									}),
 								$elm$core$Maybe$Just(sessionId));
 						} else {
@@ -17023,7 +17105,7 @@ var $author$project$Update$Server$update = F2(
 				var restoredSessionDetail = _v2.a;
 				var restoredSelectedSessionId = _v2.b;
 				var finalServerData = function () {
-					var _v6 = _Utils_Tuple2(newServerData.bQ, restoredSessionDetail);
+					var _v6 = _Utils_Tuple2(newServerData.bS, restoredSessionDetail);
 					if ((!_v6.a.$) && (_v6.b.$ === 1)) {
 						var _v7 = _v6.b;
 						return A3(
@@ -17032,7 +17114,7 @@ var $author$project$Update$Server$update = F2(
 							function (sd) {
 								return _Utils_update(
 									sd,
-									{bQ: $elm$core$Maybe$Nothing});
+									{bS: $elm$core$Maybe$Nothing});
 							},
 							serverDataWithSavedView);
 					} else {
@@ -17042,18 +17124,18 @@ var $author$project$Update$Server$update = F2(
 				var newModel = _Utils_update(
 					model,
 					{
-						ba: $elm$core$Maybe$Nothing,
+						bb: $elm$core$Maybe$Nothing,
 						aP: $elm$core$Maybe$Just(serverUrl),
-						cB: restoredSelectedSessionId,
+						cE: restoredSelectedSessionId,
 						aQ: finalServerData,
-						cH: restoredSessionDetail
+						cK: restoredSessionDetail
 					});
 				if (A2($author$project$Model$isConnected, serverUrl, model.aQ)) {
 					return _Utils_Tuple2(newModel, $elm$core$Platform$Cmd$none);
 				} else {
 					if (!maybeServer.$) {
 						var server = maybeServer.a;
-						return server.dZ ? _Utils_Tuple2(
+						return server.d2 ? _Utils_Tuple2(
 							_Utils_update(
 								newModel,
 								{
@@ -17071,7 +17153,7 @@ var $author$project$Update$Server$update = F2(
 							_Utils_update(
 								newModel,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										A2($author$project$Model$ConnectDialog, serverUrl, $author$project$Model$emptyConnectForm))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -17080,7 +17162,7 @@ var $author$project$Update$Server$update = F2(
 							_Utils_update(
 								newModel,
 								{
-									bi: $elm$core$Maybe$Just(
+									bk: $elm$core$Maybe$Just(
 										A2($author$project$Model$ConnectDialog, serverUrl, $author$project$Model$emptyConnectForm))
 								}),
 							$elm$core$Platform$Cmd$none);
@@ -17092,7 +17174,7 @@ var $author$project$Update$Server$update = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{bi: $elm$core$Maybe$Nothing}),
+							{bk: $elm$core$Maybe$Nothing}),
 						$author$project$Ports$getServers(0));
 				} else {
 					var err = result.a;
@@ -17106,7 +17188,7 @@ var $author$project$Update$Server$update = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{bi: $elm$core$Maybe$Nothing}),
+							{bk: $elm$core$Maybe$Nothing}),
 						$author$project$Ports$getServers(0));
 				} else {
 					var err = result.a;
@@ -17120,7 +17202,7 @@ var $author$project$Update$Server$update = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{bi: $elm$core$Maybe$Nothing, aP: $elm$core$Maybe$Nothing}),
+							{bk: $elm$core$Maybe$Nothing, aP: $elm$core$Maybe$Nothing}),
 						$elm$core$Platform$Cmd$batch(
 							_List_fromArray(
 								[
@@ -17133,7 +17215,7 @@ var $author$project$Update$Server$update = F2(
 						_Utils_update(
 							model,
 							{
-								dI: $elm$core$Maybe$Just(err)
+								dN: $elm$core$Maybe$Just(err)
 							}),
 						$elm$core$Platform$Cmd$none);
 				}
@@ -17144,7 +17226,7 @@ var $author$project$Update$Server$update = F2(
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{bE: hasDefault}),
+							{bG: hasDefault}),
 						$elm$core$Platform$Cmd$none);
 				} else {
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
@@ -17161,10 +17243,10 @@ var $author$project$Update$Server$update = F2(
 						_Utils_update(
 							model,
 							{
-								bi: $elm$core$Maybe$Nothing,
-								bE: true,
-								cG: _Utils_ap(
-									model.cG,
+								bk: $elm$core$Maybe$Nothing,
+								bG: true,
+								cJ: _Utils_ap(
+									model.cJ,
 									_List_fromArray(
 										[server]))
 							}),
@@ -17180,30 +17262,30 @@ var $author$project$Update$Server$update = F2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$AddServerDialog($author$project$Model$emptyServerForm))
 						}),
 					$author$project$Ports$hasDefaultServer(0));
 			case 9:
 				var serverUrl = msg.a;
-				var _v15 = A2($author$project$Model$getServerByUrl, serverUrl, model.cG);
+				var _v15 = A2($author$project$Model$getServerByUrl, serverUrl, model.cJ);
 				if (!_v15.$) {
 					var server = _v15.a;
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
-								ba: $elm$core$Maybe$Nothing,
-								bi: $elm$core$Maybe$Just(
+								bb: $elm$core$Maybe$Nothing,
+								bk: $elm$core$Maybe$Just(
 									A2(
 										$author$project$Model$EditServerDialog,
 										serverUrl,
 										{
-											dI: $elm$core$Maybe$Nothing,
-											et: server.et,
-											b5: $elm$core$Maybe$Just(server.et),
+											dN: $elm$core$Maybe$Nothing,
+											ey: server.ey,
+											b8: $elm$core$Maybe$Just(server.ey),
 											e: false,
-											fI: server.fI
+											fM: server.fM
 										}))
 							}),
 						$elm$core$Platform$Cmd$none);
@@ -17217,31 +17299,31 @@ var $author$project$Update$Server$update = F2(
 					_Utils_update(
 						model,
 						{
-							ba: $elm$core$Maybe$Nothing,
-							bi: $elm$core$Maybe$Just(
+							bb: $elm$core$Maybe$Nothing,
+							bk: $elm$core$Maybe$Just(
 								A2($author$project$Model$RemoveServerDialog, serverUrl, serverName))
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 11:
-				var _v16 = model.bi;
+				var _v16 = model.bk;
 				if ((!_v16.$) && (_v16.a.$ === 4)) {
 					var _v17 = _v16.a;
 					var serverUrl = _v17.a;
 					var form = _v17.b;
-					return form.cX ? _Utils_Tuple2(
+					return form.c$ ? _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{bi: $elm$core$Maybe$Nothing}),
+							{bk: $elm$core$Maybe$Nothing}),
 						$author$project$Ports$autoConnect(serverUrl)) : _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{bi: $elm$core$Maybe$Nothing}),
+							{bk: $elm$core$Maybe$Nothing}),
 						$elm$core$Platform$Cmd$none);
 				} else {
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
-							{bi: $elm$core$Maybe$Nothing}),
+							{bk: $elm$core$Maybe$Nothing}),
 						$elm$core$Platform$Cmd$none);
 				}
 			case 12:
@@ -17253,7 +17335,7 @@ var $author$project$Update$Server$update = F2(
 						function (form) {
 							return _Utils_update(
 								form,
-								{et: name});
+								{ey: name});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 13:
@@ -17265,14 +17347,14 @@ var $author$project$Update$Server$update = F2(
 						function (form) {
 							return _Utils_update(
 								form,
-								{fI: url});
+								{fM: url});
 						}),
 					$elm$core$Platform$Cmd$none);
 			case 14:
-				var _v18 = model.bi;
+				var _v18 = model.bk;
 				if ((!_v18.$) && (!_v18.a.$)) {
 					var form = _v18.a.a;
-					return ($elm$core$String$isEmpty(form.et) || $elm$core$String$isEmpty(form.fI)) ? _Utils_Tuple2(
+					return ($elm$core$String$isEmpty(form.ey) || $elm$core$String$isEmpty(form.fM)) ? _Utils_Tuple2(
 						A2($author$project$Update$Helpers$updateDialogError, model, 'Name and URL are required'),
 						$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
 						A2(
@@ -17281,20 +17363,20 @@ var $author$project$Update$Server$update = F2(
 							function (f) {
 								return _Utils_update(
 									f,
-									{dI: $elm$core$Maybe$Nothing, e: true});
+									{dN: $elm$core$Maybe$Nothing, e: true});
 							}),
 						$author$project$Ports$addServer(
-							A2($author$project$Api$Encode$addServer, form.et, form.fI)));
+							A2($author$project$Api$Encode$addServer, form.ey, form.fM)));
 				} else {
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
 			case 15:
 				var oldUrl = msg.a;
-				var _v19 = model.bi;
+				var _v19 = model.bk;
 				if ((!_v19.$) && (_v19.a.$ === 1)) {
 					var _v20 = _v19.a;
 					var form = _v20.b;
-					return ($elm$core$String$isEmpty(form.et) || $elm$core$String$isEmpty(form.fI)) ? _Utils_Tuple2(
+					return ($elm$core$String$isEmpty(form.ey) || $elm$core$String$isEmpty(form.fM)) ? _Utils_Tuple2(
 						A2($author$project$Update$Helpers$updateDialogError, model, 'Name and URL are required'),
 						$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
 						A2(
@@ -17303,10 +17385,10 @@ var $author$project$Update$Server$update = F2(
 							function (f) {
 								return _Utils_update(
 									f,
-									{dI: $elm$core$Maybe$Nothing, e: true});
+									{dN: $elm$core$Maybe$Nothing, e: true});
 							}),
 						$author$project$Ports$updateServer(
-							A3($author$project$Api$Encode$updateServer, oldUrl, form.et, form.fI)));
+							A3($author$project$Api$Encode$updateServer, oldUrl, form.ey, form.fM)));
 				} else {
 					return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 				}
@@ -17315,7 +17397,7 @@ var $author$project$Update$Server$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{bi: $elm$core$Maybe$Nothing}),
+						{bk: $elm$core$Maybe$Nothing}),
 					$author$project$Ports$removeServer(serverUrl));
 			case 17:
 				var serverUrl = msg.a;
@@ -17325,15 +17407,15 @@ var $author$project$Update$Server$update = F2(
 					_Utils_update(
 						model,
 						{
-							ba: $elm$core$Maybe$Just(
-								{fd: serverUrl, f7: x, f8: y})
+							bb: $elm$core$Maybe$Just(
+								{fh: serverUrl, gb: x, gc: y})
 						}),
 					$elm$core$Platform$Cmd$none);
 			default:
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{ba: $elm$core$Maybe$Nothing}),
+						{bb: $elm$core$Maybe$Nothing}),
 					$elm$core$Platform$Cmd$none);
 		}
 	});
@@ -17402,7 +17484,7 @@ var $author$project$Update$SessionDetail$handleCloseSessionDetail = function (mo
 				function (sd) {
 					return _Utils_update(
 						sd,
-						{bQ: $elm$core$Maybe$Nothing});
+						{bS: $elm$core$Maybe$Nothing});
 				},
 				model.aQ);
 		} else {
@@ -17412,7 +17494,7 @@ var $author$project$Update$SessionDetail$handleCloseSessionDetail = function (mo
 	return _Utils_Tuple2(
 		_Utils_update(
 			model,
-			{aQ: updatedServerData, cH: $elm$core$Maybe$Nothing}),
+			{aQ: updatedServerData, cK: $elm$core$Maybe$Nothing}),
 		$elm$core$Platform$Cmd$none);
 };
 var $author$project$Api$Encode$declineInvitation = F2(
@@ -17451,7 +17533,7 @@ var $author$project$Update$SessionDetail$handleGotInvitations = F3(
 					$elm$core$List$map,
 					function (inv) {
 						return $author$project$Ports$getSession(
-							A2($author$project$Api$Encode$getSession, serverUrl, inv.fg));
+							A2($author$project$Api$Encode$getSession, serverUrl, inv.fk));
 					},
 					invitations));
 			return _Utils_Tuple2(
@@ -17464,7 +17546,7 @@ var $author$project$Update$SessionDetail$handleGotInvitations = F3(
 							function (sd) {
 								return _Utils_update(
 									sd,
-									{bJ: invitations});
+									{bL: invitations});
 							},
 							model.aQ)
 					}),
@@ -17480,7 +17562,7 @@ var $author$project$Update$SessionDetail$handleGotInvitations = F3(
 							function (sd) {
 								return _Utils_update(
 									sd,
-									{bJ: _List_Nil});
+									{bL: _List_Nil});
 							},
 							model.aQ)
 					}),
@@ -17501,7 +17583,7 @@ var $author$project$Update$SessionDetail$handleGotSentInvitations = F3(
 							function (sd) {
 								return _Utils_update(
 									sd,
-									{cE: invitations});
+									{cH: invitations});
 							},
 							model.aQ)
 					}),
@@ -17517,7 +17599,7 @@ var $author$project$Update$SessionDetail$handleGotSentInvitations = F3(
 							function (sd) {
 								return _Utils_update(
 									sd,
-									{cE: _List_Nil});
+									{cH: _List_Nil});
 							},
 							model.aQ)
 					}),
@@ -17537,23 +17619,23 @@ var $author$project$Update$SessionDetail$handleGotUserProfiles = F3(
 						function (sd) {
 							return _Utils_update(
 								sd,
-								{c3: profiles});
+								{c7: profiles});
 						},
 						model.aQ)
 				});
 			var finalModel = function () {
-				var _v1 = model.bi;
+				var _v1 = model.bk;
 				if ((!_v1.$) && (_v1.a.$ === 14)) {
 					var state = _v1.a.a;
 					return _Utils_update(
 						updatedModel,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$UsersListDialog(
 									_Utils_update(
 										state,
 										{
-											c4: A2(
+											c8: A2(
 												$elm$core$List$filter,
 												function (u) {
 													return !(!u.aT);
@@ -17577,14 +17659,14 @@ var $author$project$Update$SessionDetail$handleInvitationAccepted = F3(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Nothing,
+						bk: $elm$core$Maybe$Nothing,
 						aQ: A3(
 							$author$project$Model$updateServerData,
 							serverUrl,
 							function (sd) {
 								return _Utils_update(
 									sd,
-									{bJ: _List_Nil});
+									{bL: _List_Nil});
 							},
 							model.aQ)
 					}),
@@ -17605,13 +17687,13 @@ var $author$project$Update$SessionDetail$handleInvitationDeclined = F3(
 	});
 var $author$project$Update$Helpers$updateInviteForm = F2(
 	function (model, updater) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 6)) {
 			var form = _v0.a.a;
 			return _Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$InviteUserDialog(
 							updater(form)))
 				});
@@ -17625,7 +17707,7 @@ var $author$project$Update$SessionDetail$handleInviteResult = F3(
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
-					{bi: $elm$core$Maybe$Nothing}),
+					{bk: $elm$core$Maybe$Nothing}),
 				$author$project$Ports$getSentInvitations(serverUrl));
 		} else {
 			var err = result.a;
@@ -17637,7 +17719,7 @@ var $author$project$Update$SessionDetail$handleInviteResult = F3(
 						return _Utils_update(
 							f,
 							{
-								dI: $elm$core$Maybe$Just(err),
+								dN: $elm$core$Maybe$Just(err),
 								e: false
 							});
 					}),
@@ -17653,8 +17735,8 @@ var $author$project$Update$SessionDetail$handleOpenInvitationsDialog = function 
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just($author$project$Model$InvitationsDialog),
-					cR: false
+					bk: $elm$core$Maybe$Just($author$project$Model$InvitationsDialog),
+					cV: false
 				}),
 			$elm$core$Platform$Cmd$batch(
 				_List_fromArray(
@@ -17667,19 +17749,19 @@ var $author$project$Update$SessionDetail$handleOpenInvitationsDialog = function 
 	}
 };
 var $author$project$Model$emptyInviteForm = function (sessionId) {
-	return {dI: $elm$core$Maybe$Nothing, cD: $elm$core$Maybe$Nothing, fg: sessionId, e: false};
+	return {dN: $elm$core$Maybe$Nothing, cG: $elm$core$Maybe$Nothing, fk: sessionId, e: false};
 };
 var $author$project$Update$SessionDetail$handleOpenInviteDialog = function (model) {
-	var _v0 = model.cH;
+	var _v0 = model.cK;
 	if (!_v0.$) {
 		var detail = _v0.a;
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$InviteUserDialog(
-							$author$project$Model$emptyInviteForm(detail.fg)))
+							$author$project$Model$emptyInviteForm(detail.fk)))
 				}),
 			function () {
 				var _v1 = model.aP;
@@ -17704,7 +17786,7 @@ var $author$project$Update$SessionDetail$handleSelectUserToInvite = F2(
 					return _Utils_update(
 						f,
 						{
-							cD: $elm$core$Maybe$Just(userId)
+							cG: $elm$core$Maybe$Just(userId)
 						});
 				}),
 			$elm$core$Platform$Cmd$none);
@@ -17721,10 +17803,10 @@ var $author$project$Update$SessionDetail$handleSentInvitationCanceled = F3(
 	});
 var $author$project$Ports$inviteUser = _Platform_outgoingPort('inviteUser', $elm$core$Basics$identity);
 var $author$project$Update$SessionDetail$handleSubmitInvite = function (model) {
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if ((!_v0.$) && (_v0.a.$ === 6)) {
 		var form = _v0.a.a;
-		var _v1 = _Utils_Tuple2(model.aP, form.cD);
+		var _v1 = _Utils_Tuple2(model.aP, form.cG);
 		if ((!_v1.a.$) && (!_v1.b.$)) {
 			var serverUrl = _v1.a.a;
 			var userId = _v1.b.a;
@@ -17735,7 +17817,7 @@ var $author$project$Update$SessionDetail$handleSubmitInvite = function (model) {
 					function (f) {
 						return _Utils_update(
 							f,
-							{dI: $elm$core$Maybe$Nothing, e: true});
+							{dN: $elm$core$Maybe$Nothing, e: true});
 					}),
 				$author$project$Ports$inviteUser(
 					$elm$json$Json$Encode$object(
@@ -17746,7 +17828,7 @@ var $author$project$Update$SessionDetail$handleSubmitInvite = function (model) {
 								$elm$json$Json$Encode$string(serverUrl)),
 								_Utils_Tuple2(
 								'sessionId',
-								$elm$json$Json$Encode$string(form.fg)),
+								$elm$json$Json$Encode$string(form.fk)),
 								_Utils_Tuple2(
 								'userProfileId',
 								$elm$json$Json$Encode$string(userId))
@@ -17759,17 +17841,17 @@ var $author$project$Update$SessionDetail$handleSubmitInvite = function (model) {
 	}
 };
 var $author$project$Update$SessionDetail$handleTogglePlayersExpanded = function (model) {
-	var _v0 = model.cH;
+	var _v0 = model.cK;
 	if (!_v0.$) {
 		var detail = _v0.a;
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
 				{
-					cH: $elm$core$Maybe$Just(
+					cK: $elm$core$Maybe$Just(
 						_Utils_update(
 							detail,
-							{eQ: !detail.eQ}))
+							{eU: !detail.eU}))
 				}),
 			$elm$core$Platform$Cmd$none);
 	} else {
@@ -17785,8 +17867,8 @@ var $author$project$Update$SessionDetail$handleViewInvitedSession = F2(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Nothing,
-						cc: $elm$core$Maybe$Just(sessionId)
+						bk: $elm$core$Maybe$Nothing,
+						cf: $elm$core$Maybe$Just(sessionId)
 					}),
 				$author$project$Ports$getSession(
 					A2($author$project$Api$Encode$getSession, serverUrl, sessionId)));
@@ -17823,10 +17905,13 @@ var $author$project$Model$getCurrentUserId = function (model) {
 	var _v0 = $author$project$Model$getCurrentServerData(model).an;
 	if (_v0.$ === 2) {
 		var info = _v0.a;
-		return $elm$core$Maybe$Just(info.fK);
+		return $elm$core$Maybe$Just(info.fO);
 	} else {
 		return $elm$core$Maybe$Nothing;
 	}
+};
+var $author$project$Api$Session$isArchived = function (session) {
+	return session.aT === 2;
 };
 var $author$project$Update$SessionDetail$handleViewSessionDetail = F2(
 	function (model, sessionId) {
@@ -17841,7 +17926,7 @@ var $author$project$Update$SessionDetail$handleViewSessionDetail = F2(
 						return _Utils_update(
 							sd,
 							{
-								bQ: $elm$core$Maybe$Just(sessionId)
+								bS: $elm$core$Maybe$Just(sessionId)
 							});
 					},
 					model.aQ);
@@ -17854,9 +17939,9 @@ var $author$project$Update$SessionDetail$handleViewSessionDetail = F2(
 			A2(
 				$elm$core$List$filter,
 				function (s) {
-					return _Utils_eq(s.d4, sessionId);
+					return _Utils_eq(s.d9, sessionId);
 				},
-				serverData.cQ));
+				serverData.cU));
 		var isSessionStarted = A2(
 			$elm$core$Maybe$withDefault,
 			false,
@@ -17865,7 +17950,7 @@ var $author$project$Update$SessionDetail$handleViewSessionDetail = F2(
 			var _v2 = serverData.an;
 			if (_v2.$ === 2) {
 				var info = _v2.a;
-				return info.ed;
+				return info.ei;
 			} else {
 				return false;
 			}
@@ -17876,7 +17961,7 @@ var $author$project$Update$SessionDetail$handleViewSessionDetail = F2(
 			if ((!_v1.a.$) && (!_v1.b.$)) {
 				var uid = _v1.a.a;
 				var session = _v1.b.a;
-				return A2($elm$core$List$member, uid, session.ek);
+				return A2($elm$core$List$member, uid, session.ep);
 			} else {
 				return false;
 			}
@@ -17910,6 +17995,11 @@ var $author$project$Update$SessionDetail$handleViewSessionDetail = F2(
 						$author$project$Ports$getTurnFailure(
 						A2($author$project$Api$Encode$getTurnFailure, serverUrl, sessionId))
 					]) : _List_Nil;
+				var fileAccessesCmds = ($author$project$Api$Session$isStarted(session) || $author$project$Api$Session$isArchived(session)) ? _List_fromArray(
+					[
+						$author$project$Ports$getFileAccesses(
+						A2($author$project$Api$Encode$getFileAccesses, serverUrl, sessionId))
+					]) : _List_Nil;
 				var baseCmds = _List_fromArray(
 					[
 						$author$project$Ports$getSessionPlayerRace(
@@ -17917,7 +18007,9 @@ var $author$project$Update$SessionDetail$handleViewSessionDetail = F2(
 					]);
 				return _Utils_ap(
 					baseCmds,
-					_Utils_ap(turnCmds, playerControlCmds));
+					_Utils_ap(
+						turnCmds,
+						_Utils_ap(playerControlCmds, fileAccessesCmds)));
 			} else {
 				return _List_Nil;
 			}
@@ -17927,8 +18019,8 @@ var $author$project$Update$SessionDetail$handleViewSessionDetail = F2(
 				model,
 				{
 					aQ: updatedServerData,
-					cH: $elm$core$Maybe$Just(
-						{dz: $elm$core$Maybe$Nothing, eQ: !isSessionStarted, fg: sessionId, fk: false})
+					cK: $elm$core$Maybe$Just(
+						{dE: $elm$core$Maybe$Nothing, eU: !isSessionStarted, fk: sessionId, fo: false})
 				}),
 			$elm$core$Platform$Cmd$batch(cmds));
 	});
@@ -17993,6 +18085,9 @@ var $author$project$Update$SessionDetail$update = F2(
 				return A3($author$project$Update$SessionDetail$handleSentInvitationCanceled, model, serverUrl, result);
 		}
 	});
+var $author$project$Model$SessionBackupDialog = function (a) {
+	return {$: 20, a: a};
+};
 var $author$project$Ports$archiveSession = _Platform_outgoingPort('archiveSession', $elm$core$Basics$identity);
 var $author$project$Update$Sessions$handleArchiveSession = F2(
 	function (model, sessionId) {
@@ -18069,7 +18164,9 @@ var $author$project$Update$Sessions$handleDownloadSessionBackup = F2(
 		if (!_v0.$) {
 			var serverUrl = _v0.a;
 			return _Utils_Tuple2(
-				model,
+				_Utils_update(
+					model,
+					{bk: $elm$core$Maybe$Nothing}),
 				$author$project$Ports$downloadSessionBackup(
 					$elm$json$Json$Encode$object(
 						_List_fromArray(
@@ -18100,19 +18197,19 @@ var $author$project$Update$Sessions$handleFetchArchivedSessions = function (mode
 var $author$project$Update$Sessions$handleGameStarted = F3(
 	function (model, serverUrl, result) {
 		if (!result.$) {
-			var _v1 = model.cH;
+			var _v1 = model.cK;
 			if (!_v1.$) {
 				var detail = _v1.a;
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{cT: $elm$core$Maybe$Nothing}),
+						{cX: $elm$core$Maybe$Nothing}),
 					$elm$core$Platform$Cmd$batch(
 						_List_fromArray(
 							[
 								$author$project$Ports$getSessions(serverUrl),
 								$author$project$Ports$getSession(
-								A2($author$project$Api$Encode$getSession, serverUrl, detail.fg)),
+								A2($author$project$Api$Encode$getSession, serverUrl, detail.fk)),
 								$author$project$Ports$getPlayerControl(
 								$elm$json$Json$Encode$object(
 									_List_fromArray(
@@ -18122,14 +18219,14 @@ var $author$project$Update$Sessions$handleGameStarted = F3(
 											$elm$json$Json$Encode$string(serverUrl)),
 											_Utils_Tuple2(
 											'sessionId',
-											$elm$json$Json$Encode$string(detail.fg))
+											$elm$json$Json$Encode$string(detail.fk))
 										])))
 							])));
 			} else {
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{cT: $elm$core$Maybe$Nothing}),
+						{cX: $elm$core$Maybe$Nothing}),
 					$author$project$Ports$getSessions(serverUrl));
 			}
 		} else {
@@ -18138,8 +18235,8 @@ var $author$project$Update$Sessions$handleGameStarted = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err),
-						cT: $elm$core$Maybe$Nothing
+						dN: $elm$core$Maybe$Just(err),
+						cX: $elm$core$Maybe$Nothing
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -18153,13 +18250,13 @@ var $author$project$Update$Sessions$handleGotArchivedSessions = F3(
 				A2(
 					$elm$core$List$map,
 					function ($) {
-						return $.d4;
+						return $.d9;
 					},
-					currentData.cQ));
+					currentData.cU));
 			var newArchivedSessions = A2(
 				$elm$core$List$filter,
 				function (s) {
-					return !A2($elm$core$Set$member, s.d4, existingIds);
+					return !A2($elm$core$Set$member, s.d9, existingIds);
 				},
 				archivedSessions);
 			var mergedSessions = _Utils_ap(
@@ -18173,11 +18270,11 @@ var $author$project$Update$Sessions$handleGotArchivedSessions = F3(
 								A2(
 									$elm$core$List$filter,
 									function (s) {
-										return _Utils_eq(s.d4, existing.d4);
+										return _Utils_eq(s.d9, existing.d9);
 									},
 									archivedSessions)));
 					},
-					currentData.cQ),
+					currentData.cU),
 				newArchivedSessions);
 			return _Utils_Tuple2(
 				_Utils_update(
@@ -18189,7 +18286,7 @@ var $author$project$Update$Sessions$handleGotArchivedSessions = F3(
 							function (sd) {
 								return _Utils_update(
 									sd,
-									{a1: true, cQ: mergedSessions});
+									{a2: true, cU: mergedSessions});
 							},
 							model.aQ)
 					}),
@@ -18200,7 +18297,7 @@ var $author$project$Update$Sessions$handleGotArchivedSessions = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -18214,13 +18311,13 @@ var $author$project$Update$Sessions$handleGotFetchEndTime = F4(
 		if (!result.$) {
 			var sessions = result.a;
 			var sessionDetailStillExists = function () {
-				var _v5 = model.cH;
+				var _v5 = model.cK;
 				if (!_v5.$) {
 					var detail = _v5.a;
 					return A2(
 						$elm$core$List$any,
 						function (s) {
-							return _Utils_eq(s.d4, detail.fg);
+							return _Utils_eq(s.d9, detail.fk);
 						},
 						sessions);
 				} else {
@@ -18229,7 +18326,7 @@ var $author$project$Update$Sessions$handleGotFetchEndTime = F4(
 			}();
 			var isUserInSession = F2(
 				function (userId, session) {
-					return A2($elm$core$List$member, userId, session.em) || A2($elm$core$List$member, userId, session.ek);
+					return A2($elm$core$List$member, userId, session.er) || A2($elm$core$List$member, userId, session.ep);
 				});
 			var isSelectedServer = _Utils_eq(
 				model.aP,
@@ -18237,13 +18334,13 @@ var $author$project$Update$Sessions$handleGotFetchEndTime = F4(
 			var endMs = $elm$time$Time$posixToMillis(endTime);
 			var currentData = A2($author$project$Model$getServerData, serverUrl, model.aQ);
 			var fetchResult = function () {
-				var _v4 = currentData.bp;
+				var _v4 = currentData.br;
 				if (!_v4.$) {
 					var startMs = _v4.a;
 					return $elm$core$Maybe$Just(
 						{
-							dD: endMs - startMs,
-							ff: $elm$core$List$length(sessions)
+							dI: endMs - startMs,
+							fj: $elm$core$List$length(sessions)
 						});
 				} else {
 					return $elm$core$Maybe$Nothing;
@@ -18253,7 +18350,7 @@ var $author$project$Update$Sessions$handleGotFetchEndTime = F4(
 				var _v3 = currentData.an;
 				if (_v3.$ === 2) {
 					var info = _v3.a;
-					return $elm$core$Maybe$Just(info.fK);
+					return $elm$core$Maybe$Just(info.fO);
 				} else {
 					return $elm$core$Maybe$Nothing;
 				}
@@ -18261,27 +18358,27 @@ var $author$project$Update$Sessions$handleGotFetchEndTime = F4(
 			var sessionsNeedingOrders = A2(
 				$elm$core$List$filter,
 				function (s) {
-					return $author$project$Api$Session$isStarted(s) && (!A2($elm$core$Dict$member, s.d4, currentData.cK));
+					return $author$project$Api$Session$isStarted(s) && (!A2($elm$core$Dict$member, s.d9, currentData.cO));
 				},
 				sessions);
 			var ordersFetchCmds = A2(
 				$elm$core$List$map,
 				function (s) {
 					return $author$project$Ports$getOrdersStatus(
-						A2($author$project$Api$Encode$getOrdersStatus, serverUrl, s.d4));
+						A2($author$project$Api$Encode$getOrdersStatus, serverUrl, s.d9));
 				},
 				sessionsNeedingOrders);
 			var sessionsNeedingRules = A2(
 				$elm$core$List$filter,
 				function (s) {
-					return s.fa && (!A2($elm$core$Dict$member, s.d4, currentData.cN));
+					return s.fe && (!A2($elm$core$Dict$member, s.d9, currentData.cR));
 				},
 				sessions);
 			var rulesFetchCmds = A2(
 				$elm$core$List$map,
 				function (s) {
 					return $author$project$Ports$getRules(
-						A2($author$project$Api$Encode$getRules, serverUrl, s.d4));
+						A2($author$project$Api$Encode$getRules, serverUrl, s.d9));
 				},
 				sessionsNeedingRules);
 			var sessionsNeedingTurns = function () {
@@ -18290,7 +18387,7 @@ var $author$project$Update$Sessions$handleGotFetchEndTime = F4(
 					return A2(
 						$elm$core$List$filter,
 						function (s) {
-							return $author$project$Api$Session$isStarted(s) && (A2(isUserInSession, userId, s) && (!A2($elm$core$Dict$member, s.d4, currentData.cP)));
+							return $author$project$Api$Session$isStarted(s) && (A2(isUserInSession, userId, s) && (!A2($elm$core$Dict$member, s.d9, currentData.cT)));
 						},
 						sessions);
 				} else {
@@ -18301,28 +18398,28 @@ var $author$project$Update$Sessions$handleGotFetchEndTime = F4(
 				$elm$core$List$map,
 				function (s) {
 					return $author$project$Ports$getLatestTurn(
-						A2($author$project$Api$Encode$getLatestTurn, serverUrl, s.d4));
+						A2($author$project$Api$Encode$getLatestTurn, serverUrl, s.d9));
 				},
 				sessionsNeedingTurns);
 			var _v1 = (!isSelectedServer) ? _Utils_Tuple2(
-				model.cH,
+				model.cK,
 				A3(
 					$author$project$Model$updateServerData,
 					serverUrl,
 					function (sd) {
 						return _Utils_update(
 							sd,
-							{bp: $elm$core$Maybe$Nothing, bq: false, bP: fetchResult, cQ: sessions});
+							{br: $elm$core$Maybe$Nothing, bs: false, bR: fetchResult, cU: sessions});
 					},
 					model.aQ)) : (sessionDetailStillExists ? _Utils_Tuple2(
-				model.cH,
+				model.cK,
 				A3(
 					$author$project$Model$updateServerData,
 					serverUrl,
 					function (sd) {
 						return _Utils_update(
 							sd,
-							{bp: $elm$core$Maybe$Nothing, bq: false, bP: fetchResult, cQ: sessions});
+							{br: $elm$core$Maybe$Nothing, bs: false, bR: fetchResult, cU: sessions});
 					},
 					model.aQ)) : _Utils_Tuple2(
 				$elm$core$Maybe$Nothing,
@@ -18332,7 +18429,7 @@ var $author$project$Update$Sessions$handleGotFetchEndTime = F4(
 					function (sd) {
 						return _Utils_update(
 							sd,
-							{bp: $elm$core$Maybe$Nothing, bq: false, bP: fetchResult, bQ: $elm$core$Maybe$Nothing, cQ: sessions});
+							{br: $elm$core$Maybe$Nothing, bs: false, bR: fetchResult, bS: $elm$core$Maybe$Nothing, cU: sessions});
 					},
 					model.aQ)));
 			var updatedSessionDetail = _v1.a;
@@ -18340,7 +18437,7 @@ var $author$project$Update$Sessions$handleGotFetchEndTime = F4(
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
-					{aQ: baseServerData, cH: updatedSessionDetail}),
+					{aQ: baseServerData, cK: updatedSessionDetail}),
 				$elm$core$Platform$Cmd$batch(
 					_Utils_ap(
 						rulesFetchCmds,
@@ -18351,14 +18448,14 @@ var $author$project$Update$Sessions$handleGotFetchEndTime = F4(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err),
+						dN: $elm$core$Maybe$Just(err),
 						aQ: A3(
 							$author$project$Model$updateServerData,
 							serverUrl,
 							function (sd) {
 								return _Utils_update(
 									sd,
-									{bp: $elm$core$Maybe$Nothing, bq: false});
+									{br: $elm$core$Maybe$Nothing, bs: false});
 							},
 							model.aQ)
 					}),
@@ -18379,46 +18476,71 @@ var $author$project$Update$Sessions$handleGotFetchStartTime = F3(
 							return _Utils_update(
 								sd,
 								{
-									bp: $elm$core$Maybe$Just(startMs)
+									br: $elm$core$Maybe$Just(startMs)
 								});
 						},
 						model.aQ)
 				}),
 			$author$project$Ports$getSessions(serverUrl));
 	});
+var $author$project$Update$Sessions$handleGotFileAccesses = F4(
+	function (model, serverUrl, sessionId, result) {
+		if (!result.$) {
+			var accesses = result.a;
+			return _Utils_Tuple2(
+				_Utils_update(
+					model,
+					{
+						aQ: A3(
+							$author$project$Model$updateServerData,
+							serverUrl,
+							function (sd) {
+								return _Utils_update(
+									sd,
+									{
+										cL: A3($elm$core$Dict$insert, sessionId, accesses, sd.cL)
+									});
+							},
+							model.aQ)
+					}),
+				$elm$core$Platform$Cmd$none);
+		} else {
+			return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+		}
+	});
 var $author$project$Update$Sessions$handleGotSession = F3(
 	function (model, serverUrl, result) {
 		if (!result.$) {
 			var session = result.a;
 			var shouldOpenDetail = _Utils_eq(
-				model.cc,
-				$elm$core$Maybe$Just(session.d4)) && _Utils_eq(
+				model.cf,
+				$elm$core$Maybe$Just(session.d9)) && _Utils_eq(
 				model.aP,
 				$elm$core$Maybe$Just(serverUrl));
 			var currentData = A2($author$project$Model$getServerData, serverUrl, model.aQ);
 			var sessionExists = A2(
 				$elm$core$List$any,
 				function (s) {
-					return _Utils_eq(s.d4, session.d4);
+					return _Utils_eq(s.d9, session.d9);
 				},
-				currentData.cQ);
+				currentData.cU);
 			var updatedSessions = sessionExists ? A2(
 				$elm$core$List$map,
 				function (s) {
-					return _Utils_eq(s.d4, session.d4) ? session : s;
+					return _Utils_eq(s.d9, session.d9) ? session : s;
 				},
-				currentData.cQ) : A2($elm$core$List$cons, session, currentData.cQ);
+				currentData.cU) : A2($elm$core$List$cons, session, currentData.cU);
 			var updatedModel = _Utils_update(
 				model,
 				{
-					cc: shouldOpenDetail ? $elm$core$Maybe$Nothing : model.cc,
+					cf: shouldOpenDetail ? $elm$core$Maybe$Nothing : model.cf,
 					aQ: A3(
 						$author$project$Model$updateServerData,
 						serverUrl,
 						function (sd) {
 							return _Utils_update(
 								sd,
-								{cQ: updatedSessions});
+								{cU: updatedSessions});
 						},
 						model.aQ)
 				});
@@ -18426,12 +18548,12 @@ var $author$project$Update$Sessions$handleGotSession = F3(
 				_Utils_update(
 					updatedModel,
 					{
-						cH: $elm$core$Maybe$Just(
+						cK: $elm$core$Maybe$Just(
 							{
-								dz: $elm$core$Maybe$Nothing,
-								eQ: !$author$project$Api$Session$isStarted(session),
-								fg: session.d4,
-								fk: false
+								dE: $elm$core$Maybe$Nothing,
+								eU: !$author$project$Api$Session$isStarted(session),
+								fk: session.d9,
+								fo: false
 							})
 					}),
 				$elm$core$Platform$Cmd$none) : _Utils_Tuple2(updatedModel, $elm$core$Platform$Cmd$none);
@@ -18439,7 +18561,7 @@ var $author$project$Update$Sessions$handleGotSession = F3(
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
-					{cc: $elm$core$Maybe$Nothing}),
+					{cf: $elm$core$Maybe$Nothing}),
 				$elm$core$Platform$Cmd$none);
 		}
 	});
@@ -18466,7 +18588,7 @@ var $author$project$Update$Sessions$handleHistoricBackupDownloaded = F2(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -18503,13 +18625,13 @@ var $author$project$Update$Sessions$handleJoinSession = F2(
 var $author$project$Update$Sessions$handleMemberPromoted = F3(
 	function (model, serverUrl, result) {
 		if (!result.$) {
-			var _v1 = model.cH;
+			var _v1 = model.cK;
 			if (!_v1.$) {
 				var detail = _v1.a;
 				return _Utils_Tuple2(
 					model,
 					$author$project$Ports$getSession(
-						A2($author$project$Api$Encode$getSession, serverUrl, detail.fg)));
+						A2($author$project$Api$Encode$getSession, serverUrl, detail.fk)));
 			} else {
 				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 			}
@@ -18519,7 +18641,7 @@ var $author$project$Update$Sessions$handleMemberPromoted = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -18529,22 +18651,22 @@ var $author$project$Update$Sessions$handleOpenCreateSessionDialog = function (mo
 		_Utils_update(
 			model,
 			{
-				bi: $elm$core$Maybe$Just(
+				bk: $elm$core$Maybe$Just(
 					$author$project$Model$CreateSessionDialog(
-						{dI: $elm$core$Maybe$Nothing, ee: true, et: '', e: false}))
+						{dN: $elm$core$Maybe$Nothing, ej: true, ey: '', e: false}))
 			}),
 		$elm$core$Platform$Cmd$none);
 };
 var $author$project$Update$Sessions$handlePlayerReadyResult = F3(
 	function (model, serverUrl, result) {
 		if (!result.$) {
-			var _v1 = model.cH;
+			var _v1 = model.cK;
 			if (!_v1.$) {
 				var detail = _v1.a;
 				return _Utils_Tuple2(
 					model,
 					$author$project$Ports$getSession(
-						A2($author$project$Api$Encode$getSession, serverUrl, detail.fg)));
+						A2($author$project$Api$Encode$getSession, serverUrl, detail.fk)));
 			} else {
 				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 			}
@@ -18554,7 +18676,7 @@ var $author$project$Update$Sessions$handlePlayerReadyResult = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -18626,7 +18748,7 @@ var $author$project$Update$Sessions$handleRefreshSessions = function (model) {
 						function (sd) {
 							return _Utils_update(
 								sd,
-								{bq: true});
+								{bs: true});
 						},
 						model.aQ)
 				}),
@@ -18650,7 +18772,7 @@ var $author$project$Update$Sessions$handleSessionArchived = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -18665,7 +18787,7 @@ var $author$project$Update$Sessions$handleSessionBackupDownloaded = F2(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -18676,7 +18798,7 @@ var $author$project$Update$Sessions$handleSessionCreated = F3(
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
-					{bi: $elm$core$Maybe$Nothing}),
+					{bk: $elm$core$Maybe$Nothing}),
 				$author$project$Ports$getSessions(serverUrl));
 		} else {
 			var err = result.a;
@@ -18691,9 +18813,9 @@ var $author$project$Update$Sessions$handleSessionDeleted = F3(
 			var maybeSessionId = A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.fg;
+					return $.fk;
 				},
-				model.cH);
+				model.cK);
 			var cleanedServerData = function () {
 				if (!maybeSessionId.$) {
 					var sessionId = maybeSessionId.a;
@@ -18704,8 +18826,8 @@ var $author$project$Update$Sessions$handleSessionDeleted = F3(
 							return _Utils_update(
 								sd,
 								{
-									cN: A2($elm$core$Dict$remove, sessionId, sd.cN),
-									cP: A2($elm$core$Dict$remove, sessionId, sd.cP)
+									cR: A2($elm$core$Dict$remove, sessionId, sd.cR),
+									cT: A2($elm$core$Dict$remove, sessionId, sd.cT)
 								});
 						},
 						model.aQ);
@@ -18716,7 +18838,7 @@ var $author$project$Update$Sessions$handleSessionDeleted = F3(
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
-					{aQ: cleanedServerData, cH: $elm$core$Maybe$Nothing}),
+					{aQ: cleanedServerData, cK: $elm$core$Maybe$Nothing}),
 				$author$project$Ports$getSessions(serverUrl));
 		} else {
 			var err = result.a;
@@ -18724,7 +18846,7 @@ var $author$project$Update$Sessions$handleSessionDeleted = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -18741,7 +18863,7 @@ var $author$project$Update$Sessions$handleSessionJoined = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -18752,9 +18874,9 @@ var $author$project$Update$Sessions$handleSessionQuitResult = F3(
 			var maybeSessionId = A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.fg;
+					return $.fk;
 				},
-				model.cH);
+				model.cK);
 			var cleanedServerData = function () {
 				if (!maybeSessionId.$) {
 					var sessionId = maybeSessionId.a;
@@ -18765,8 +18887,8 @@ var $author$project$Update$Sessions$handleSessionQuitResult = F3(
 							return _Utils_update(
 								sd,
 								{
-									cN: A2($elm$core$Dict$remove, sessionId, sd.cN),
-									cP: A2($elm$core$Dict$remove, sessionId, sd.cP)
+									cR: A2($elm$core$Dict$remove, sessionId, sd.cR),
+									cT: A2($elm$core$Dict$remove, sessionId, sd.cT)
 								});
 						},
 						model.aQ);
@@ -18777,7 +18899,7 @@ var $author$project$Update$Sessions$handleSessionQuitResult = F3(
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
-					{aQ: cleanedServerData, cH: $elm$core$Maybe$Nothing}),
+					{aQ: cleanedServerData, cK: $elm$core$Maybe$Nothing}),
 				$author$project$Ports$getSessions(serverUrl));
 		} else {
 			var err = result.a;
@@ -18785,7 +18907,7 @@ var $author$project$Update$Sessions$handleSessionQuitResult = F3(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(err)
+						dN: $elm$core$Maybe$Just(err)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -18827,7 +18949,7 @@ var $author$project$Update$Sessions$handleSetSessionFilter = F2(
 		return _Utils_Tuple2(
 			_Utils_update(
 				model,
-				{cI: filter}),
+				{cM: filter}),
 			$elm$core$Platform$Cmd$none);
 	});
 var $author$project$Ports$startGame = _Platform_outgoingPort('startGame', $elm$core$Basics$identity);
@@ -18840,7 +18962,7 @@ var $author$project$Update$Sessions$handleStartGame = F2(
 				_Utils_update(
 					model,
 					{
-						cT: $elm$core$Maybe$Just(sessionId)
+						cX: $elm$core$Maybe$Just(sessionId)
 					}),
 				$author$project$Ports$startGame(
 					$elm$json$Json$Encode$object(
@@ -18876,13 +18998,13 @@ var $author$project$Api$Encode$createSession = F3(
 var $author$project$Ports$createSession = _Platform_outgoingPort('createSession', $elm$core$Basics$identity);
 var $author$project$Update$Helpers$updateCreateSessionForm = F2(
 	function (model, updater) {
-		var _v0 = model.bi;
+		var _v0 = model.bk;
 		if ((!_v0.$) && (_v0.a.$ === 5)) {
 			var form = _v0.a.a;
 			return _Utils_update(
 				model,
 				{
-					bi: $elm$core$Maybe$Just(
+					bk: $elm$core$Maybe$Just(
 						$author$project$Model$CreateSessionDialog(
 							updater(form)))
 				});
@@ -18891,11 +19013,11 @@ var $author$project$Update$Helpers$updateCreateSessionForm = F2(
 		}
 	});
 var $author$project$Update$Sessions$handleSubmitCreateSession = function (model) {
-	var _v0 = _Utils_Tuple2(model.bi, model.aP);
+	var _v0 = _Utils_Tuple2(model.bk, model.aP);
 	if (((!_v0.a.$) && (_v0.a.a.$ === 5)) && (!_v0.b.$)) {
 		var form = _v0.a.a.a;
 		var serverUrl = _v0.b.a;
-		return $elm$core$String$isEmpty(form.et) ? _Utils_Tuple2(
+		return $elm$core$String$isEmpty(form.ey) ? _Utils_Tuple2(
 			A2($author$project$Update$Helpers$updateDialogError, model, 'Session name is required'),
 			$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
 			A2(
@@ -18904,10 +19026,10 @@ var $author$project$Update$Sessions$handleSubmitCreateSession = function (model)
 				function (f) {
 					return _Utils_update(
 						f,
-						{dI: $elm$core$Maybe$Nothing, e: true});
+						{dN: $elm$core$Maybe$Nothing, e: true});
 				}),
 			$author$project$Ports$createSession(
-				A3($author$project$Api$Encode$createSession, serverUrl, form.et, form.ee)));
+				A3($author$project$Api$Encode$createSession, serverUrl, form.ey, form.ej)));
 	} else {
 		return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
 	}
@@ -18921,7 +19043,7 @@ var $author$project$Update$Sessions$handleUpdateCreateSessionName = F2(
 				function (form) {
 					return _Utils_update(
 						form,
-						{et: name});
+						{ey: name});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -18934,7 +19056,7 @@ var $author$project$Update$Sessions$handleUpdateCreateSessionPublic = F2(
 				function (form) {
 					return _Utils_update(
 						form,
-						{ee: isPublic});
+						{ej: isPublic});
 				}),
 			$elm$core$Platform$Cmd$none);
 	});
@@ -19039,11 +19161,26 @@ var $author$project$Update$Sessions$update = F2(
 				return A2($author$project$Update$Sessions$handleSessionsUpdated, model, serverUrl);
 			case 28:
 				var sessionId = msg.a;
-				return A2($author$project$Update$Sessions$handleDownloadSessionBackup, model, sessionId);
+				return _Utils_Tuple2(
+					_Utils_update(
+						model,
+						{
+							bk: $elm$core$Maybe$Just(
+								$author$project$Model$SessionBackupDialog(sessionId))
+						}),
+					$elm$core$Platform$Cmd$none);
+			case 31:
+				var serverUrl = msg.a;
+				var sessionId = msg.b;
+				var result = msg.c;
+				return A4($author$project$Update$Sessions$handleGotFileAccesses, model, serverUrl, sessionId, result);
 			case 29:
+				var sessionId = msg.a;
+				return A2($author$project$Update$Sessions$handleDownloadSessionBackup, model, sessionId);
+			case 30:
 				var result = msg.b;
 				return A2($author$project$Update$Sessions$handleSessionBackupDownloaded, model, result);
-			case 30:
+			case 32:
 				var sessionId = msg.a;
 				return A2($author$project$Update$Sessions$handleDownloadHistoricBackup, model, sessionId);
 			default:
@@ -19082,7 +19219,7 @@ var $author$project$Update$Settings$update = F2(
 					_Utils_update(
 						model,
 						{
-							bi: $elm$core$Maybe$Just($author$project$Model$SettingsDialog)
+							bk: $elm$core$Maybe$Just($author$project$Model$SettingsDialog)
 						}),
 					$author$project$Ports$getAppSettings(0));
 			case 1:
@@ -19097,7 +19234,7 @@ var $author$project$Update$Settings$update = F2(
 						_Utils_update(
 							model,
 							{
-								a0: $elm$core$Maybe$Just(settings)
+								a1: $elm$core$Maybe$Just(settings)
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -19111,7 +19248,7 @@ var $author$project$Update$Settings$update = F2(
 						_Utils_update(
 							model,
 							{
-								a0: $elm$core$Maybe$Just(settings)
+								a1: $elm$core$Maybe$Just(settings)
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -19130,7 +19267,7 @@ var $author$project$Update$Settings$update = F2(
 						_Utils_update(
 							model,
 							{
-								a0: $elm$core$Maybe$Just(settings)
+								a1: $elm$core$Maybe$Just(settings)
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -19149,8 +19286,8 @@ var $author$project$Update$Settings$update = F2(
 						_Utils_update(
 							model,
 							{
-								a0: $elm$core$Maybe$Just(settings),
-								da: $elm$core$Maybe$Nothing
+								a1: $elm$core$Maybe$Just(settings),
+								de: $elm$core$Maybe$Nothing
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -19168,7 +19305,7 @@ var $author$project$Update$Settings$update = F2(
 						_Utils_update(
 							model,
 							{
-								a0: $elm$core$Maybe$Just(settings)
+								a1: $elm$core$Maybe$Just(settings)
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -19178,7 +19315,7 @@ var $author$project$Update$Settings$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{c9: true, da: $elm$core$Maybe$Nothing}),
+						{dd: true, de: $elm$core$Maybe$Nothing}),
 					$author$project$Ports$checkWineInstall(0));
 			case 11:
 				var result = msg.a;
@@ -19189,16 +19326,16 @@ var $author$project$Update$Settings$update = F2(
 						function (s) {
 							return _Utils_update(
 								s,
-								{fN: checkResult.fM});
+								{fR: checkResult.fQ});
 						},
-						model.a0);
+						model.a1);
 					return _Utils_Tuple2(
 						_Utils_update(
 							model,
 							{
-								a0: updatedSettings,
-								c9: false,
-								da: $elm$core$Maybe$Just(checkResult.bS)
+								a1: updatedSettings,
+								dd: false,
+								de: $elm$core$Maybe$Just(checkResult.bU)
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -19207,8 +19344,8 @@ var $author$project$Update$Settings$update = F2(
 						_Utils_update(
 							model,
 							{
-								c9: false,
-								da: $elm$core$Maybe$Just('Check failed: ' + errMsg)
+								dd: false,
+								de: $elm$core$Maybe$Just('Check failed: ' + errMsg)
 							}),
 						$elm$core$Platform$Cmd$none);
 				}
@@ -19216,7 +19353,7 @@ var $author$project$Update$Settings$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{b_: true}),
+						{b1: true}),
 					$author$project$Ports$checkNtvdmSupport(0));
 			default:
 				var result = msg.a;
@@ -19226,8 +19363,8 @@ var $author$project$Update$Settings$update = F2(
 						_Utils_update(
 							model,
 							{
-								b_: false,
-								b$: $elm$core$Maybe$Just(checkResult)
+								b1: false,
+								b2: $elm$core$Maybe$Just(checkResult)
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -19236,9 +19373,9 @@ var $author$project$Update$Settings$update = F2(
 						_Utils_update(
 							model,
 							{
-								b_: false,
-								b$: $elm$core$Maybe$Just(
-									{dg: false, d0: $elm$core$Maybe$Nothing, ea: false, bS: 'Check failed: ' + errMsg})
+								b1: false,
+								b2: $elm$core$Maybe$Just(
+									{dl: false, d5: $elm$core$Maybe$Nothing, ef: false, bU: 'Check failed: ' + errMsg})
 							}),
 						$elm$core$Platform$Cmd$none);
 				}
@@ -19247,9 +19384,9 @@ var $author$project$Update$Settings$update = F2(
 var $author$project$Update$TurnFiles$handleGotHasStarsExe = F2(
 	function (model, result) {
 		if (!result.$) {
-			var serverUrl = result.a.fd;
-			var sessionId = result.a.fg;
-			var hasStarsExe = result.a.d_;
+			var serverUrl = result.a.fh;
+			var sessionId = result.a.fk;
+			var hasStarsExe = result.a.d3;
 			return _Utils_Tuple2(
 				_Utils_update(
 					model,
@@ -19261,7 +19398,7 @@ var $author$project$Update$TurnFiles$handleGotHasStarsExe = F2(
 								return _Utils_update(
 									data,
 									{
-										cJ: A3($elm$core$Dict$insert, sessionId, hasStarsExe, data.cJ)
+										cN: A3($elm$core$Dict$insert, sessionId, hasStarsExe, data.cN)
 									});
 							},
 							model.aQ)
@@ -19283,11 +19420,11 @@ var $author$project$Update$Helpers$storeSessionTurn = F4(
 						var currentTurns = A2(
 							$elm$core$Maybe$withDefault,
 							$elm$core$Dict$empty,
-							A2($elm$core$Dict$get, sessionId, sd.cP));
+							A2($elm$core$Dict$get, sessionId, sd.cT));
 						var newTurns = function () {
 							if (!maybeTurnFiles.$) {
 								var turnFiles = maybeTurnFiles.a;
-								return A3($elm$core$Dict$insert, turnFiles.f9, turnFiles, currentTurns);
+								return A3($elm$core$Dict$insert, turnFiles.df, turnFiles, currentTurns);
 							} else {
 								return currentTurns;
 							}
@@ -19295,7 +19432,7 @@ var $author$project$Update$Helpers$storeSessionTurn = F4(
 						return _Utils_update(
 							sd,
 							{
-								cP: A3($elm$core$Dict$insert, sessionId, newTurns, sd.cP)
+								cT: A3($elm$core$Dict$insert, sessionId, newTurns, sd.cT)
 							});
 					},
 					model.aQ)
@@ -19309,7 +19446,7 @@ var $author$project$Update$TurnFiles$handleGotLatestTurn = F3(
 				A4(
 					$author$project$Update$Helpers$storeSessionTurn,
 					serverUrl,
-					turnFiles.fg,
+					turnFiles.fk,
 					$elm$core$Maybe$Just(turnFiles),
 					model),
 				$elm$core$Platform$Cmd$none);
@@ -19334,12 +19471,12 @@ var $author$project$Update$TurnFiles$handleGotOrdersStatus = F3(
 							var existingYears = A2(
 								$elm$core$Maybe$withDefault,
 								$elm$core$Dict$empty,
-								A2($elm$core$Dict$get, ordersStatus.fg, sd.cK));
-							var updatedYears = A3($elm$core$Dict$insert, ordersStatus.eN, ordersStatus, existingYears);
+								A2($elm$core$Dict$get, ordersStatus.fk, sd.cO));
+							var updatedYears = A3($elm$core$Dict$insert, ordersStatus.eR, ordersStatus, existingYears);
 							return _Utils_update(
 								sd,
 								{
-									cK: A3($elm$core$Dict$insert, ordersStatus.fg, updatedYears, sd.cK)
+									cO: A3($elm$core$Dict$insert, ordersStatus.fk, updatedYears, sd.cO)
 								});
 						},
 						model.aQ)
@@ -19348,18 +19485,18 @@ var $author$project$Update$TurnFiles$handleGotOrdersStatus = F3(
 				model.aP,
 				$elm$core$Maybe$Just(serverUrl));
 			var finalModel = function () {
-				var _v1 = _Utils_Tuple2(model.bi, isSelectedServer);
+				var _v1 = _Utils_Tuple2(model.bk, isSelectedServer);
 				if (((!_v1.a.$) && (_v1.a.a.$ === 12)) && _v1.b) {
 					var form = _v1.a.a.a;
-					return (_Utils_eq(form.fg, ordersStatus.fg) && _Utils_eq(form.f9, ordersStatus.eN)) ? _Utils_update(
+					return (_Utils_eq(form.fk, ordersStatus.fk) && _Utils_eq(form.df, ordersStatus.eR)) ? _Utils_update(
 						updatedModel,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$TurnFilesDialog(
 									_Utils_update(
 										form,
 										{
-											b3: $elm$core$Maybe$Just(ordersStatus)
+											b6: $elm$core$Maybe$Just(ordersStatus)
 										})))
 						}) : updatedModel;
 				} else {
@@ -19382,14 +19519,14 @@ var $author$project$Update$TurnFiles$handleGotTurnFiles = F3(
 				return A4(
 					$author$project$Update$Helpers$storeSessionTurn,
 					serverUrl,
-					turnFiles.fg,
+					turnFiles.fk,
 					$elm$core$Maybe$Just(turnFiles),
 					model);
 			} else {
 				return model;
 			}
 		}();
-		var _v0 = _Utils_Tuple2(model.bi, isSelectedServer);
+		var _v0 = _Utils_Tuple2(model.bk, isSelectedServer);
 		if (((!_v0.a.$) && (_v0.a.a.$ === 12)) && _v0.b) {
 			var form = _v0.a.a.a;
 			if (!result.$) {
@@ -19398,14 +19535,14 @@ var $author$project$Update$TurnFiles$handleGotTurnFiles = F3(
 					_Utils_update(
 						cachedModel,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$TurnFilesDialog(
 									_Utils_update(
 										form,
 										{
-											dI: $elm$core$Maybe$Nothing,
+											dN: $elm$core$Maybe$Nothing,
 											R: false,
-											c2: $elm$core$Maybe$Just(turnFiles)
+											c6: $elm$core$Maybe$Just(turnFiles)
 										})))
 						}),
 					$elm$core$Platform$Cmd$none);
@@ -19415,12 +19552,12 @@ var $author$project$Update$TurnFiles$handleGotTurnFiles = F3(
 					_Utils_update(
 						cachedModel,
 						{
-							bi: $elm$core$Maybe$Just(
+							bk: $elm$core$Maybe$Just(
 								$author$project$Model$TurnFilesDialog(
 									_Utils_update(
 										form,
 										{
-											dI: $elm$core$Maybe$Just(err),
+											dN: $elm$core$Maybe$Just(err),
 											R: false
 										})))
 						}),
@@ -19467,7 +19604,7 @@ var $author$project$Update$TurnFiles$handleLaunchStarsResult = F2(
 				_Utils_update(
 					model,
 					{
-						dI: $elm$core$Maybe$Just(errMsg)
+						dN: $elm$core$Maybe$Just(errMsg)
 					}),
 				$elm$core$Platform$Cmd$none);
 		}
@@ -19501,7 +19638,7 @@ var $author$project$Update$TurnFiles$handleOpenGameDir = F2(
 	});
 var $author$project$Model$emptyTurnFilesForm = F5(
 	function (sessionId, year, raceName, playerNumber, isLatest) {
-		return {dI: $elm$core$Maybe$Nothing, bK: isLatest, R: true, b3: $elm$core$Maybe$Nothing, aw: playerNumber, ax: raceName, fg: sessionId, c2: $elm$core$Maybe$Nothing, f9: year};
+		return {dN: $elm$core$Maybe$Nothing, bM: isLatest, R: true, b6: $elm$core$Maybe$Nothing, aw: playerNumber, ax: raceName, fk: sessionId, c6: $elm$core$Maybe$Nothing, df: year};
 	});
 var $author$project$Update$TurnFiles$handleOpenTurnFilesDialog = F4(
 	function (model, sessionId, year, isLatestYear) {
@@ -19515,14 +19652,14 @@ var $author$project$Update$TurnFiles$handleOpenTurnFilesDialog = F4(
 				A2(
 					$elm$core$Maybe$map,
 					function ($) {
-						return $.ev;
+						return $.eA;
 					},
-					A2($elm$core$Dict$get, sessionId, serverData.cM)));
+					A2($elm$core$Dict$get, sessionId, serverData.cQ)));
 			var currentUserId = function () {
 				var _v7 = serverData.an;
 				if (_v7.$ === 2) {
 					var info = _v7.a;
-					return $elm$core$Maybe$Just(info.fK);
+					return $elm$core$Maybe$Just(info.fO);
 				} else {
 					return $elm$core$Maybe$Nothing;
 				}
@@ -19532,9 +19669,9 @@ var $author$project$Update$TurnFiles$handleOpenTurnFilesDialog = F4(
 					A2(
 						$elm$core$List$filter,
 						function (s) {
-							return _Utils_eq(s.d4, sessionId);
+							return _Utils_eq(s.d9, sessionId);
 						},
-						serverData.cQ));
+						serverData.cU));
 				if (!_v3.$) {
 					var session = _v3.a;
 					if (!currentUserId.$) {
@@ -19553,9 +19690,9 @@ var $author$project$Update$TurnFiles$handleOpenTurnFilesDialog = F4(
 										$elm$core$List$filter,
 										function (_v5) {
 											var p = _v5.b;
-											return _Utils_eq(p.fL, userId);
+											return _Utils_eq(p.fP, userId);
 										},
-										A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, session.eP)))));
+										A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, session.eT)))));
 					} else {
 						return 1;
 					}
@@ -19566,7 +19703,7 @@ var $author$project$Update$TurnFiles$handleOpenTurnFilesDialog = F4(
 			var cachedTurnFiles = A2(
 				$elm$core$Maybe$andThen,
 				$elm$core$Dict$get(year),
-				A2($elm$core$Dict$get, sessionId, serverData.cP));
+				A2($elm$core$Dict$get, sessionId, serverData.cT));
 			var turnCmd = function () {
 				if (!cachedTurnFiles.$) {
 					return $elm$core$Platform$Cmd$none;
@@ -19578,26 +19715,26 @@ var $author$project$Update$TurnFiles$handleOpenTurnFilesDialog = F4(
 			var cachedOrdersStatus = A2(
 				$elm$core$Maybe$andThen,
 				$elm$core$Dict$get(year),
-				A2($elm$core$Dict$get, sessionId, serverData.cK));
+				A2($elm$core$Dict$get, sessionId, serverData.cO));
 			var form = function () {
 				if (!cachedTurnFiles.$) {
 					var turnFiles = cachedTurnFiles.a;
 					return {
-						dI: $elm$core$Maybe$Nothing,
-						bK: isLatestYear,
+						dN: $elm$core$Maybe$Nothing,
+						bM: isLatestYear,
 						R: false,
-						b3: cachedOrdersStatus,
+						b6: cachedOrdersStatus,
 						aw: playerNumber,
 						ax: raceName,
-						fg: sessionId,
-						c2: $elm$core$Maybe$Just(turnFiles),
-						f9: year
+						fk: sessionId,
+						c6: $elm$core$Maybe$Just(turnFiles),
+						df: year
 					};
 				} else {
 					var emptyForm = A5($author$project$Model$emptyTurnFilesForm, sessionId, year, raceName, playerNumber, isLatestYear);
 					return _Utils_update(
 						emptyForm,
-						{b3: cachedOrdersStatus});
+						{b6: cachedOrdersStatus});
 				}
 			}();
 			var ordersCmd = (isLatestYear && _Utils_eq(cachedOrdersStatus, $elm$core$Maybe$Nothing)) ? $author$project$Ports$getOrdersStatus(
@@ -19606,7 +19743,7 @@ var $author$project$Update$TurnFiles$handleOpenTurnFilesDialog = F4(
 				_Utils_update(
 					model,
 					{
-						bi: $elm$core$Maybe$Just(
+						bk: $elm$core$Maybe$Just(
 							$author$project$Model$TurnFilesDialog(form))
 					}),
 				$elm$core$Platform$Cmd$batch(
@@ -19663,13 +19800,13 @@ var $author$project$Update$UI$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{dI: $elm$core$Maybe$Nothing}),
+						{dN: $elm$core$Maybe$Nothing}),
 					$elm$core$Platform$Cmd$none);
 			case 1:
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{ba: $elm$core$Maybe$Nothing, bi: $elm$core$Maybe$Nothing, cR: false}),
+						{bb: $elm$core$Maybe$Nothing, bk: $elm$core$Maybe$Nothing, cV: false}),
 					$elm$core$Platform$Cmd$none);
 			case 2:
 				var currentLevel = A2(
@@ -19678,9 +19815,9 @@ var $author$project$Update$UI$update = F2(
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.ga;
+							return $.gd;
 						},
-						model.a0));
+						model.a1));
 				var newLevel = A2($elm$core$Basics$min, 200, currentLevel + 10);
 				return _Utils_Tuple2(
 					model,
@@ -19692,9 +19829,9 @@ var $author$project$Update$UI$update = F2(
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.ga;
+							return $.gd;
 						},
-						model.a0));
+						model.a1));
 				var newLevel = A2($elm$core$Basics$max, 50, currentLevel - 10);
 				return _Utils_Tuple2(
 					model,
@@ -19711,7 +19848,7 @@ var $author$project$Update$UI$update = F2(
 						_Utils_update(
 							model,
 							{
-								a0: $elm$core$Maybe$Just(settings)
+								a1: $elm$core$Maybe$Just(settings)
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -19722,7 +19859,7 @@ var $author$project$Update$UI$update = F2(
 				return enabled ? _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{a9: true}),
+						{ba: true}),
 					$elm$core$Platform$Cmd$none) : _Utils_Tuple2(
 					model,
 					$author$project$Ports$setEnableBrowserStars(false));
@@ -19730,13 +19867,13 @@ var $author$project$Update$UI$update = F2(
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{a9: false}),
+						{ba: false}),
 					$author$project$Ports$setEnableBrowserStars(true));
 			case 8:
 				return _Utils_Tuple2(
 					_Utils_update(
 						model,
-						{a9: false}),
+						{ba: false}),
 					$elm$core$Platform$Cmd$none);
 			default:
 				var result = msg.a;
@@ -19746,7 +19883,7 @@ var $author$project$Update$UI$update = F2(
 						_Utils_update(
 							model,
 							{
-								a0: $elm$core$Maybe$Just(settings)
+								a1: $elm$core$Maybe$Just(settings)
 							}),
 						$elm$core$Platform$Cmd$none);
 				} else {
@@ -19939,7 +20076,7 @@ var $author$project$View$Menus$viewContextMenu = F2(
 			return $elm$html$Html$text('');
 		} else {
 			var menu = maybeMenu.a;
-			var isServerConnected = A2($author$project$Model$isConnected, menu.fd, serverData);
+			var isServerConnected = A2($author$project$Model$isConnected, menu.fh, serverData);
 			return A2(
 				$elm$html$Html$div,
 				_List_Nil,
@@ -19962,11 +20099,11 @@ var $author$project$View$Menus$viewContextMenu = F2(
 								A2(
 								$elm$html$Html$Attributes$style,
 								'left',
-								$elm$core$String$fromFloat(menu.f7) + 'px'),
+								$elm$core$String$fromFloat(menu.gb) + 'px'),
 								A2(
 								$elm$html$Html$Attributes$style,
 								'top',
-								$elm$core$String$fromFloat(menu.f8) + 'px')
+								$elm$core$String$fromFloat(menu.gc) + 'px')
 							]),
 						_Utils_ap(
 							_List_fromArray(
@@ -19988,7 +20125,7 @@ var $author$project$View$Menus$viewContextMenu = F2(
 											$elm$html$Html$Attributes$class('context-menu__item'),
 											$elm$html$Html$Events$onClick(
 											$author$project$Msg$ServerMsg(
-												$author$project$Update$Server$OpenEditServerDialog(menu.fd)))
+												$author$project$Update$Server$OpenEditServerDialog(menu.fh)))
 										]),
 									_List_fromArray(
 										[
@@ -20012,7 +20149,7 @@ var $author$project$View$Menus$viewContextMenu = F2(
 												$elm$html$Html$Attributes$class('context-menu__item'),
 												$elm$html$Html$Events$onClick(
 												$author$project$Msg$AuthMsg(
-													$author$project$Update$Auth$Disconnect(menu.fd)))
+													$author$project$Update$Auth$Disconnect(menu.fh)))
 											]),
 										_List_fromArray(
 											[
@@ -20035,7 +20172,7 @@ var $author$project$View$Menus$viewContextMenu = F2(
 												$elm$html$Html$Attributes$class('context-menu__item is-danger'),
 												$elm$html$Html$Events$onClick(
 												$author$project$Msg$ServerMsg(
-													A2($author$project$Update$Server$OpenRemoveServerDialog, menu.fd, '')))
+													A2($author$project$Update$Server$OpenRemoveServerDialog, menu.fh, '')))
 											]),
 										_List_fromArray(
 											[
@@ -20293,7 +20430,7 @@ var $author$project$View$Dialog$Bots$viewAddBotDialog = function (form) {
 					]),
 				_List_fromArray(
 					[
-						$author$project$View$Helpers$viewFormError(form.dI),
+						$author$project$View$Helpers$viewFormError(form.dN),
 						A2(
 						$elm$html$Html$div,
 						_List_fromArray(
@@ -20335,7 +20472,7 @@ var $author$project$View$Dialog$Bots$viewAddBotDialog = function (form) {
 									]),
 								A2(
 									$elm$core$List$map,
-									$author$project$View$Dialog$Bots$viewBotRaceOption(form.cz),
+									$author$project$View$Dialog$Bots$viewBotRaceOption(form.cC),
 									$author$project$Api$BotRace$allRaces))
 							])),
 						A2(
@@ -20379,7 +20516,7 @@ var $author$project$View$Dialog$Bots$viewAddBotDialog = function (form) {
 									]),
 								A2(
 									$elm$core$List$map,
-									$author$project$View$Dialog$Bots$viewBotLevelOption(form.cy),
+									$author$project$View$Dialog$Bots$viewBotLevelOption(form.cB),
 									$author$project$Api$BotLevel$allLevels))
 							]))
 					])),
@@ -20482,7 +20619,7 @@ var $author$project$View$Dialog$Server$viewAddServerDialog = F2(
 						]),
 					_List_fromArray(
 						[
-							$author$project$View$Helpers$viewFormError(form.dI),
+							$author$project$View$Helpers$viewFormError(form.dN),
 							(!hasDefaultServer) ? A2(
 							$elm$html$Html$div,
 							_List_fromArray(
@@ -20545,7 +20682,7 @@ var $author$project$View$Dialog$Server$viewAddServerDialog = F2(
 											$elm$html$Html$Attributes$class('form-input'),
 											$elm$html$Html$Attributes$type_('text'),
 											$elm$html$Html$Attributes$placeholder('My Server'),
-											$elm$html$Html$Attributes$value(form.et),
+											$elm$html$Html$Attributes$value(form.ey),
 											$elm$html$Html$Events$onInput(
 											A2($elm$core$Basics$composeL, $author$project$Msg$ServerMsg, $author$project$Update$Server$UpdateServerFormName))
 										]),
@@ -20576,7 +20713,7 @@ var $author$project$View$Dialog$Server$viewAddServerDialog = F2(
 											$elm$html$Html$Attributes$class('form-input'),
 											$elm$html$Html$Attributes$type_('url'),
 											$elm$html$Html$Attributes$placeholder('https://neper.example.com'),
-											$elm$html$Html$Attributes$value(form.fI),
+											$elm$html$Html$Attributes$value(form.fM),
 											$elm$html$Html$Events$onInput(
 											A2($elm$core$Basics$composeL, $author$project$Msg$ServerMsg, $author$project$Update$Server$UpdateServerFormUrl))
 										]),
@@ -20941,7 +21078,7 @@ var $author$project$View$Dialog$Auth$viewConnectDialog = F2(
 											$elm$html$Html$text('Register')
 										]))
 								])),
-							$author$project$View$Helpers$viewFormError(form.dI),
+							$author$project$View$Helpers$viewFormError(form.dN),
 							A2(
 							$elm$html$Html$div,
 							_List_fromArray(
@@ -20998,7 +21135,7 @@ var $author$project$View$Dialog$Auth$viewConnectDialog = F2(
 											$elm$html$Html$Attributes$class('form-input'),
 											$elm$html$Html$Attributes$type_('password'),
 											$elm$html$Html$Attributes$placeholder('Your API key'),
-											$elm$html$Html$Attributes$value(form.eL),
+											$elm$html$Html$Attributes$value(form.eP),
 											$elm$html$Html$Events$onInput(
 											A2($elm$core$Basics$composeL, $author$project$Msg$AuthMsg, $author$project$Update$Auth$UpdateConnectPassword))
 										]),
@@ -21101,7 +21238,7 @@ var $author$project$View$Dialog$Session$viewCreateSessionDialog = function (form
 					]),
 				_List_fromArray(
 					[
-						$author$project$View$Helpers$viewFormError(form.dI),
+						$author$project$View$Helpers$viewFormError(form.dN),
 						A2(
 						$elm$html$Html$div,
 						_List_fromArray(
@@ -21127,7 +21264,7 @@ var $author$project$View$Dialog$Session$viewCreateSessionDialog = function (form
 										$elm$html$Html$Attributes$class('form-input'),
 										$elm$html$Html$Attributes$type_('text'),
 										$elm$html$Html$Attributes$placeholder('My Game Session'),
-										$elm$html$Html$Attributes$value(form.et),
+										$elm$html$Html$Attributes$value(form.ey),
 										$elm$html$Html$Events$onInput(
 										A2($elm$core$Basics$composeL, $author$project$Msg$SessionsMsg, $author$project$Update$Sessions$UpdateCreateSessionName))
 									]),
@@ -21148,7 +21285,7 @@ var $author$project$View$Dialog$Session$viewCreateSessionDialog = function (form
 										$elm$html$Html$Attributes$class('form-checkbox'),
 										$elm$html$Html$Events$onClick(
 										$author$project$Msg$SessionsMsg(
-											$author$project$Update$Sessions$UpdateCreateSessionPublic(!form.ee)))
+											$author$project$Update$Sessions$UpdateCreateSessionPublic(!form.ej)))
 									]),
 								_List_fromArray(
 									[
@@ -21157,7 +21294,7 @@ var $author$project$View$Dialog$Session$viewCreateSessionDialog = function (form
 										_List_fromArray(
 											[
 												$elm$html$Html$Attributes$type_('checkbox'),
-												$elm$html$Html$Attributes$checked(form.ee)
+												$elm$html$Html$Attributes$checked(form.ej)
 											]),
 										_List_Nil),
 										A2(
@@ -21238,7 +21375,7 @@ var $author$project$View$Dialog$Users$viewCreateUserForm = function (form) {
 		_List_Nil,
 		_List_fromArray(
 			[
-				$author$project$View$Helpers$viewFormError(form.dI),
+				$author$project$View$Helpers$viewFormError(form.dN),
 				A2(
 				$elm$html$Html$div,
 				_List_fromArray(
@@ -21264,7 +21401,7 @@ var $author$project$View$Dialog$Users$viewCreateUserForm = function (form) {
 								$elm$html$Html$Attributes$class('form-input'),
 								$elm$html$Html$Attributes$type_('text'),
 								$elm$html$Html$Attributes$placeholder('User\'s nickname'),
-								$elm$html$Html$Attributes$value(form.ex),
+								$elm$html$Html$Attributes$value(form.b$),
 								$elm$html$Html$Events$onInput(
 								A2($elm$core$Basics$composeL, $author$project$Msg$AdminMsg, $author$project$Update$Admin$UpdateCreateUserNickname))
 							]),
@@ -21295,7 +21432,7 @@ var $author$project$View$Dialog$Users$viewCreateUserForm = function (form) {
 								$elm$html$Html$Attributes$class('form-input'),
 								$elm$html$Html$Attributes$type_('email'),
 								$elm$html$Html$Attributes$placeholder('user@example.com'),
-								$elm$html$Html$Attributes$value(form.dF),
+								$elm$html$Html$Attributes$value(form.dK),
 								$elm$html$Html$Events$onInput(
 								A2($elm$core$Basics$composeL, $author$project$Msg$AdminMsg, $author$project$Update$Admin$UpdateCreateUserEmail))
 							]),
@@ -21366,7 +21503,7 @@ var $author$project$View$Dialog$Users$viewCreateUserSuccess = function (user) {
 									]),
 								_List_fromArray(
 									[
-										$elm$html$Html$text(user.ex)
+										$elm$html$Html$text(user.b$)
 									]))
 							])),
 						A2(
@@ -21395,7 +21532,7 @@ var $author$project$View$Dialog$Users$viewCreateUserSuccess = function (user) {
 									]),
 								_List_fromArray(
 									[
-										$elm$html$Html$text(user.dF)
+										$elm$html$Html$text(user.dK)
 									]))
 							]))
 					])),
@@ -21460,7 +21597,7 @@ var $author$project$View$Dialog$Users$viewCreateUserDialog = function (form) {
 				_List_fromArray(
 					[
 						function () {
-						var _v0 = form.bc;
+						var _v0 = form.bd;
 						if (!_v0.$) {
 							var user = _v0.a;
 							return $author$project$View$Dialog$Users$viewCreateUserSuccess(user);
@@ -21478,7 +21615,7 @@ var $author$project$View$Dialog$Users$viewCreateUserDialog = function (form) {
 				_List_fromArray(
 					[
 						function () {
-						var _v1 = form.bc;
+						var _v1 = form.bd;
 						if (!_v1.$) {
 							return A2(
 								$elm$html$Html$button,
@@ -21508,7 +21645,7 @@ var $author$project$View$Dialog$Users$viewCreateUserDialog = function (form) {
 						}
 					}(),
 						function () {
-						var _v2 = form.bc;
+						var _v2 = form.bd;
 						if (!_v2.$) {
 							return $elm$html$Html$text('');
 						} else {
@@ -21537,10 +21674,10 @@ var $author$project$Update$Server$SubmitEditServer = function (a) {
 var $author$project$View$Dialog$Server$viewEditServerDialog = F2(
 	function (serverUrl, form) {
 		var isRenaming = function () {
-			var _v0 = form.b5;
+			var _v0 = form.b8;
 			if (!_v0.$) {
 				var originalName = _v0.a;
-				return !_Utils_eq(form.et, originalName);
+				return !_Utils_eq(form.ey, originalName);
 			} else {
 				return false;
 			}
@@ -21589,7 +21726,7 @@ var $author$project$View$Dialog$Server$viewEditServerDialog = F2(
 						]),
 					_List_fromArray(
 						[
-							$author$project$View$Helpers$viewFormError(form.dI),
+							$author$project$View$Helpers$viewFormError(form.dN),
 							A2(
 							$elm$html$Html$div,
 							_List_fromArray(
@@ -21614,7 +21751,7 @@ var $author$project$View$Dialog$Server$viewEditServerDialog = F2(
 										[
 											$elm$html$Html$Attributes$class('form-input'),
 											$elm$html$Html$Attributes$type_('text'),
-											$elm$html$Html$Attributes$value(form.et),
+											$elm$html$Html$Attributes$value(form.ey),
 											$elm$html$Html$Events$onInput(
 											A2($elm$core$Basics$composeL, $author$project$Msg$ServerMsg, $author$project$Update$Server$UpdateServerFormName))
 										]),
@@ -21644,7 +21781,7 @@ var $author$project$View$Dialog$Server$viewEditServerDialog = F2(
 										[
 											$elm$html$Html$Attributes$class('form-input'),
 											$elm$html$Html$Attributes$type_('url'),
-											$elm$html$Html$Attributes$value(form.fI),
+											$elm$html$Html$Attributes$value(form.fM),
 											$elm$html$Html$Events$onInput(
 											A2($elm$core$Basics$composeL, $author$project$Msg$ServerMsg, $author$project$Update$Server$UpdateServerFormUrl))
 										]),
@@ -21763,7 +21900,7 @@ var $author$project$View$Dialog$Users$viewReceivedInvitationCard = function (inv
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(invitation.fh)
+								$elm$html$Html$text(invitation.fl)
 							])),
 						A2(
 						$elm$html$Html$div,
@@ -21773,7 +21910,7 @@ var $author$project$View$Dialog$Users$viewReceivedInvitationCard = function (inv
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text('Invited by ' + invitation.d9)
+								$elm$html$Html$text('Invited by ' + invitation.ee)
 							]))
 					])),
 				A2(
@@ -21791,7 +21928,7 @@ var $author$project$View$Dialog$Users$viewReceivedInvitationCard = function (inv
 								$elm$html$Html$Attributes$class('btn btn--secondary btn--sm'),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$SessionDetailMsg(
-									$author$project$Update$SessionDetail$ViewInvitedSession(invitation.fg)))
+									$author$project$Update$SessionDetail$ViewInvitedSession(invitation.fk)))
 							]),
 						_List_fromArray(
 							[
@@ -21804,7 +21941,7 @@ var $author$project$View$Dialog$Users$viewReceivedInvitationCard = function (inv
 								$elm$html$Html$Attributes$class('btn btn--secondary btn--sm'),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$SessionDetailMsg(
-									$author$project$Update$SessionDetail$DeclineInvitation(invitation.d4)))
+									$author$project$Update$SessionDetail$DeclineInvitation(invitation.d9)))
 							]),
 						_List_fromArray(
 							[
@@ -21817,7 +21954,7 @@ var $author$project$View$Dialog$Users$viewReceivedInvitationCard = function (inv
 								$elm$html$Html$Attributes$class('btn btn--primary btn--sm'),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$SessionDetailMsg(
-									$author$project$Update$SessionDetail$AcceptInvitation(invitation.d4)))
+									$author$project$Update$SessionDetail$AcceptInvitation(invitation.d9)))
 							]),
 						_List_fromArray(
 							[
@@ -21854,7 +21991,7 @@ var $author$project$View$Dialog$Users$viewSentInvitationCard = function (invitat
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(invitation.fh)
+								$elm$html$Html$text(invitation.fl)
 							])),
 						A2(
 						$elm$html$Html$div,
@@ -21864,7 +22001,7 @@ var $author$project$View$Dialog$Users$viewSentInvitationCard = function (invitat
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text('Sent to ' + invitation.d7)
+								$elm$html$Html$text('Sent to ' + invitation.ec)
 							]))
 					])),
 				A2(
@@ -21882,7 +22019,7 @@ var $author$project$View$Dialog$Users$viewSentInvitationCard = function (invitat
 								$elm$html$Html$Attributes$class('btn btn--secondary btn--sm'),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$SessionDetailMsg(
-									$author$project$Update$SessionDetail$ViewInvitedSession(invitation.fg)))
+									$author$project$Update$SessionDetail$ViewInvitedSession(invitation.fk)))
 							]),
 						_List_fromArray(
 							[
@@ -21895,7 +22032,7 @@ var $author$project$View$Dialog$Users$viewSentInvitationCard = function (invitat
 								$elm$html$Html$Attributes$class('btn btn--secondary btn--sm'),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$SessionDetailMsg(
-									$author$project$Update$SessionDetail$CancelSentInvitation(invitation.d4)))
+									$author$project$Update$SessionDetail$CancelSentInvitation(invitation.d9)))
 							]),
 						_List_fromArray(
 							[
@@ -22052,7 +22189,7 @@ var $author$project$View$Dialog$Users$viewUserOption = F2(
 	function (selectedUserId, user) {
 		var isSelected = _Utils_eq(
 			selectedUserId,
-			$elm$core$Maybe$Just(user.d4));
+			$elm$core$Maybe$Just(user.d9));
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -22065,7 +22202,7 @@ var $author$project$View$Dialog$Users$viewUserOption = F2(
 						])),
 					$elm$html$Html$Events$onClick(
 					$author$project$Msg$SessionDetailMsg(
-						$author$project$Update$SessionDetail$SelectUserToInvite(user.d4)))
+						$author$project$Update$SessionDetail$SelectUserToInvite(user.d9)))
 				]),
 			_List_fromArray(
 				[
@@ -22077,7 +22214,7 @@ var $author$project$View$Dialog$Users$viewUserOption = F2(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(user.ex)
+							$elm$html$Html$text(user.b$)
 						])),
 					A2(
 					$elm$html$Html$span,
@@ -22087,7 +22224,7 @@ var $author$project$View$Dialog$Users$viewUserOption = F2(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(user.dF)
+							$elm$html$Html$text(user.dK)
 						]))
 				]));
 	});
@@ -22137,7 +22274,7 @@ var $author$project$View$Dialog$Users$viewInviteUserDialog = F2(
 						]),
 					_List_fromArray(
 						[
-							$author$project$View$Helpers$viewFormError(form.dI),
+							$author$project$View$Helpers$viewFormError(form.dN),
 							$elm$core$List$isEmpty(userProfiles) ? A2(
 							$elm$html$Html$div,
 							_List_fromArray(
@@ -22155,7 +22292,7 @@ var $author$project$View$Dialog$Users$viewInviteUserDialog = F2(
 								]),
 							A2(
 								$elm$core$List$map,
-								$author$project$View$Dialog$Users$viewUserOption(form.cD),
+								$author$project$View$Dialog$Users$viewUserOption(form.cG),
 								userProfiles))
 						])),
 					A2(
@@ -22184,7 +22321,7 @@ var $author$project$View$Dialog$Users$viewInviteUserDialog = F2(
 								[
 									$elm$html$Html$Attributes$class('btn btn--primary'),
 									$elm$html$Html$Attributes$disabled(
-									_Utils_eq(form.cD, $elm$core$Maybe$Nothing) || form.e),
+									_Utils_eq(form.cG, $elm$core$Maybe$Nothing) || form.e),
 									$elm$html$Html$Events$onClick(
 									$author$project$Msg$SessionDetailMsg($author$project$Update$SessionDetail$SubmitInvite))
 								]),
@@ -22222,13 +22359,13 @@ var $author$project$View$Dialog$MapViewer$viewPlaceholder = function (form) {
 		_List_fromArray(
 			[
 				function () {
-				if (form.bv) {
+				if (form.bx) {
 					return $elm$html$Html$text('Generating SVG map...');
 				} else {
-					if (form.bw) {
+					if (form.by) {
 						return $elm$html$Html$text('Generating animated GIF (this may take a moment)...');
 					} else {
-						var _v0 = form.b1.b6;
+						var _v0 = form.b4.b9;
 						if (!_v0) {
 							return $elm$html$Html$text('Click \"Generate Map\" to create the map');
 						} else {
@@ -22243,7 +22380,7 @@ var $author$project$View$Dialog$MapViewer$wrapSvgInHtml = function (svg) {
 	return '<!DOCTYPE html>\n<html>\n<head>\n<style>\nhtml, body {\n    margin: 0;\n    padding: 0;\n    width: 100%;\n    height: 100%;\n    background: #1a1a2e;\n}\nbody {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    min-height: 100%;\n}\nsvg {\n    max-width: 100%;\n    max-height: 100%;\n}\n</style>\n</head>\n<body>\n' + (svg + '\n</body>\n</html>');
 };
 var $author$project$View$Dialog$MapViewer$viewMapContent = function (form) {
-	var _v0 = _Utils_Tuple2(form.bu, form.bt);
+	var _v0 = _Utils_Tuple2(form.bw, form.bv);
 	if (!_v0.a.$) {
 		var svg = _v0.a.a;
 		return A2(
@@ -22320,7 +22457,7 @@ var $author$project$View$Dialog$MapViewer$viewMapDisplay = function (form) {
 		_List_fromArray(
 			[
 				function () {
-				var _v0 = form.dI;
+				var _v0 = form.dN;
 				if (!_v0.$) {
 					var err = _v0.a;
 					return A2(
@@ -22417,33 +22554,33 @@ var $author$project$View$Dialog$MapViewer$viewDisplayOptions = function (options
 				A3(
 				$author$project$View$Dialog$MapViewer$viewCheckbox,
 				'Show planet names',
-				options.fn,
+				options.fr,
 				$author$project$Msg$MapViewerMsg($author$project$Update$MapViewer$ToggleShowNames)),
 				A3(
 				$author$project$View$Dialog$MapViewer$viewCheckbox,
 				'Show fleets',
-				options.fj,
+				options.fn,
 				$author$project$Msg$MapViewerMsg($author$project$Update$MapViewer$ToggleShowFleets)),
-				$author$project$View$Dialog$MapViewer$viewFleetPathsInput(options.fi),
+				$author$project$View$Dialog$MapViewer$viewFleetPathsInput(options.fm),
 				A3(
 				$author$project$View$Dialog$MapViewer$viewCheckbox,
 				'Show minefields',
-				options.fm,
+				options.fq,
 				$author$project$Msg$MapViewerMsg($author$project$Update$MapViewer$ToggleShowMines)),
 				A3(
 				$author$project$View$Dialog$MapViewer$viewCheckbox,
 				'Show wormholes',
-				options.fp,
+				options.ft,
 				$author$project$Msg$MapViewerMsg($author$project$Update$MapViewer$ToggleShowWormholes)),
 				A3(
 				$author$project$View$Dialog$MapViewer$viewCheckbox,
 				'Show legend',
-				options.fl,
+				options.fp,
 				$author$project$Msg$MapViewerMsg($author$project$Update$MapViewer$ToggleShowLegend)),
 				A3(
 				$author$project$View$Dialog$MapViewer$viewCheckbox,
 				'Show scanner coverage',
-				options.fo,
+				options.fs,
 				$author$project$Msg$MapViewerMsg($author$project$Update$MapViewer$ToggleShowScannerCoverage))
 			]));
 };
@@ -22512,7 +22649,7 @@ var $author$project$View$Dialog$MapViewer$viewFormatOptions = function (options)
 							[
 								$elm$html$Html$Attributes$type_('radio'),
 								$elm$html$Html$Attributes$name('mapFormat'),
-								$elm$html$Html$Attributes$checked(!options.b6),
+								$elm$html$Html$Attributes$checked(!options.b9),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$MapViewerMsg(
 									$author$project$Update$MapViewer$SelectMapFormat('svg')))
@@ -22534,7 +22671,7 @@ var $author$project$View$Dialog$MapViewer$viewFormatOptions = function (options)
 							[
 								$elm$html$Html$Attributes$type_('radio'),
 								$elm$html$Html$Attributes$name('mapFormat'),
-								$elm$html$Html$Attributes$checked(options.b6 === 1),
+								$elm$html$Html$Attributes$checked(options.b9 === 1),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$MapViewerMsg(
 									$author$project$Update$MapViewer$SelectMapFormat('gif')))
@@ -22543,9 +22680,9 @@ var $author$project$View$Dialog$MapViewer$viewFormatOptions = function (options)
 						$elm$html$Html$text('Animated Map (GIF) - full history')
 					])),
 				function () {
-				var _v0 = options.b6;
+				var _v0 = options.b9;
 				if (_v0 === 1) {
-					return $author$project$View$Dialog$MapViewer$viewGifDelayInput(options.dU);
+					return $author$project$View$Dialog$MapViewer$viewGifDelayInput(options.dZ);
 				} else {
 					return $elm$html$Html$text('');
 				}
@@ -22599,7 +22736,7 @@ var $author$project$View$Dialog$MapViewer$viewResolutionOptions = function (opti
 								_List_fromArray(
 									[
 										$elm$html$Html$Attributes$value('800x600'),
-										$elm$html$Html$Attributes$selected((options.f4 === 800) && (options.d$ === 600))
+										$elm$html$Html$Attributes$selected((options.f8 === 800) && (options.d4 === 600))
 									]),
 								_List_fromArray(
 									[
@@ -22610,7 +22747,7 @@ var $author$project$View$Dialog$MapViewer$viewResolutionOptions = function (opti
 								_List_fromArray(
 									[
 										$elm$html$Html$Attributes$value('1024x768'),
-										$elm$html$Html$Attributes$selected((options.f4 === 1024) && (options.d$ === 768))
+										$elm$html$Html$Attributes$selected((options.f8 === 1024) && (options.d4 === 768))
 									]),
 								_List_fromArray(
 									[
@@ -22621,7 +22758,7 @@ var $author$project$View$Dialog$MapViewer$viewResolutionOptions = function (opti
 								_List_fromArray(
 									[
 										$elm$html$Html$Attributes$value('1920x1080'),
-										$elm$html$Html$Attributes$selected((options.f4 === 1920) && (options.d$ === 1080))
+										$elm$html$Html$Attributes$selected((options.f8 === 1920) && (options.d4 === 1080))
 									]),
 								_List_fromArray(
 									[
@@ -22632,7 +22769,7 @@ var $author$project$View$Dialog$MapViewer$viewResolutionOptions = function (opti
 								_List_fromArray(
 									[
 										$elm$html$Html$Attributes$value('2560x1440'),
-										$elm$html$Html$Attributes$selected((options.f4 === 2560) && (options.d$ === 1440))
+										$elm$html$Html$Attributes$selected((options.f8 === 2560) && (options.d4 === 1440))
 									]),
 								_List_fromArray(
 									[
@@ -22671,7 +22808,7 @@ var $author$project$View$Dialog$MapViewer$viewResolutionOptions = function (opti
 							[
 								$elm$html$Html$Attributes$type_('number'),
 								$elm$html$Html$Attributes$value(
-								$elm$core$String$fromInt(options.f4)),
+								$elm$core$String$fromInt(options.f8)),
 								$elm$html$Html$Events$onInput(
 								A2($elm$core$Basics$composeL, $author$project$Msg$MapViewerMsg, $author$project$Update$MapViewer$UpdateMapWidth)),
 								$elm$html$Html$Attributes$min('400'),
@@ -22691,7 +22828,7 @@ var $author$project$View$Dialog$MapViewer$viewResolutionOptions = function (opti
 							[
 								$elm$html$Html$Attributes$type_('number'),
 								$elm$html$Html$Attributes$value(
-								$elm$core$String$fromInt(options.d$)),
+								$elm$core$String$fromInt(options.d4)),
 								$elm$html$Html$Events$onInput(
 								A2($elm$core$Basics$composeL, $author$project$Msg$MapViewerMsg, $author$project$Update$MapViewer$UpdateMapHeight)),
 								$elm$html$Html$Attributes$min('300'),
@@ -22754,14 +22891,14 @@ var $author$project$View$Dialog$MapViewer$viewBody = function (form) {
 			]),
 		_List_fromArray(
 			[
-				$author$project$View$Dialog$MapViewer$viewOptionsPanel(form.b1),
+				$author$project$View$Dialog$MapViewer$viewOptionsPanel(form.b4),
 				$author$project$View$Dialog$MapViewer$viewMapDisplay(form)
 			]));
 };
 var $author$project$Update$MapViewer$GenerateAnimatedMap = {$: 18};
 var $author$project$Update$MapViewer$GenerateMap = {$: 11};
 var $author$project$View$Dialog$MapViewer$viewGenerateButton = function (form) {
-	var _v0 = form.b1.b6;
+	var _v0 = form.b4.b9;
 	if (!_v0) {
 		return _List_fromArray(
 			[
@@ -22772,12 +22909,12 @@ var $author$project$View$Dialog$MapViewer$viewGenerateButton = function (form) {
 						$elm$html$Html$Attributes$class('btn btn--primary'),
 						$elm$html$Html$Events$onClick(
 						$author$project$Msg$MapViewerMsg($author$project$Update$MapViewer$GenerateMap)),
-						$elm$html$Html$Attributes$disabled(form.bv || form.bw)
+						$elm$html$Html$Attributes$disabled(form.bx || form.by)
 					]),
 				_List_fromArray(
 					[
 						$elm$html$Html$text(
-						form.bv ? 'Generating...' : 'Generate Map')
+						form.bx ? 'Generating...' : 'Generate Map')
 					]))
 			]);
 	} else {
@@ -22790,12 +22927,12 @@ var $author$project$View$Dialog$MapViewer$viewGenerateButton = function (form) {
 						$elm$html$Html$Attributes$class('btn btn--primary'),
 						$elm$html$Html$Events$onClick(
 						$author$project$Msg$MapViewerMsg($author$project$Update$MapViewer$GenerateAnimatedMap)),
-						$elm$html$Html$Attributes$disabled(form.bv || form.bw)
+						$elm$html$Html$Attributes$disabled(form.bx || form.by)
 					]),
 				_List_fromArray(
 					[
 						$elm$html$Html$text(
-						form.bw ? 'Generating...' : 'Generate Animated Map')
+						form.by ? 'Generating...' : 'Generate Animated Map')
 					]))
 			]);
 	}
@@ -22803,7 +22940,7 @@ var $author$project$View$Dialog$MapViewer$viewGenerateButton = function (form) {
 var $author$project$Update$MapViewer$SaveGif = {$: 20};
 var $author$project$Update$MapViewer$SaveMap = {$: 13};
 var $author$project$View$Dialog$MapViewer$viewSaveButton = function (form) {
-	var _v0 = _Utils_Tuple2(form.bu, form.bt);
+	var _v0 = _Utils_Tuple2(form.bw, form.bv);
 	if (!_v0.a.$) {
 		return _List_fromArray(
 			[
@@ -22814,12 +22951,12 @@ var $author$project$View$Dialog$MapViewer$viewSaveButton = function (form) {
 						$elm$html$Html$Attributes$class('btn btn--secondary'),
 						$elm$html$Html$Events$onClick(
 						$author$project$Msg$MapViewerMsg($author$project$Update$MapViewer$SaveMap)),
-						$elm$html$Html$Attributes$disabled(form.cu)
+						$elm$html$Html$Attributes$disabled(form.cx)
 					]),
 				_List_fromArray(
 					[
 						$elm$html$Html$text(
-						form.cu ? 'Saving...' : 'Save SVG')
+						form.cx ? 'Saving...' : 'Save SVG')
 					]))
 			]);
 	} else {
@@ -22834,12 +22971,12 @@ var $author$project$View$Dialog$MapViewer$viewSaveButton = function (form) {
 							$elm$html$Html$Attributes$class('btn btn--secondary'),
 							$elm$html$Html$Events$onClick(
 							$author$project$Msg$MapViewerMsg($author$project$Update$MapViewer$SaveGif)),
-							$elm$html$Html$Attributes$disabled(form.cu)
+							$elm$html$Html$Attributes$disabled(form.cx)
 						]),
 					_List_fromArray(
 						[
 							$elm$html$Html$text(
-							form.cu ? 'Saving...' : 'Save GIF')
+							form.cx ? 'Saving...' : 'Save GIF')
 						]))
 				]);
 		} else {
@@ -22903,7 +23040,7 @@ var $author$project$View$Dialog$MapViewer$viewHeader = function (form) {
 				_List_fromArray(
 					[
 						$elm$html$Html$text(
-						'Map Viewer - Year ' + $elm$core$String$fromInt(form.f9))
+						'Map Viewer - Year ' + $elm$core$String$fromInt(form.df))
 					])),
 				A2(
 				$elm$html$Html$button,
@@ -22937,7 +23074,7 @@ var $author$project$Update$RaceBuilder$CreateRaceFromExisting = {$: 43};
 var $author$project$Update$RaceBuilder$SubmitRaceBuilder = {$: 44};
 var $author$project$View$Dialog$RaceBuilder$viewFooter = function (form) {
 	var isViewMode = function () {
-		var _v1 = form.bT;
+		var _v1 = form.bV;
 		if (_v1.$ === 1) {
 			return true;
 		} else {
@@ -22953,7 +23090,7 @@ var $author$project$View$Dialog$RaceBuilder$viewFooter = function (form) {
 		_List_fromArray(
 			[
 				function () {
-				var _v0 = form.dI;
+				var _v0 = form.dN;
 				if (!_v0.$) {
 					var err = _v0.a;
 					return A2(
@@ -22999,7 +23136,7 @@ var $author$project$View$Dialog$RaceBuilder$viewFooter = function (form) {
 				_List_fromArray(
 					[
 						$elm$html$Html$Attributes$class('btn btn-primary'),
-						$elm$html$Html$Attributes$disabled((!form.c5.bL) || form.e),
+						$elm$html$Html$Attributes$disabled((!form.c9.bN) || form.e),
 						$elm$html$Html$Events$onClick(
 						$author$project$Msg$RaceBuilderMsg($author$project$Update$RaceBuilder$SubmitRaceBuilder))
 					]),
@@ -23060,11 +23197,11 @@ var $author$project$View$Dialog$RaceBuilder$viewValidationError = function (err)
 			]),
 		_List_fromArray(
 			[
-				$elm$html$Html$text(err.bS)
+				$elm$html$Html$text(err.bU)
 			]));
 };
 var $author$project$View$Dialog$RaceBuilder$viewPointsBar = function (validation) {
-	var pointsClass = (validation.cf < 0) ? 'race-builder__points--negative' : ((!validation.cf) ? 'race-builder__points--zero' : 'race-builder__points--positive');
+	var pointsClass = (validation.ci < 0) ? 'race-builder__points--negative' : ((!validation.ci) ? 'race-builder__points--zero' : 'race-builder__points--positive');
 	return A2(
 		$elm$html$Html$div,
 		_List_fromArray(
@@ -23100,16 +23237,16 @@ var $author$project$View$Dialog$RaceBuilder$viewPointsBar = function (validation
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								$elm$core$String$fromInt(validation.cf))
+								$elm$core$String$fromInt(validation.ci))
 							]))
 					])),
-				(!validation.bL) ? A2(
+				(!validation.bN) ? A2(
 				$elm$html$Html$div,
 				_List_fromArray(
 					[
 						$elm$html$Html$Attributes$class('race-builder__errors')
 					]),
-				A2($elm$core$List$map, $author$project$View$Dialog$RaceBuilder$viewValidationError, validation.bm)) : ((!$elm$core$List$isEmpty(validation.c7)) ? A2(
+				A2($elm$core$List$map, $author$project$View$Dialog$RaceBuilder$viewValidationError, validation.bo)) : ((!$elm$core$List$isEmpty(validation.db)) ? A2(
 				$elm$html$Html$div,
 				_List_fromArray(
 					[
@@ -23129,7 +23266,7 @@ var $author$project$View$Dialog$RaceBuilder$viewPointsBar = function (validation
 									$elm$html$Html$text(w)
 								]));
 					},
-					validation.c7)) : $elm$html$Html$text(''))
+					validation.db)) : $elm$html$Html$text(''))
 			]));
 };
 var $author$project$Update$RaceBuilder$UpdateRaceBuilderColonistsPerResource = function (a) {
@@ -23237,7 +23374,7 @@ var $author$project$View$Dialog$RaceBuilder$viewEconomyTab = F2(
 						K: 'One resource is generated each year for every ',
 						L: 100,
 						M: ' colonists.',
-						D: config.dp
+						D: config.du
 					}),
 					A2(
 					$elm$html$Html$h4,
@@ -23258,7 +23395,7 @@ var $author$project$View$Dialog$RaceBuilder$viewEconomyTab = F2(
 						K: 'Every 10 factories produce ',
 						L: 1,
 						M: ' resources each year.',
-						D: config.dQ
+						D: config.dV
 					}),
 					$author$project$View$Dialog$RaceBuilder$viewEconomyRow(
 					{
@@ -23269,7 +23406,7 @@ var $author$project$View$Dialog$RaceBuilder$viewEconomyTab = F2(
 						K: 'Factories require ',
 						L: 1,
 						M: ' resources to build.',
-						D: config.dO
+						D: config.dT
 					}),
 					$author$project$View$Dialog$RaceBuilder$viewEconomyRow(
 					{
@@ -23280,7 +23417,7 @@ var $author$project$View$Dialog$RaceBuilder$viewEconomyTab = F2(
 						K: 'Every 10,000 colonists may operate up to ',
 						L: 1,
 						M: ' factories.',
-						D: config.dP
+						D: config.dU
 					}),
 					A2(
 					$elm$html$Html$label,
@@ -23295,10 +23432,10 @@ var $author$project$View$Dialog$RaceBuilder$viewEconomyTab = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$Attributes$type_('checkbox'),
-									$elm$html$Html$Attributes$checked(config.dN),
+									$elm$html$Html$Attributes$checked(config.dS),
 									$elm$html$Html$Events$onClick(
 									$author$project$Msg$RaceBuilderMsg(
-										$author$project$Update$RaceBuilder$UpdateRaceBuilderFactoriesUseLessGerm(!config.dN))),
+										$author$project$Update$RaceBuilder$UpdateRaceBuilderFactoriesUseLessGerm(!config.dS))),
 									$elm$html$Html$Attributes$disabled(isReadOnly)
 								]),
 							_List_Nil),
@@ -23323,7 +23460,7 @@ var $author$project$View$Dialog$RaceBuilder$viewEconomyTab = F2(
 						K: 'Every 10 mines produce up to ',
 						L: 1,
 						M: ' kT of each mineral each year.',
-						D: config.eq
+						D: config.ev
 					}),
 					$author$project$View$Dialog$RaceBuilder$viewEconomyRow(
 					{
@@ -23334,7 +23471,7 @@ var $author$project$View$Dialog$RaceBuilder$viewEconomyTab = F2(
 						K: 'Mines require ',
 						L: 1,
 						M: ' resources to build.',
-						D: config.eo
+						D: config.et
 					}),
 					$author$project$View$Dialog$RaceBuilder$viewEconomyRow(
 					{
@@ -23345,7 +23482,7 @@ var $author$project$View$Dialog$RaceBuilder$viewEconomyTab = F2(
 						K: 'Every 10,000 colonists may operate up to ',
 						L: 1,
 						M: ' mines.',
-						D: config.ep
+						D: config.eu
 					})
 				]));
 	});
@@ -23414,12 +23551,12 @@ var $elm$html$Html$Events$onMouseUp = function (msg) {
 		$elm$json$Json$Decode$succeed(msg));
 };
 var $author$project$View$Dialog$RaceBuilder$viewHabRange = function (opts) {
-	var minVal = A2($elm$core$Basics$max, 0, opts.ae - opts.f4);
-	var maxVal = A2($elm$core$Basics$min, 100, opts.ae + opts.f4);
-	var canShrink = (opts.f4 > 1) && (!opts.l);
+	var minVal = A2($elm$core$Basics$max, 0, opts.ae - opts.f8);
+	var maxVal = A2($elm$core$Basics$min, 100, opts.ae + opts.f8);
+	var canShrink = (opts.f8 > 1) && (!opts.l);
 	var canMoveRight = (maxVal < 100) && (!opts.l);
 	var canMoveLeft = (minVal > 0) && (!opts.l);
-	var canExpand = (opts.f4 < 50) && (!opts.l);
+	var canExpand = (opts.f8 < 50) && (!opts.l);
 	return A2(
 		$elm$html$Html$div,
 		_List_fromArray(
@@ -23633,59 +23770,59 @@ var $author$project$View$Dialog$RaceBuilder$viewHabitabilityTab = F3(
 					$author$project$View$Dialog$RaceBuilder$viewHabRange(
 					{
 						am: '#4a9eff',
-						ae: config.dV,
+						ae: config.d_,
 						ao: 0,
-						x: config.dW,
+						x: config.d$,
 						l: isReadOnly,
 						aq: 'Gravity',
 						ar: 2,
-						at: habDisplay.bA,
-						au: habDisplay.bB,
+						at: habDisplay.bC,
+						au: habDisplay.bD,
 						aL: A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderGravityCenter),
 						av: A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderGravityImmune),
 						aM: A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderGravityWidth),
-						aO: habDisplay.bC,
+						aO: habDisplay.bE,
 						ay: 3,
 						aC: 1,
-						f4: config.dX
+						f8: config.d0
 					}),
 					$author$project$View$Dialog$RaceBuilder$viewHabRange(
 					{
 						am: '#ff6b4a',
-						ae: config.fz,
+						ae: config.fD,
 						ao: 4,
-						x: config.fA,
+						x: config.fE,
 						l: isReadOnly,
 						aq: 'Temperature',
 						ar: 6,
-						at: habDisplay.cZ,
-						au: habDisplay.c_,
+						at: habDisplay.c1,
+						au: habDisplay.c2,
 						aL: A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderTemperatureCenter),
 						av: A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderTemperatureImmune),
 						aM: A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderTemperatureWidth),
-						aO: habDisplay.c$,
+						aO: habDisplay.c3,
 						ay: 7,
 						aC: 5,
-						f4: config.fB
+						f8: config.fF
 					}),
 					$author$project$View$Dialog$RaceBuilder$viewHabRange(
 					{
 						am: '#4aff6b',
-						ae: config.eV,
+						ae: config.eZ,
 						ao: 8,
-						x: config.eW,
+						x: config.e_,
 						l: isReadOnly,
 						aq: 'Radiation',
 						ar: 10,
-						at: habDisplay.cn,
-						au: habDisplay.co,
+						at: habDisplay.cq,
+						au: habDisplay.cr,
 						aL: A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderRadiationCenter),
 						av: A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderRadiationImmune),
 						aM: A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderRadiationWidth),
-						aO: habDisplay.cp,
+						aO: habDisplay.cs,
 						ay: 11,
 						aC: 9,
-						f4: config.eX
+						f8: config.e$
 					}),
 					A2(
 					$elm$html$Html$div,
@@ -23722,7 +23859,7 @@ var $author$project$View$Dialog$RaceBuilder$viewHabitabilityTab = F3(
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											$elm$core$String$fromInt(config.dY) + '%')
+											$elm$core$String$fromInt(config.d1) + '%')
 										]))
 								])),
 							A2(
@@ -23752,7 +23889,7 @@ var $author$project$View$Dialog$RaceBuilder$viewHabitabilityTab = F3(
 											$elm$html$Html$Attributes$min('1'),
 											$elm$html$Html$Attributes$max('20'),
 											$elm$html$Html$Attributes$value(
-											$elm$core$String$fromInt(config.dY)),
+											$elm$core$String$fromInt(config.d1)),
 											$elm$html$Html$Events$onInput(
 											A2(
 												$elm$core$Basics$composeR,
@@ -23922,7 +24059,7 @@ var $author$project$View$Dialog$RaceBuilder$viewIdentityTab = F3(
 									$elm$html$Html$Attributes$type_('text'),
 									$elm$html$Html$Attributes$class('race-builder__identity-input'),
 									$elm$html$Html$Attributes$id('singularName'),
-									$elm$html$Html$Attributes$value(config.fq),
+									$elm$html$Html$Attributes$value(config.fu),
 									$elm$html$Html$Events$onInput(
 									A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderSingularName)),
 									$elm$html$Html$Attributes$maxlength(15),
@@ -23956,7 +24093,7 @@ var $author$project$View$Dialog$RaceBuilder$viewIdentityTab = F3(
 									$elm$html$Html$Attributes$type_('text'),
 									$elm$html$Html$Attributes$class('race-builder__identity-input'),
 									$elm$html$Html$Attributes$id('pluralName'),
-									$elm$html$Html$Attributes$value(config.eR),
+									$elm$html$Html$Attributes$value(config.eV),
 									$elm$html$Html$Events$onInput(
 									A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderPluralName)),
 									$elm$html$Html$Attributes$maxlength(15),
@@ -23990,7 +24127,7 @@ var $author$project$View$Dialog$RaceBuilder$viewIdentityTab = F3(
 									$elm$html$Html$Attributes$type_('password'),
 									$elm$html$Html$Attributes$class('race-builder__identity-input race-builder__identity-input--short'),
 									$elm$html$Html$Attributes$id('password'),
-									$elm$html$Html$Attributes$value(config.eL),
+									$elm$html$Html$Attributes$value(config.eP),
 									$elm$html$Html$Events$onInput(
 									A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderPassword)),
 									$elm$html$Html$Attributes$maxlength(15),
@@ -24112,7 +24249,7 @@ var $author$project$View$Dialog$RaceBuilder$viewIdentityTab = F3(
 														$elm$core$String$fromInt(
 															$author$project$Api$LeftoverPointsOption$toInt(opt))),
 														$elm$html$Html$Attributes$selected(
-														_Utils_eq(config.ei, opt))
+														_Utils_eq(config.en, opt))
 													]),
 												_List_fromArray(
 													[
@@ -24135,9 +24272,9 @@ var $author$project$View$Dialog$RaceBuilder$viewIdentityTab = F3(
 									_List_fromArray(
 										[
 											$elm$html$Html$Attributes$src(
-											$author$project$View$Dialog$RaceBuilder$raceIconPath(config.d2)),
+											$author$project$View$Dialog$RaceBuilder$raceIconPath(config.d7)),
 											$elm$html$Html$Attributes$alt(
-											'Race icon ' + $elm$core$String$fromInt(config.d2)),
+											'Race icon ' + $elm$core$String$fromInt(config.d7)),
 											$elm$html$Html$Attributes$class('race-builder__icon-image')
 										]),
 									_List_Nil),
@@ -24157,7 +24294,7 @@ var $author$project$View$Dialog$RaceBuilder$viewIdentityTab = F3(
 													$elm$html$Html$Events$onClick(
 													$author$project$Msg$RaceBuilderMsg(
 														$author$project$Update$RaceBuilder$UpdateRaceBuilderIcon(
-															$author$project$View$Dialog$RaceBuilder$wrapIcon(config.d2 - 1)))),
+															$author$project$View$Dialog$RaceBuilder$wrapIcon(config.d7 - 1)))),
 													$elm$html$Html$Attributes$disabled(isReadOnly),
 													$elm$html$Html$Attributes$title('Previous icon')
 												]),
@@ -24173,7 +24310,7 @@ var $author$project$View$Dialog$RaceBuilder$viewIdentityTab = F3(
 													$elm$html$Html$Events$onClick(
 													$author$project$Msg$RaceBuilderMsg(
 														$author$project$Update$RaceBuilder$UpdateRaceBuilderIcon(
-															$author$project$View$Dialog$RaceBuilder$wrapIcon(config.d2 + 1)))),
+															$author$project$View$Dialog$RaceBuilder$wrapIcon(config.d7 + 1)))),
 													$elm$html$Html$Attributes$disabled(isReadOnly),
 													$elm$html$Html$Attributes$title('Next icon')
 												]),
@@ -24226,7 +24363,7 @@ var $author$project$View$Dialog$RaceBuilder$viewLRTOption = F4(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(info.et)
+							$elm$html$Html$text(info.ey)
 						]))
 				]));
 	});
@@ -24238,7 +24375,7 @@ var $author$project$View$Dialog$RaceBuilder$viewLRTTab = F3(
 					$elm$core$List$filter,
 					function (l) {
 						return _Utils_eq(
-							l.bH,
+							l.bJ,
 							$author$project$Api$LRT$toInt(lrt));
 					},
 					lrtInfos));
@@ -24247,7 +24384,7 @@ var $author$project$View$Dialog$RaceBuilder$viewLRTTab = F3(
 			var _v1 = getLRTInfo(lrt);
 			if (!_v1.$) {
 				var info = _v1.a;
-				return A4($author$project$View$Dialog$RaceBuilder$viewLRTOption, info, lrt, config.ej, isReadOnly);
+				return A4($author$project$View$Dialog$RaceBuilder$viewLRTOption, info, lrt, config.eo, isReadOnly);
 			} else {
 				return $elm$html$Html$text('');
 			}
@@ -24255,7 +24392,7 @@ var $author$project$View$Dialog$RaceBuilder$viewLRTTab = F3(
 		var firstSelectedLRTInfo = A2(
 			$elm$core$Maybe$andThen,
 			getLRTInfo,
-			$elm$core$List$head(config.ej));
+			$elm$core$List$head(config.eo));
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -24306,7 +24443,7 @@ var $author$project$View$Dialog$RaceBuilder$viewLRTTab = F3(
 										]),
 									_List_fromArray(
 										[
-											$elm$html$Html$text(info.et)
+											$elm$html$Html$text(info.ey)
 										])),
 									A2(
 									$elm$html$Html$div,
@@ -24316,7 +24453,7 @@ var $author$project$View$Dialog$RaceBuilder$viewLRTTab = F3(
 										]),
 									_List_fromArray(
 										[
-											$elm$html$Html$text(info.bh)
+											$elm$html$Html$text(info.bj)
 										]))
 								]));
 					} else {
@@ -24367,7 +24504,7 @@ var $author$project$View$Dialog$RaceBuilder$viewPRTOption = F4(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(info.et)
+							$elm$html$Html$text(info.ey)
 						]))
 				]));
 	});
@@ -24379,7 +24516,7 @@ var $author$project$View$Dialog$RaceBuilder$viewPRTTab = F3(
 					$elm$core$List$filter,
 					function (p) {
 						return _Utils_eq(
-							p.bH,
+							p.bJ,
 							$author$project$Api$PRT$toInt(prt));
 					},
 					prtInfos));
@@ -24388,7 +24525,7 @@ var $author$project$View$Dialog$RaceBuilder$viewPRTTab = F3(
 			var _v0 = getPRTInfo(prt);
 			if (!_v0.$) {
 				var info = _v0.a;
-				return A4($author$project$View$Dialog$RaceBuilder$viewPRTOption, info, prt, config.eS, isReadOnly);
+				return A4($author$project$View$Dialog$RaceBuilder$viewPRTOption, info, prt, config.eW, isReadOnly);
 			} else {
 				return $elm$html$Html$text('');
 			}
@@ -24399,9 +24536,9 @@ var $author$project$View$Dialog$RaceBuilder$viewPRTTab = F3(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.bh;
+					return $.bj;
 				},
-				getPRTInfo(config.eS)));
+				getPRTInfo(config.eW)));
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -24590,37 +24727,37 @@ var $author$project$View$Dialog$RaceBuilder$viewResearchTab = F2(
 							A4(
 							$author$project$View$Dialog$RaceBuilder$viewResearchBox,
 							'Energy',
-							config.e3,
+							config.e7,
 							A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderResearchEnergy),
 							isReadOnly),
 							A4(
 							$author$project$View$Dialog$RaceBuilder$viewResearchBox,
 							'Construction',
-							config.e1,
+							config.e5,
 							A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderResearchConstruction),
 							isReadOnly),
 							A4(
 							$author$project$View$Dialog$RaceBuilder$viewResearchBox,
 							'Weapons',
-							config.e5,
+							config.e9,
 							A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderResearchWeapons),
 							isReadOnly),
 							A4(
 							$author$project$View$Dialog$RaceBuilder$viewResearchBox,
 							'Electronics',
-							config.e2,
+							config.e6,
 							A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderResearchElectronics),
 							isReadOnly),
 							A4(
 							$author$project$View$Dialog$RaceBuilder$viewResearchBox,
 							'Propulsion',
-							config.e4,
+							config.e8,
 							A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderResearchPropulsion),
 							isReadOnly),
 							A4(
 							$author$project$View$Dialog$RaceBuilder$viewResearchBox,
 							'Biotechnology',
-							config.e0,
+							config.e4,
 							A2($elm$core$Basics$composeL, $author$project$Msg$RaceBuilderMsg, $author$project$Update$RaceBuilder$UpdateRaceBuilderResearchBiotech),
 							isReadOnly)
 						])),
@@ -24637,10 +24774,10 @@ var $author$project$View$Dialog$RaceBuilder$viewResearchTab = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$Attributes$type_('checkbox'),
-									$elm$html$Html$Attributes$checked(config.fy),
+									$elm$html$Html$Attributes$checked(config.fC),
 									$elm$html$Html$Events$onClick(
 									$author$project$Msg$RaceBuilderMsg(
-										$author$project$Update$RaceBuilder$UpdateRaceBuilderTechsStartHigh(!config.fy))),
+										$author$project$Update$RaceBuilder$UpdateRaceBuilderTechsStartHigh(!config.fC))),
 									$elm$html$Html$Attributes$disabled(isReadOnly)
 								]),
 							_List_Nil),
@@ -24663,11 +24800,11 @@ var $author$project$View$Dialog$RaceBuilder$viewTabContent = F5(
 						case 0:
 							return A3($author$project$View$Dialog$RaceBuilder$viewIdentityTab, config, selectedTemplate, isReadOnly);
 						case 1:
-							return A3($author$project$View$Dialog$RaceBuilder$viewPRTTab, config, validation.ck, isReadOnly);
+							return A3($author$project$View$Dialog$RaceBuilder$viewPRTTab, config, validation.cn, isReadOnly);
 						case 2:
-							return A3($author$project$View$Dialog$RaceBuilder$viewLRTTab, config, validation.bR, isReadOnly);
+							return A3($author$project$View$Dialog$RaceBuilder$viewLRTTab, config, validation.bT, isReadOnly);
 						case 3:
-							return A3($author$project$View$Dialog$RaceBuilder$viewHabitabilityTab, config, validation.bD, isReadOnly);
+							return A3($author$project$View$Dialog$RaceBuilder$viewHabitabilityTab, config, validation.bF, isReadOnly);
 						case 4:
 							return A2($author$project$View$Dialog$RaceBuilder$viewEconomyTab, config, isReadOnly);
 						default:
@@ -24726,7 +24863,7 @@ var $author$project$View$Dialog$RaceBuilder$viewTabs = function (activeTab) {
 };
 var $author$project$View$Dialog$RaceBuilder$viewRaceBuilderDialog = function (form) {
 	var isReadOnly = function () {
-		var _v0 = form.bT;
+		var _v0 = form.bV;
 		if (!_v0.$) {
 			return false;
 		} else {
@@ -24741,9 +24878,9 @@ var $author$project$View$Dialog$RaceBuilder$viewRaceBuilderDialog = function (fo
 			]),
 		_List_fromArray(
 			[
-				$author$project$View$Dialog$RaceBuilder$viewHeader(form.bT),
+				$author$project$View$Dialog$RaceBuilder$viewHeader(form.bV),
 				$author$project$View$Dialog$RaceBuilder$viewTabs(form.aZ),
-				$author$project$View$Dialog$RaceBuilder$viewPointsBar(form.c5),
+				$author$project$View$Dialog$RaceBuilder$viewPointsBar(form.c9),
 				form.R ? A2(
 				$elm$html$Html$div,
 				_List_fromArray(
@@ -24762,7 +24899,7 @@ var $author$project$View$Dialog$RaceBuilder$viewRaceBuilderDialog = function (fo
 							[
 								$elm$html$Html$text('Loading race data...')
 							]))
-					])) : A5($author$project$View$Dialog$RaceBuilder$viewTabContent, form.aZ, form.a8, form.c5, form.cC, isReadOnly),
+					])) : A5($author$project$View$Dialog$RaceBuilder$viewTabContent, form.aZ, form.a9, form.c9, form.cF, isReadOnly),
 				$author$project$View$Dialog$RaceBuilder$viewFooter(form)
 			]));
 };
@@ -24805,7 +24942,7 @@ var $author$project$View$Dialog$Races$viewRaceCard = function (race) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(race.eu)
+								$elm$html$Html$text(race.ez)
 							])),
 						A2(
 						$elm$html$Html$div,
@@ -24815,7 +24952,7 @@ var $author$project$View$Dialog$Races$viewRaceCard = function (race) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text('Singular: ' + race.ev)
+								$elm$html$Html$text('Singular: ' + race.eA)
 							]))
 					])),
 				A2(
@@ -24833,7 +24970,7 @@ var $author$project$View$Dialog$Races$viewRaceCard = function (race) {
 								$elm$html$Html$Attributes$class('btn btn--secondary btn--sm'),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$RaceBuilderMsg(
-									A2($author$project$Update$RaceBuilder$ViewRaceInBuilder, race.d4, race.eu))),
+									A2($author$project$Update$RaceBuilder$ViewRaceInBuilder, race.d9, race.ez))),
 								$elm$html$Html$Attributes$title('View race details')
 							]),
 						_List_fromArray(
@@ -24847,7 +24984,7 @@ var $author$project$View$Dialog$Races$viewRaceCard = function (race) {
 								$elm$html$Html$Attributes$class('btn btn--secondary btn--sm'),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$RacesMsg(
-									$author$project$Update$Races$DownloadRace(race.d4))),
+									$author$project$Update$Races$DownloadRace(race.d9))),
 								$elm$html$Html$Attributes$title('Download race file')
 							]),
 						_List_fromArray(
@@ -24861,7 +24998,7 @@ var $author$project$View$Dialog$Races$viewRaceCard = function (race) {
 								$elm$html$Html$Attributes$class('btn btn--danger btn--sm'),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$RacesMsg(
-									$author$project$Update$Races$DeleteRace(race.d4))),
+									$author$project$Update$Races$DeleteRace(race.d9))),
 								$elm$html$Html$Attributes$title('Delete race')
 							]),
 						_List_fromArray(
@@ -25066,7 +25203,7 @@ var $author$project$View$Dialog$Auth$viewRegisterDialog = F2(
 						[
 							$elm$html$Html$Attributes$class('dialog__body')
 						]),
-					form.cX ? _List_fromArray(
+					form.c$ ? _List_fromArray(
 						[
 							A2(
 							$elm$html$Html$div,
@@ -25095,7 +25232,7 @@ var $author$project$View$Dialog$Auth$viewRegisterDialog = F2(
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											form.b8 ? 'Registration Pending Approval' : 'Registration Complete')
+											form.cb ? 'Registration Pending Approval' : 'Registration Complete')
 										])),
 									A2(
 									$elm$html$Html$p,
@@ -25103,7 +25240,7 @@ var $author$project$View$Dialog$Auth$viewRegisterDialog = F2(
 										[
 											$elm$html$Html$Attributes$class('register-success__message')
 										]),
-									form.b8 ? _List_fromArray(
+									form.cb ? _List_fromArray(
 										[
 											$elm$html$Html$text('You are now connected to the server.'),
 											A2($elm$html$Html$br, _List_Nil, _List_Nil),
@@ -25148,7 +25285,7 @@ var $author$project$View$Dialog$Auth$viewRegisterDialog = F2(
 											$elm$html$Html$text('Register')
 										]))
 								])),
-							$author$project$View$Helpers$viewFormError(form.dI),
+							$author$project$View$Helpers$viewFormError(form.dN),
 							A2(
 							$elm$html$Html$div,
 							_List_fromArray(
@@ -25174,7 +25311,7 @@ var $author$project$View$Dialog$Auth$viewRegisterDialog = F2(
 											$elm$html$Html$Attributes$class('form-input'),
 											$elm$html$Html$Attributes$type_('text'),
 											$elm$html$Html$Attributes$placeholder('Choose a nickname'),
-											$elm$html$Html$Attributes$value(form.ex),
+											$elm$html$Html$Attributes$value(form.b$),
 											$elm$html$Html$Events$onInput(
 											A2($elm$core$Basics$composeL, $author$project$Msg$AuthMsg, $author$project$Update$Auth$UpdateRegisterNickname))
 										]),
@@ -25205,7 +25342,7 @@ var $author$project$View$Dialog$Auth$viewRegisterDialog = F2(
 											$elm$html$Html$Attributes$class('form-input'),
 											$elm$html$Html$Attributes$type_('email'),
 											$elm$html$Html$Attributes$placeholder('your@email.com'),
-											$elm$html$Html$Attributes$value(form.dF),
+											$elm$html$Html$Attributes$value(form.dK),
 											$elm$html$Html$Events$onInput(
 											A2($elm$core$Basics$composeL, $author$project$Msg$AuthMsg, $author$project$Update$Auth$UpdateRegisterEmail))
 										]),
@@ -25235,7 +25372,7 @@ var $author$project$View$Dialog$Auth$viewRegisterDialog = F2(
 										[
 											$elm$html$Html$Attributes$class('form-input'),
 											$elm$html$Html$Attributes$placeholder('Why do you want to join?'),
-											$elm$html$Html$Attributes$value(form.bS),
+											$elm$html$Html$Attributes$value(form.bU),
 											$elm$html$Html$Events$onInput(
 											A2($elm$core$Basics$composeL, $author$project$Msg$AuthMsg, $author$project$Update$Auth$UpdateRegisterMessage))
 										]),
@@ -25261,9 +25398,9 @@ var $author$project$View$Dialog$Auth$viewRegisterDialog = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									form.cX ? 'Close' : 'Cancel')
+									form.c$ ? 'Close' : 'Cancel')
 								])),
-							form.cX ? $elm$html$Html$text('') : A2(
+							form.c$ ? $elm$html$Html$text('') : A2(
 							$elm$html$Html$button,
 							_List_fromArray(
 								[
@@ -26042,7 +26179,7 @@ var $author$project$View$Dialog$Rules$viewUniverseSizeSelect = F2(
 				]));
 	});
 var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
-	var r = form.e9;
+	var r = form.fd;
 	return A2(
 		$elm$html$Html$div,
 		_List_fromArray(
@@ -26068,7 +26205,7 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								form.ed ? 'Configure Game Rules' : 'Game Rules')
+								form.ei ? 'Configure Game Rules' : 'Game Rules')
 							])),
 						A2(
 						$elm$html$Html$button,
@@ -26091,7 +26228,7 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 					]),
 				_List_fromArray(
 					[
-						$author$project$View$Helpers$viewFormError(form.dI),
+						$author$project$View$Helpers$viewFormError(form.dN),
 						form.R ? A2(
 						$elm$html$Html$div,
 						_List_fromArray(
@@ -26121,9 +26258,9 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 								'Universe Settings',
 								_List_fromArray(
 									[
-										A2($author$project$View$Dialog$Rules$viewUniverseSizeSelect, form.ed, r.fG),
-										A2($author$project$View$Dialog$Rules$viewDensitySelect, form.ed, r.du),
-										A2($author$project$View$Dialog$Rules$viewStartingDistanceSelect, form.ed, r.fs)
+										A2($author$project$View$Dialog$Rules$viewUniverseSizeSelect, form.ei, r.fK),
+										A2($author$project$View$Dialog$Rules$viewDensitySelect, form.ei, r.dz),
+										A2($author$project$View$Dialog$Rules$viewStartingDistanceSelect, form.ei, r.fw)
 									])),
 								A2(
 								$author$project$View$Dialog$Rules$viewRulesSection,
@@ -26132,52 +26269,52 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 									[
 										A5(
 										$author$project$View$Dialog$Rules$viewRulesCheckbox,
-										form.ed,
+										form.ei,
 										'Maximum Minerals',
 										'Start with maximum mineral concentrations',
-										r.el,
+										r.eq,
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesMaximumMinerals)),
 										A5(
 										$author$project$View$Dialog$Rules$viewRulesCheckbox,
-										form.ed,
+										form.ei,
 										'Slower Tech Advances',
 										'Technology costs 2x more to research',
-										r.fr,
+										r.fv,
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesSlowerTechAdvances)),
 										A5(
 										$author$project$View$Dialog$Rules$viewRulesCheckbox,
-										form.ed,
+										form.ei,
 										'Accelerated BBS Play',
 										'Faster game progression for play-by-post',
-										r.db,
+										r.dg,
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesAcceleratedBbsPlay)),
 										A5(
 										$author$project$View$Dialog$Rules$viewRulesCheckbox,
-										form.ed,
+										form.ei,
 										'No Random Events',
 										'Disable mystery traders, comets, etc.',
-										r.ey,
+										r.eC,
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesNoRandomEvents)),
 										A5(
 										$author$project$View$Dialog$Rules$viewRulesCheckbox,
-										form.ed,
+										form.ei,
 										'Computer Players Form Alliances',
 										'AI players can ally with each other',
-										r.dq,
+										r.dv,
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesComputerPlayersFormAlliances)),
 										A5(
 										$author$project$View$Dialog$Rules$viewRulesCheckbox,
-										form.ed,
+										form.ei,
 										'Public Player Scores',
 										'All players can see everyone\'s scores',
-										r.eT,
+										r.eX,
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesPublicPlayerScores)),
 										A5(
 										$author$project$View$Dialog$Rules$viewRulesCheckbox,
-										form.ed,
+										form.ei,
 										'Galaxy Clumping',
 										'Stars cluster together in the galaxy',
-										r.dT,
+										r.dY,
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesGalaxyClumping))
 									])),
 								A2(
@@ -26187,65 +26324,65 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 									[
 										A7(
 										$author$project$View$Dialog$Rules$viewRulesVictoryCondition,
-										form.ed,
+										form.ei,
 										'Owns',
-										r.f0,
-										$elm$core$String$fromInt(r.f1),
+										r.f4,
+										$elm$core$String$fromInt(r.f5),
 										'% of all planets',
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcOwnsPercentOfPlanets),
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcOwnsPercentOfPlanetsValue)),
 										A8(
 										$author$project$View$Dialog$Rules$viewRulesVictoryConditionTech,
-										form.ed,
+										form.ei,
 										'Attain tech level',
-										r.fO,
-										$elm$core$String$fromInt(r.fQ),
-										$elm$core$String$fromInt(r.fP),
+										r.fS,
+										$elm$core$String$fromInt(r.fU),
+										$elm$core$String$fromInt(r.fT),
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcAttainTechInFields),
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcAttainTechInFieldsTechValue),
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcAttainTechInFieldsFieldsValue)),
 										A7(
 										$author$project$View$Dialog$Rules$viewRulesVictoryCondition,
-										form.ed,
+										form.ei,
 										'Exceed score of',
-										r.fT,
-										$elm$core$String$fromInt(r.fU),
+										r.fX,
+										$elm$core$String$fromInt(r.fY),
 										'',
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcExceedScoreOf),
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcExceedScoreOfValue)),
 										A7(
 										$author$project$View$Dialog$Rules$viewRulesVictoryCondition,
-										form.ed,
+										form.ei,
 										'Exceed second place score by',
-										r.fR,
-										$elm$core$String$fromInt(r.fS),
+										r.fV,
+										$elm$core$String$fromInt(r.fW),
 										'%',
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcExceedNextPlayerScoreBy),
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcExceedNextPlayerScoreByValue)),
 										A7(
 										$author$project$View$Dialog$Rules$viewRulesVictoryCondition,
-										form.ed,
+										form.ei,
 										'Production capacity of',
-										r.fV,
-										$elm$core$String$fromInt(r.fW),
+										r.fZ,
+										$elm$core$String$fromInt(r.f_),
 										'k resources',
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcHasProductionCapacityOf),
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcHasProductionCapacityOfValue)),
 										A7(
 										$author$project$View$Dialog$Rules$viewRulesVictoryCondition,
-										form.ed,
+										form.ei,
 										'Owns',
-										r.f_,
-										$elm$core$String$fromInt(r.f$),
+										r.f2,
+										$elm$core$String$fromInt(r.f3),
 										'capital ships',
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcOwnsCapitalShips),
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcOwnsCapitalShipsValue)),
 										A7(
 										$author$project$View$Dialog$Rules$viewRulesVictoryCondition,
-										form.ed,
+										form.ei,
 										'Highest score after',
-										r.fX,
-										$elm$core$String$fromInt(r.fY),
+										r.f$,
+										$elm$core$String$fromInt(r.f0),
 										'years',
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcHaveHighestScoreAfterYears),
 										A2($elm$core$Basics$composeL, $author$project$Msg$RulesMsg, $author$project$Update$Rules$UpdateRulesVcHaveHighestScoreAfterYearsValue))
@@ -26273,14 +26410,14 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 													[
 														$elm$html$Html$text('Winner must meet')
 													])),
-												form.ed ? A2(
+												form.ei ? A2(
 												$elm$html$Html$input,
 												_List_fromArray(
 													[
 														$elm$html$Html$Attributes$type_('number'),
 														$elm$html$Html$Attributes$class('rules-dialog__input rules-dialog__input--small'),
 														$elm$html$Html$Attributes$value(
-														$elm$core$String$fromInt(r.f2)),
+														$elm$core$String$fromInt(r.f6)),
 														$elm$html$Html$Attributes$min('0'),
 														$elm$html$Html$Attributes$max('7'),
 														$elm$html$Html$Events$onInput(
@@ -26295,7 +26432,7 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 												_List_fromArray(
 													[
 														$elm$html$Html$text(
-														$elm$core$String$fromInt(r.f2))
+														$elm$core$String$fromInt(r.f6))
 													])),
 												A2(
 												$elm$html$Html$span,
@@ -26323,14 +26460,14 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 													[
 														$elm$html$Html$text('Minimum years before winner declared')
 													])),
-												form.ed ? A2(
+												form.ei ? A2(
 												$elm$html$Html$input,
 												_List_fromArray(
 													[
 														$elm$html$Html$Attributes$type_('number'),
 														$elm$html$Html$Attributes$class('rules-dialog__input rules-dialog__input--small'),
 														$elm$html$Html$Attributes$value(
-														$elm$core$String$fromInt(r.fZ)),
+														$elm$core$String$fromInt(r.f1)),
 														$elm$html$Html$Attributes$min('30'),
 														$elm$html$Html$Attributes$max('500'),
 														$elm$html$Html$Events$onInput(
@@ -26345,7 +26482,7 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 												_List_fromArray(
 													[
 														$elm$html$Html$text(
-														$elm$core$String$fromInt(r.fZ))
+														$elm$core$String$fromInt(r.f1))
 													]))
 											]))
 									]))
@@ -26370,9 +26507,9 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								form.ed ? 'Cancel' : 'Close')
+								form.ei ? 'Cancel' : 'Close')
 							])),
-						form.ed ? A2(
+						form.ei ? A2(
 						$elm$html$Html$button,
 						_List_fromArray(
 							[
@@ -26386,6 +26523,84 @@ var $author$project$View$Dialog$Rules$viewRulesDialog = function (form) {
 								$elm$html$Html$text(
 								form.e ? 'Saving...' : 'Save Rules')
 							])) : $elm$html$Html$text('')
+					]))
+			]));
+};
+var $author$project$Update$Sessions$DownloadSessionBackup = function (a) {
+	return {$: 29, a: a};
+};
+var $author$project$View$Dialog$SessionBackup$viewSessionBackupDialog = function (sessionId) {
+	return A2(
+		$elm$html$Html$div,
+		_List_fromArray(
+			[
+				$elm$html$Html$Attributes$class('confirm-dialog')
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$elm$html$Html$div,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('confirm-dialog__icon is-danger')
+					]),
+				_List_fromArray(
+					[
+						$elm$html$Html$text('!')
+					])),
+				A2(
+				$elm$html$Html$h2,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('confirm-dialog__title')
+					]),
+				_List_fromArray(
+					[
+						$elm$html$Html$text('Download Backup?')
+					])),
+				A2(
+				$elm$html$Html$p,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('confirm-dialog__message')
+					]),
+				_List_fromArray(
+					[
+						$elm$html$Html$text('This backup contains the game files of all players. If you continue, all players will be informed that you accessed them: they get a message, and it stays visible in the game page.')
+					])),
+				A2(
+				$elm$html$Html$div,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('confirm-dialog__actions')
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$elm$html$Html$button,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('btn btn-secondary'),
+								$elm$html$Html$Events$onClick(
+								$author$project$Msg$ServerMsg($author$project$Update$Server$CloseDialog))
+							]),
+						_List_fromArray(
+							[
+								$elm$html$Html$text('Cancel')
+							])),
+						A2(
+						$elm$html$Html$button,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('btn btn-danger'),
+								$elm$html$Html$Events$onClick(
+								$author$project$Msg$SessionsMsg(
+									$author$project$Update$Sessions$DownloadSessionBackup(sessionId)))
+							]),
+						_List_fromArray(
+							[
+								$elm$html$Html$text('Download and Inform Players')
+							]))
 					]))
 			]));
 };
@@ -26533,7 +26748,7 @@ var $elm$html$Html$Attributes$target = $elm$html$Html$Attributes$stringProperty(
 var $author$project$View$Dialog$Settings$viewNtvdmStatus = function (maybeResult) {
 	if (!maybeResult.$) {
 		var result = maybeResult.a;
-		return result.dg ? A2(
+		return result.dl ? A2(
 			$elm$html$Html$div,
 			_List_fromArray(
 				[
@@ -26541,7 +26756,7 @@ var $author$project$View$Dialog$Settings$viewNtvdmStatus = function (maybeResult
 				]),
 			_List_fromArray(
 				[
-					$elm$html$Html$text(result.bS)
+					$elm$html$Html$text(result.bU)
 				])) : A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -26550,9 +26765,9 @@ var $author$project$View$Dialog$Settings$viewNtvdmStatus = function (maybeResult
 				]),
 			_List_fromArray(
 				[
-					$elm$html$Html$text(result.bS),
+					$elm$html$Html$text(result.bU),
 					function () {
-					var _v1 = result.d0;
+					var _v1 = result.d5;
 					if (!_v1.$) {
 						var url = _v1.a;
 						return A2(
@@ -26646,7 +26861,7 @@ var $author$project$View$Dialog$Settings$viewSettingsDialog = F6(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.ga;
+					return $.gd;
 				},
 				maybeSettings));
 		var winePrefixesDir = A2(
@@ -26655,7 +26870,7 @@ var $author$project$View$Dialog$Settings$viewSettingsDialog = F6(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.f5;
+					return $.f9;
 				},
 				maybeSettings));
 		var validWineInstall = A2(
@@ -26664,7 +26879,7 @@ var $author$project$View$Dialog$Settings$viewSettingsDialog = F6(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.fN;
+					return $.fR;
 				},
 				maybeSettings));
 		var useWine = A2(
@@ -26673,7 +26888,7 @@ var $author$project$View$Dialog$Settings$viewSettingsDialog = F6(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.fJ;
+					return $.fN;
 				},
 				maybeSettings));
 		var serversDir = A2(
@@ -26682,7 +26897,7 @@ var $author$project$View$Dialog$Settings$viewSettingsDialog = F6(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.fe;
+					return $.fi;
 				},
 				maybeSettings));
 		var enableBrowserStars = A2(
@@ -26691,7 +26906,7 @@ var $author$project$View$Dialog$Settings$viewSettingsDialog = F6(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.dG;
+					return $.dL;
 				},
 				maybeSettings));
 		var autoDownloadStars = A2(
@@ -26700,7 +26915,7 @@ var $author$project$View$Dialog$Settings$viewSettingsDialog = F6(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.df;
+					return $.dk;
 				},
 				maybeSettings));
 		return A2(
@@ -27322,7 +27537,7 @@ var $author$project$View$Dialog$Races$viewSetupRaceOption = F2(
 	function (selectedRaceId, race) {
 		var isSelected = _Utils_eq(
 			selectedRaceId,
-			$elm$core$Maybe$Just(race.d4));
+			$elm$core$Maybe$Just(race.d9));
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -27335,7 +27550,7 @@ var $author$project$View$Dialog$Races$viewSetupRaceOption = F2(
 						])),
 					$elm$html$Html$Events$onClick(
 					$author$project$Msg$RacesMsg(
-						$author$project$Update$Races$SelectRaceForSession(race.d4)))
+						$author$project$Update$Races$SelectRaceForSession(race.d9)))
 				]),
 			_List_fromArray(
 				[
@@ -27347,7 +27562,7 @@ var $author$project$View$Dialog$Races$viewSetupRaceOption = F2(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(race.eu)
+							$elm$html$Html$text(race.ez)
 						])),
 					A2(
 					$elm$html$Html$div,
@@ -27357,7 +27572,7 @@ var $author$project$View$Dialog$Races$viewSetupRaceOption = F2(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text('Singular: ' + race.ev)
+							$elm$html$Html$text('Singular: ' + race.eA)
 						]))
 				]));
 	});
@@ -27407,7 +27622,7 @@ var $author$project$View$Dialog$Races$viewSetupRaceDialog = F2(
 						]),
 					_List_fromArray(
 						[
-							$author$project$View$Helpers$viewFormError(form.dI),
+							$author$project$View$Helpers$viewFormError(form.dN),
 							A2(
 							$elm$html$Html$p,
 							_List_fromArray(
@@ -27434,7 +27649,7 @@ var $author$project$View$Dialog$Races$viewSetupRaceDialog = F2(
 											$elm$html$Html$Events$onClick(
 											$author$project$Msg$RaceBuilderMsg(
 												$author$project$Update$RaceBuilder$OpenRaceBuilder(
-													$author$project$Model$FromSetupRaceDialog(form.fg))))
+													$author$project$Model$FromSetupRaceDialog(form.fk))))
 										]),
 									_List_fromArray(
 										[
@@ -27470,7 +27685,7 @@ var $author$project$View$Dialog$Races$viewSetupRaceDialog = F2(
 								]),
 							A2(
 								$elm$core$List$map,
-								$author$project$View$Dialog$Races$viewSetupRaceOption(form.cA),
+								$author$project$View$Dialog$Races$viewSetupRaceOption(form.cD),
 								races))
 						])),
 					A2(
@@ -27499,7 +27714,7 @@ var $author$project$View$Dialog$Races$viewSetupRaceDialog = F2(
 								[
 									$elm$html$Html$Attributes$class('btn btn-primary'),
 									$elm$html$Html$Attributes$disabled(
-									_Utils_eq(form.cA, $elm$core$Maybe$Nothing) || form.e),
+									_Utils_eq(form.cD, $elm$core$Maybe$Nothing) || form.e),
 									$elm$html$Html$Events$onClick(
 									$author$project$Msg$RacesMsg($author$project$Update$Races$SubmitSetupRace))
 								]),
@@ -27639,7 +27854,7 @@ var $author$project$View$Dialog$SwitchToAI$viewSwitchToAIDialog = function (form
 					]),
 				_List_fromArray(
 					[
-						$author$project$View$Helpers$viewFormError(form.dI),
+						$author$project$View$Helpers$viewFormError(form.dN),
 						A2(
 						$elm$html$Html$p,
 						_List_fromArray(
@@ -27654,7 +27869,7 @@ var $author$project$View$Dialog$SwitchToAI$viewSwitchToAIDialog = function (form
 								_List_Nil,
 								_List_fromArray(
 									[
-										$elm$html$Html$text(form.ex)
+										$elm$html$Html$text(form.b$)
 									])),
 								$elm$html$Html$text(' to AI control. Select the AI personality type:')
 							])),
@@ -27684,7 +27899,7 @@ var $author$project$View$Dialog$SwitchToAI$viewSwitchToAIDialog = function (form
 									]),
 								A2(
 									$elm$core$List$map,
-									$author$project$View$Dialog$SwitchToAI$viewAITypeRadio(form.cx),
+									$author$project$View$Dialog$SwitchToAI$viewAITypeRadio(form.cA),
 									$author$project$Api$AIType$allTypes))
 							]))
 					])),
@@ -27760,8 +27975,8 @@ var $author$project$View$Dialog$TurnFiles$viewPlayerOrderStatus = function (play
 				$elm$html$Html$Attributes$classList(
 				_List_fromArray(
 					[
-						_Utils_Tuple2('turn-files-dialog__order-row--submitted', player.ft),
-						_Utils_Tuple2('turn-files-dialog__order-row--pending', !player.ft)
+						_Utils_Tuple2('turn-files-dialog__order-row--submitted', player.fx),
+						_Utils_Tuple2('turn-files-dialog__order-row--pending', !player.fx)
 					]))
 			]),
 		_List_fromArray(
@@ -27775,7 +27990,7 @@ var $author$project$View$Dialog$TurnFiles$viewPlayerOrderStatus = function (play
 				_List_fromArray(
 					[
 						$elm$html$Html$text(
-						$elm$core$String$fromInt(player.eO + 1))
+						$elm$core$String$fromInt(player.eS + 1))
 					])),
 				A2(
 				$elm$html$Html$span,
@@ -27786,7 +28001,7 @@ var $author$project$View$Dialog$TurnFiles$viewPlayerOrderStatus = function (play
 				_List_fromArray(
 					[
 						$elm$html$Html$text(
-						player.eb ? (player.ex + ' (Bot)') : player.ex)
+						player.eg ? (player.b$ + ' (Bot)') : player.b$)
 					])),
 				A2(
 				$elm$html$Html$span,
@@ -27797,7 +28012,7 @@ var $author$project$View$Dialog$TurnFiles$viewPlayerOrderStatus = function (play
 				_List_fromArray(
 					[
 						$elm$html$Html$text(
-						player.ft ? 'Submitted' : 'Pending')
+						player.fx ? 'Submitted' : 'Pending')
 					]))
 			]));
 };
@@ -27828,7 +28043,7 @@ var $author$project$View$Dialog$TurnFiles$viewTurnFilesDialog = F2(
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									'Year ' + $elm$core$String$fromInt(form.f9))
+									'Year ' + $elm$core$String$fromInt(form.df))
 								])),
 							A2(
 							$elm$html$Html$button,
@@ -27851,7 +28066,7 @@ var $author$project$View$Dialog$TurnFiles$viewTurnFilesDialog = F2(
 						]),
 					_List_fromArray(
 						[
-							$author$project$View$Helpers$viewFormError(form.dI),
+							$author$project$View$Helpers$viewFormError(form.dN),
 							hasConflict ? A2(
 							$elm$html$Html$div,
 							_List_fromArray(
@@ -27863,7 +28078,7 @@ var $author$project$View$Dialog$TurnFiles$viewTurnFilesDialog = F2(
 									$elm$html$Html$text('Warning: Local order file was modified after upload. This may indicate a problem.')
 								])) : $elm$html$Html$text(''),
 							function () {
-							var _v0 = form.b3;
+							var _v0 = form.b6;
 							if (!_v0.$) {
 								var ordersStatus = _v0.a;
 								return A2(
@@ -27890,10 +28105,10 @@ var $author$project$View$Dialog$TurnFiles$viewTurnFilesDialog = F2(
 												[
 													$elm$html$Html$Attributes$class('turn-files-dialog__orders')
 												]),
-											A2($elm$core$List$map, $author$project$View$Dialog$TurnFiles$viewPlayerOrderStatus, ordersStatus.eP))
+											A2($elm$core$List$map, $author$project$View$Dialog$TurnFiles$viewPlayerOrderStatus, ordersStatus.eT))
 										]));
 							} else {
-								return form.bK ? A2(
+								return form.bM ? A2(
 									$elm$html$Html$div,
 									_List_fromArray(
 										[
@@ -27957,7 +28172,7 @@ var $author$project$View$Dialog$TurnFiles$viewTurnFilesDialog = F2(
 													$elm$html$Html$Attributes$class('btn btn--small btn--secondary'),
 													$elm$html$Html$Events$onClick(
 													$author$project$Msg$TurnFilesMsg(
-														$author$project$Update$TurnFiles$OpenGameDir(form.fg))),
+														$author$project$Update$TurnFiles$OpenGameDir(form.fk))),
 													$elm$html$Html$Attributes$title('Open game directory')
 												]),
 											_List_fromArray(
@@ -27978,7 +28193,7 @@ var $author$project$View$Dialog$TurnFiles$viewTurnFilesDialog = F2(
 													$elm$html$Html$text('Loading turn files...')
 												]));
 									} else {
-										var _v1 = form.c2;
+										var _v1 = form.c6;
 										if (!_v1.$) {
 											var turnFiles = _v1.a;
 											return A2(
@@ -28026,7 +28241,7 @@ var $author$project$View$Dialog$TurnFiles$viewTurnFilesDialog = F2(
 																				$elm$html$Html$text(
 																				$author$project$View$Dialog$TurnFiles$formatFileSize(
 																					$author$project$View$Dialog$TurnFiles$base64ToRealSize(
-																						$elm$core$String$length(turnFiles.fF))))
+																						$elm$core$String$length(turnFiles.fJ))))
 																			]))
 																	]))
 															])),
@@ -28067,7 +28282,7 @@ var $author$project$View$Dialog$TurnFiles$viewTurnFilesDialog = F2(
 																				$elm$html$Html$text(
 																				$author$project$View$Dialog$TurnFiles$formatFileSize(
 																					$author$project$View$Dialog$TurnFiles$base64ToRealSize(
-																						$elm$core$String$length(turnFiles.fD))))
+																						$elm$core$String$length(turnFiles.fH))))
 																			]))
 																	]))
 															]))
@@ -28097,7 +28312,7 @@ var $author$project$View$Dialog$TurnFiles$viewTurnFilesDialog = F2(
 					_List_fromArray(
 						[
 							function () {
-							var _v2 = form.c2;
+							var _v2 = form.c6;
 							if (!_v2.$) {
 								return A2(
 									$elm$html$Html$button,
@@ -28106,7 +28321,7 @@ var $author$project$View$Dialog$TurnFiles$viewTurnFilesDialog = F2(
 											$elm$html$Html$Attributes$class('btn btn--secondary'),
 											$elm$html$Html$Events$onClick(
 											$author$project$Msg$MapViewerMsg(
-												A4($author$project$Update$MapViewer$OpenMapViewer, form.fg, form.f9, form.ax, form.aw)))
+												A4($author$project$Update$MapViewer$OpenMapViewer, form.fk, form.df, form.ax, form.aw)))
 										]),
 									_List_fromArray(
 										[
@@ -28144,7 +28359,7 @@ var $author$project$View$Dialog$UnblockTurn$viewUnlessEmpty = F2(
 var $author$project$View$Dialog$UnblockTurn$viewAttempt = F2(
 	function (discardOrders, attempt) {
 		var title_ = function () {
-			var _v0 = attempt.eO;
+			var _v0 = attempt.eS;
 			if (!_v0.$) {
 				var playerOrder = _v0.a;
 				return A2(
@@ -28168,7 +28383,7 @@ var $author$project$View$Dialog$UnblockTurn$viewAttempt = F2(
 								]),
 							_List_Nil),
 							$elm$html$Html$text(
-							attempt.ex + (' (player ' + ($elm$core$String$fromInt(playerOrder + 1) + ')')))
+							attempt.b$ + (' (player ' + ($elm$core$String$fromInt(playerOrder + 1) + ')')))
 						]));
 			} else {
 				return A2(
@@ -28180,7 +28395,7 @@ var $author$project$View$Dialog$UnblockTurn$viewAttempt = F2(
 					_List_fromArray(
 						[
 							$elm$html$Html$text(
-							(attempt.eK === 'no_orders') ? 'Without any orders' : 'With all orders')
+							(attempt.eO === 'no_orders') ? 'Without any orders' : 'With all orders')
 						]));
 			}
 		}();
@@ -28209,18 +28424,18 @@ var $author$project$View$Dialog$UnblockTurn$viewAttempt = F2(
 									$elm$html$Html$Attributes$classList(
 									_List_fromArray(
 										[
-											_Utils_Tuple2('unblock-turn-dialog__result--blocking', attempt.a4)
+											_Utils_Tuple2('unblock-turn-dialog__result--blocking', attempt.a5)
 										]))
 								]),
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									attempt.a4 ? 'Blocking' : 'OK')
+									attempt.a5 ? 'Blocking' : 'OK')
 								]))
 						])),
 					A2(
 					$author$project$View$Dialog$UnblockTurn$viewUnlessEmpty,
-					attempt.dH,
+					attempt.dM,
 					function (message) {
 						return A2(
 							$elm$html$Html$div,
@@ -28235,7 +28450,7 @@ var $author$project$View$Dialog$UnblockTurn$viewAttempt = F2(
 					}),
 					A2(
 					$author$project$View$Dialog$UnblockTurn$viewUnlessEmpty,
-					attempt.dI,
+					attempt.dN,
 					function (message) {
 						return A2(
 							$elm$html$Html$div,
@@ -28250,7 +28465,7 @@ var $author$project$View$Dialog$UnblockTurn$viewAttempt = F2(
 					}),
 					A2(
 					$author$project$View$Dialog$UnblockTurn$viewUnlessEmpty,
-					attempt.fb,
+					attempt.ff,
 					function (png) {
 						return A2(
 							$elm$html$Html$details,
@@ -28280,7 +28495,7 @@ var $author$project$View$Dialog$UnblockTurn$viewAttempt = F2(
 				]));
 	});
 var $author$project$View$Dialog$UnblockTurn$viewUnblockTurnDialog = function (form) {
-	var retry = $elm$core$Set$isEmpty(form.bj);
+	var retry = $elm$core$Set$isEmpty(form.bl);
 	return A2(
 		$elm$html$Html$div,
 		_List_fromArray(
@@ -28306,7 +28521,7 @@ var $author$project$View$Dialog$UnblockTurn$viewUnblockTurnDialog = function (fo
 						_List_fromArray(
 							[
 								$elm$html$Html$text(
-								'Year ' + ($elm$core$String$fromInt(form.bo.f9) + ' is blocked'))
+								'Year ' + ($elm$core$String$fromInt(form.bq.df) + ' is blocked'))
 							])),
 						A2(
 						$elm$html$Html$button,
@@ -28329,7 +28544,7 @@ var $author$project$View$Dialog$UnblockTurn$viewUnblockTurnDialog = function (fo
 					]),
 				_List_fromArray(
 					[
-						$author$project$View$Helpers$viewFormError(form.dI),
+						$author$project$View$Helpers$viewFormError(form.dN),
 						A2(
 						$elm$html$Html$p,
 						_List_fromArray(
@@ -28338,7 +28553,7 @@ var $author$project$View$Dialog$UnblockTurn$viewUnblockTurnDialog = function (fo
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(form.bo.fv)
+								$elm$html$Html$text(form.bq.fz)
 							])),
 						A2(
 						$elm$html$Html$p,
@@ -28358,8 +28573,8 @@ var $author$project$View$Dialog$UnblockTurn$viewUnblockTurnDialog = function (fo
 							]),
 						A2(
 							$elm$core$List$map,
-							$author$project$View$Dialog$UnblockTurn$viewAttempt(form.bj),
-							form.bo.a2))
+							$author$project$View$Dialog$UnblockTurn$viewAttempt(form.bl),
+							form.bq.a3))
 					])),
 				A2(
 				$elm$html$Html$div,
@@ -28428,8 +28643,8 @@ var $elm$core$String$toLower = _String_toLower;
 var $author$project$View$Dialog$Users$userMatchesFilter = F2(
 	function (query, user) {
 		var lowerQuery = $elm$core$String$toLower(query);
-		var lowerNickname = $elm$core$String$toLower(user.ex);
-		var lowerEmail = $elm$core$String$toLower(user.dF);
+		var lowerNickname = $elm$core$String$toLower(user.b$);
+		var lowerEmail = $elm$core$String$toLower(user.dK);
 		return A2($elm$core$String$contains, lowerQuery, lowerNickname) || A2($elm$core$String$contains, lowerQuery, lowerEmail);
 	});
 var $author$project$Update$Admin$CancelApproveRegistration = {$: 27};
@@ -28770,7 +28985,7 @@ var $author$project$View$Dialog$Users$viewPendingUserItem = function (user) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(user.ex)
+								$elm$html$Html$text(user.b$)
 							])),
 						A2(
 						$elm$html$Html$span,
@@ -28780,7 +28995,7 @@ var $author$project$View$Dialog$Users$viewPendingUserItem = function (user) {
 							]),
 						_List_fromArray(
 							[
-								$elm$html$Html$text(user.dF)
+								$elm$html$Html$text(user.dK)
 							]))
 					])),
 				A2(
@@ -28792,7 +29007,7 @@ var $author$project$View$Dialog$Users$viewPendingUserItem = function (user) {
 				_List_fromArray(
 					[
 						function () {
-						var _v0 = user.bS;
+						var _v0 = user.bU;
 						if (!_v0.$) {
 							var message = _v0.a;
 							return A2(
@@ -28802,7 +29017,7 @@ var $author$project$View$Dialog$Users$viewPendingUserItem = function (user) {
 										$elm$html$Html$Attributes$class('users-list-dialog__message-btn'),
 										$elm$html$Html$Events$onClick(
 										$author$project$Msg$AdminMsg(
-											A3($author$project$Update$Admin$ViewRegistrationMessage, user.d4, user.ex, message))),
+											A3($author$project$Update$Admin$ViewRegistrationMessage, user.d9, user.b$, message))),
 										$elm$html$Html$Attributes$title('View registration message')
 									]),
 								_List_fromArray(
@@ -28820,7 +29035,7 @@ var $author$project$View$Dialog$Users$viewPendingUserItem = function (user) {
 								$elm$html$Html$Attributes$class('btn btn--primary btn--sm'),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$AdminMsg(
-									A2($author$project$Update$Admin$ConfirmApproveRegistration, user.d4, user.ex))),
+									A2($author$project$Update$Admin$ConfirmApproveRegistration, user.d9, user.b$))),
 								$elm$html$Html$Attributes$title('Approve Registration')
 							]),
 						_List_fromArray(
@@ -28834,7 +29049,7 @@ var $author$project$View$Dialog$Users$viewPendingUserItem = function (user) {
 								$elm$html$Html$Attributes$class('btn btn--danger btn--sm'),
 								$elm$html$Html$Events$onClick(
 								$author$project$Msg$AdminMsg(
-									A2($author$project$Update$Admin$ConfirmRejectRegistration, user.d4, user.ex))),
+									A2($author$project$Update$Admin$ConfirmRejectRegistration, user.d9, user.b$))),
 								$elm$html$Html$Attributes$title('Reject Registration')
 							]),
 						_List_fromArray(
@@ -29024,7 +29239,7 @@ var $author$project$View$Dialog$Users$viewRejectingUser = function (nickname) {
 			]));
 };
 var $author$project$View$Dialog$Users$viewPendingPane = function (state) {
-	var _v0 = state.b9;
+	var _v0 = state.cc;
 	switch (_v0.$) {
 		case 1:
 			var userId = _v0.a;
@@ -29057,11 +29272,11 @@ var $author$project$View$Dialog$Users$viewPendingPane = function (state) {
 			var err = _v0.b;
 			return A2($author$project$View$Dialog$Users$viewRejectError, nickname, err);
 		default:
-			var filteredPending = $elm$core$String$isEmpty(state.br) ? state.cb : A2(
+			var filteredPending = $elm$core$String$isEmpty(state.bt) ? state.ce : A2(
 				$elm$core$List$filter,
-				$author$project$View$Dialog$Users$userMatchesFilter(state.br),
-				state.cb);
-			return $elm$core$List$isEmpty(state.cb) ? A2(
+				$author$project$View$Dialog$Users$userMatchesFilter(state.bt),
+				state.ce);
+			return $elm$core$List$isEmpty(state.ce) ? A2(
 				$elm$html$Html$div,
 				_List_fromArray(
 					[
@@ -29428,7 +29643,7 @@ var $author$project$Update$Admin$ConfirmResetApikey = function (a) {
 };
 var $author$project$View$Dialog$Users$viewUserListItem = F2(
 	function (currentUserId, user) {
-		var isSelf = _Utils_eq(user.d4, currentUserId);
+		var isSelf = _Utils_eq(user.d9, currentUserId);
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -29461,7 +29676,7 @@ var $author$project$View$Dialog$Users$viewUserListItem = F2(
 										]),
 									_List_fromArray(
 										[
-											$elm$html$Html$text(user.ex),
+											$elm$html$Html$text(user.b$),
 											isSelf ? A2(
 											$elm$html$Html$span,
 											_List_fromArray(
@@ -29481,7 +29696,7 @@ var $author$project$View$Dialog$Users$viewUserListItem = F2(
 										]),
 									_List_fromArray(
 										[
-											user.ed ? A2(
+											user.ei ? A2(
 											$elm$html$Html$span,
 											_List_fromArray(
 												[
@@ -29539,7 +29754,7 @@ var $author$project$View$Dialog$Users$viewUserListItem = F2(
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(user.dF)
+									$elm$html$Html$text(user.dK)
 								]))
 						])),
 					A2(
@@ -29557,7 +29772,7 @@ var $author$project$View$Dialog$Users$viewUserListItem = F2(
 									$elm$html$Html$Attributes$class('users-list-dialog__delete-btn'),
 									$elm$html$Html$Events$onClick(
 									$author$project$Msg$AdminMsg(
-										A2($author$project$Update$Admin$ConfirmDeleteUser, user.d4, user.ex))),
+										A2($author$project$Update$Admin$ConfirmDeleteUser, user.d9, user.b$))),
 									$elm$html$Html$Attributes$title('Delete User')
 								]),
 							_List_fromArray(
@@ -29571,7 +29786,7 @@ var $author$project$View$Dialog$Users$viewUserListItem = F2(
 									$elm$html$Html$Attributes$class('users-list-dialog__reset-btn'),
 									$elm$html$Html$Events$onClick(
 									$author$project$Msg$AdminMsg(
-										$author$project$Update$Admin$ConfirmResetApikey(user.d4))),
+										$author$project$Update$Admin$ConfirmResetApikey(user.d9))),
 									$elm$html$Html$Attributes$title('Reset API Key')
 								]),
 							_List_fromArray(
@@ -29582,7 +29797,7 @@ var $author$project$View$Dialog$Users$viewUserListItem = F2(
 				]));
 	});
 var $author$project$View$Dialog$Users$viewUsersPane = function (state) {
-	var _v0 = state.bg;
+	var _v0 = state.bi;
 	switch (_v0.$) {
 		case 1:
 			var userId = _v0.a;
@@ -29596,7 +29811,7 @@ var $author$project$View$Dialog$Users$viewUsersPane = function (state) {
 			var err = _v0.b;
 			return A2($author$project$View$Dialog$Users$viewDeleteUserError, nickname, err);
 		default:
-			var _v1 = state.cs;
+			var _v1 = state.cv;
 			switch (_v1.$) {
 				case 1:
 					var userId = _v1.a;
@@ -29610,11 +29825,11 @@ var $author$project$View$Dialog$Users$viewUsersPane = function (state) {
 					var newApikey = _v1.b;
 					return A2($author$project$View$Dialog$Users$viewResetApikeyComplete, nickname, newApikey);
 				default:
-					var filteredUsers = $elm$core$String$isEmpty(state.br) ? state.c4 : A2(
+					var filteredUsers = $elm$core$String$isEmpty(state.bt) ? state.c8 : A2(
 						$elm$core$List$filter,
-						$author$project$View$Dialog$Users$userMatchesFilter(state.br),
-						state.c4);
-					return $elm$core$List$isEmpty(state.c4) ? A2(
+						$author$project$View$Dialog$Users$userMatchesFilter(state.bt),
+						state.c8);
+					return $elm$core$List$isEmpty(state.c8) ? A2(
 						$elm$html$Html$div,
 						_List_fromArray(
 							[
@@ -29640,7 +29855,7 @@ var $author$project$View$Dialog$Users$viewUsersPane = function (state) {
 							]),
 						A2(
 							$elm$core$List$map,
-							$author$project$View$Dialog$Users$viewUserListItem(state.bd),
+							$author$project$View$Dialog$Users$viewUserListItem(state.be),
 							filteredUsers)));
 			}
 	}
@@ -29710,7 +29925,7 @@ var $author$project$View$Dialog$Users$viewUsersListDialog = function (state) {
 							[
 								$elm$html$Html$text(
 								'Users (' + ($elm$core$String$fromInt(
-									$elm$core$List$length(state.c4)) + ')'))
+									$elm$core$List$length(state.c8)) + ')'))
 							])),
 						A2(
 						$elm$html$Html$button,
@@ -29729,7 +29944,7 @@ var $author$project$View$Dialog$Users$viewUsersListDialog = function (state) {
 							[
 								$elm$html$Html$text(
 								'Pending (' + ($elm$core$String$fromInt(
-									$elm$core$List$length(state.cb)) + ')'))
+									$elm$core$List$length(state.ce)) + ')'))
 							]))
 					])),
 				A2(
@@ -29755,13 +29970,13 @@ var $author$project$View$Dialog$Users$viewUsersListDialog = function (state) {
 										$elm$html$Html$Attributes$class('users-list-dialog__filter-input'),
 										$elm$html$Html$Attributes$type_('text'),
 										$elm$html$Html$Attributes$placeholder('Filter by nickname or email...'),
-										$elm$html$Html$Attributes$value(state.br),
+										$elm$html$Html$Attributes$value(state.bt),
 										$elm$html$Html$Events$onInput(
 										A2($elm$core$Basics$composeL, $author$project$Msg$AdminMsg, $author$project$Update$Admin$UpdateUsersListFilter)),
-										$author$project$View$Dialog$Users$onEscapeClear(state.br)
+										$author$project$View$Dialog$Users$onEscapeClear(state.bt)
 									]),
 								_List_Nil),
-								$elm$core$String$isEmpty(state.br) ? $elm$html$Html$text('') : A2(
+								$elm$core$String$isEmpty(state.bt) ? $elm$html$Html$text('') : A2(
 								$elm$html$Html$button,
 								_List_fromArray(
 									[
@@ -29838,7 +30053,7 @@ var $author$project$View$Dialog$Users$viewUsersListDialog = function (state) {
 };
 var $author$project$View$Dialog$viewDialog = function (model) {
 	var serverData = $author$project$Model$getCurrentServerData(model);
-	var _v0 = model.bi;
+	var _v0 = model.bk;
 	if (_v0.$ === 1) {
 		return $elm$html$Html$text('');
 	} else {
@@ -29867,7 +30082,7 @@ var $author$project$View$Dialog$viewDialog = function (model) {
 							switch (dialog.$) {
 								case 0:
 									var form = dialog.a;
-									return A2($author$project$View$Dialog$Server$viewAddServerDialog, model.bE, form);
+									return A2($author$project$View$Dialog$Server$viewAddServerDialog, model.bG, form);
 								case 1:
 									var serverUrl = dialog.a;
 									var form = dialog.b;
@@ -29888,15 +30103,15 @@ var $author$project$View$Dialog$viewDialog = function (model) {
 									return $author$project$View$Dialog$Session$viewCreateSessionDialog(form);
 								case 6:
 									var form = dialog.a;
-									return A2($author$project$View$Dialog$Users$viewInviteUserDialog, form, serverData.c3);
+									return A2($author$project$View$Dialog$Users$viewInviteUserDialog, form, serverData.c7);
 								case 7:
-									return A2($author$project$View$Dialog$Users$viewInvitationsDialog, serverData.bJ, serverData.cE);
+									return A2($author$project$View$Dialog$Users$viewInvitationsDialog, serverData.bL, serverData.cH);
 								case 8:
 									var errorMsg = dialog.a;
-									return A2($author$project$View$Dialog$Races$viewRacesDialog, errorMsg, serverData.cm);
+									return A2($author$project$View$Dialog$Races$viewRacesDialog, errorMsg, serverData.cp);
 								case 9:
 									var form = dialog.a;
-									return A2($author$project$View$Dialog$Races$viewSetupRaceDialog, form, serverData.cm);
+									return A2($author$project$View$Dialog$Races$viewSetupRaceDialog, form, serverData.cp);
 								case 11:
 									var form = dialog.a;
 									return $author$project$View$Dialog$Rules$viewRulesDialog(form);
@@ -29907,11 +30122,11 @@ var $author$project$View$Dialog$viewDialog = function (model) {
 										false,
 										A2(
 											$elm$core$Maybe$map,
-											$elm$core$Set$member(form.f9),
-											A2($elm$core$Dict$get, form.fg, serverData.b2)));
+											$elm$core$Set$member(form.df),
+											A2($elm$core$Dict$get, form.fk, serverData.b5)));
 									return A2($author$project$View$Dialog$TurnFiles$viewTurnFilesDialog, form, hasConflict);
 								case 13:
-									return A6($author$project$View$Dialog$Settings$viewSettingsDialog, model.a0, model.c9, model.da, model.b_, model.b$, model.a9);
+									return A6($author$project$View$Dialog$Settings$viewSettingsDialog, model.a1, model.dd, model.de, model.b1, model.b2, model.ba);
 								case 14:
 									var state = dialog.a;
 									return $author$project$View$Dialog$Users$viewUsersListDialog(state);
@@ -29933,6 +30148,9 @@ var $author$project$View$Dialog$viewDialog = function (model) {
 								case 19:
 									var form = dialog.a;
 									return $author$project$View$Dialog$SwitchToAI$viewSwitchToAIDialog(form);
+								case 20:
+									var sessionId = dialog.a;
+									return $author$project$View$Dialog$SessionBackup$viewSessionBackupDialog(sessionId);
 								default:
 									var form = dialog.a;
 									return $author$project$View$Dialog$UnblockTurn$viewUnblockTurnDialog(form);
@@ -29950,10 +30168,7 @@ var $author$project$Update$Sessions$DeleteSession = function (a) {
 	return {$: 15, a: a};
 };
 var $author$project$Update$Sessions$DownloadHistoricBackup = function (a) {
-	return {$: 30, a: a};
-};
-var $author$project$Update$Sessions$DownloadSessionBackup = function (a) {
-	return {$: 28, a: a};
+	return {$: 32, a: a};
 };
 var $author$project$Update$Sessions$JoinSession = function (a) {
 	return {$: 13, a: a};
@@ -29969,6 +30184,9 @@ var $author$project$Update$Rules$OpenRulesDialog = F2(
 	function (a, b) {
 		return {$: 0, a: a, b: b};
 	});
+var $author$project$Update$Sessions$OpenSessionBackupDialog = function (a) {
+	return {$: 28, a: a};
+};
 var $author$project$Update$Races$OpenSetupRaceDialog = function (a) {
 	return {$: 8, a: a};
 };
@@ -29994,9 +30212,6 @@ var $author$project$View$Icons$archive = '📦';
 var $author$project$View$Icons$collapse = '▶';
 var $author$project$View$Icons$download = '\u2B07';
 var $author$project$View$Icons$expand = '▼';
-var $author$project$Api$Session$isArchived = function (session) {
-	return session.aT === 2;
-};
 var $elm$core$List$maximum = function (list) {
 	if (list.b) {
 		var x = list.a;
@@ -30031,6 +30246,30 @@ var $elm$core$List$sortBy = _List_sortBy;
 var $elm$core$List$sort = function (xs) {
 	return A2($elm$core$List$sortBy, $elm$core$Basics$identity, xs);
 };
+var $author$project$Api$FileAccess$describe = function (access) {
+	return access.b$ + (' downloaded the files of all players' + ((access.a0 ? ', up to year ' : ' for year ') + ($elm$core$String$fromInt(access.df) + (' (' + (access.bf + ')')))));
+};
+var $author$project$View$SessionDetail$viewFileAccesses = function (accesses) {
+	return A2(
+		$elm$html$Html$div,
+		_List_fromArray(
+			[
+				$elm$html$Html$Attributes$class('session-detail__section session-detail__file-accesses')
+			]),
+		A2(
+			$elm$core$List$map,
+			function (access) {
+				return A2(
+					$elm$html$Html$div,
+					_List_Nil,
+					_List_fromArray(
+						[
+							$elm$html$Html$text(
+							$author$project$Api$FileAccess$describe(access))
+						]));
+			},
+			accesses));
+};
 var $author$project$View$SessionDetail$viewInvitee = function (invitation) {
 	return A2(
 		$elm$html$Html$div,
@@ -30048,7 +30287,7 @@ var $author$project$View$SessionDetail$viewInvitee = function (invitation) {
 					]),
 				_List_fromArray(
 					[
-						$elm$html$Html$text(invitation.d7)
+						$elm$html$Html$text(invitation.ec)
 					])),
 				A2(
 				$elm$html$Html$button,
@@ -30057,7 +30296,7 @@ var $author$project$View$SessionDetail$viewInvitee = function (invitation) {
 						$elm$html$Html$Attributes$class('btn btn--danger btn--xs'),
 						$elm$html$Html$Events$onClick(
 						$author$project$Msg$SessionDetailMsg(
-							$author$project$Update$SessionDetail$CancelSentInvitation(invitation.d4))),
+							$author$project$Update$SessionDetail$CancelSentInvitation(invitation.d9))),
 						$elm$html$Html$Attributes$title('Cancel invitation')
 					]),
 				_List_fromArray(
@@ -30074,13 +30313,13 @@ var $author$project$View$Helpers$getNickname = F2(
 			A2(
 				$elm$core$Maybe$map,
 				function ($) {
-					return $.ex;
+					return $.b$;
 				},
 				$elm$core$List$head(
 					A2(
 						$elm$core$List$filter,
 						function (u) {
-							return _Utils_eq(u.d4, userId);
+							return _Utils_eq(u.d9, userId);
 						},
 						userProfiles))));
 	});
@@ -30217,14 +30456,14 @@ var $author$project$View$SessionDetail$viewPlayerRow = function (userProfiles) {
 												A2(
 													$elm$core$List$filter,
 													function (pc) {
-														return _Utils_eq(pc.eO, playerOrder);
+														return _Utils_eq(pc.eS, playerOrder);
 													},
 													playerControlList));
-											var nickname = A2($author$project$View$Helpers$getNickname, userProfiles, player.fL);
+											var nickname = A2($author$project$View$Helpers$getNickname, userProfiles, player.fP);
 											var isDragging = function () {
 												if (!dragState.$) {
 													var ds = dragState.a;
-													return _Utils_eq(ds.dA, player.fL);
+													return _Utils_eq(ds.dF, player.fP);
 												} else {
 													return false;
 												}
@@ -30233,26 +30472,26 @@ var $author$project$View$SessionDetail$viewPlayerRow = function (userProfiles) {
 												if (!dragState.$) {
 													var ds = dragState.a;
 													return _Utils_eq(
-														ds.dx,
-														$elm$core$Maybe$Just(player.fL));
+														ds.dC,
+														$elm$core$Maybe$Just(player.fP));
 												} else {
 													return false;
 												}
 											}();
 											var isCurrentUser = _Utils_eq(
 												currentUserId,
-												$elm$core$Maybe$Just(player.fL));
+												$elm$core$Maybe$Just(player.fP));
 											var isAIControlled = function () {
 												if (!playerControl.$) {
 													var pc = playerControl.a;
-													return pc.dr === 1;
+													return pc.dw === 1;
 												} else {
 													return false;
 												}
 											}();
 											var displayName = function () {
-												if (player.eb) {
-													var _v3 = player.dk;
+												if (player.eg) {
+													var _v3 = player.dp;
 													if (!_v3.$) {
 														var raceName = _v3.a;
 														return raceName;
@@ -30263,7 +30502,7 @@ var $author$project$View$SessionDetail$viewPlayerRow = function (userProfiles) {
 													if (isCurrentUser) {
 														if (!myRace.$) {
 															var race = myRace.a;
-															return nickname + (' (' + (race.eu + ')'));
+															return nickname + (' (' + (race.ez + ')'));
 														} else {
 															return nickname;
 														}
@@ -30285,7 +30524,7 @@ var $author$project$View$SessionDetail$viewPlayerRow = function (userProfiles) {
 															function (x, y) {
 																return _Utils_Tuple2(
 																	$author$project$Msg$DragDropMsg(
-																		A4($author$project$Update$DragDrop$MouseDownOnPlayer, player.fL, player.fL, x, y)),
+																		A4($author$project$Update$DragDrop$MouseDownOnPlayer, player.fP, player.fP, x, y)),
 																	true);
 															}),
 														A2($elm$json$Json$Decode$field, 'clientX', $elm$json$Json$Decode$float),
@@ -30295,7 +30534,7 @@ var $author$project$View$SessionDetail$viewPlayerRow = function (userProfiles) {
 													'mouseenter',
 													$elm$json$Json$Decode$succeed(
 														$author$project$Msg$DragDropMsg(
-															$author$project$Update$DragDrop$MouseEnterPlayer(player.fL)))),
+															$author$project$Update$DragDrop$MouseEnterPlayer(player.fP)))),
 													A2(
 													$elm$html$Html$Events$on,
 													'mouseleave',
@@ -30305,7 +30544,7 @@ var $author$project$View$SessionDetail$viewPlayerRow = function (userProfiles) {
 											var aiTypeName = function () {
 												if (!playerControl.$) {
 													var pc = playerControl.a;
-													var _v2 = pc.dd;
+													var _v2 = pc.di;
 													if (!_v2.$) {
 														var aiCode = _v2.a;
 														return A2(
@@ -30385,19 +30624,19 @@ var $author$project$View$SessionDetail$viewPlayerRow = function (userProfiles) {
 																				$elm$html$Html$Attributes$classList(
 																				_List_fromArray(
 																					[
-																						_Utils_Tuple2('session-detail__player-status--ready', player.eZ),
-																						_Utils_Tuple2('session-detail__player-status--not-ready', (!player.eZ) && (!player.eb)),
-																						_Utils_Tuple2('session-detail__player-status--bot', player.eb),
+																						_Utils_Tuple2('session-detail__player-status--ready', player.e1),
+																						_Utils_Tuple2('session-detail__player-status--not-ready', (!player.e1) && (!player.eg)),
+																						_Utils_Tuple2('session-detail__player-status--bot', player.eg),
 																						_Utils_Tuple2('session-detail__player-status--ai-controlled', isAIControlled && canManagePlayerControl)
 																					]))
 																			]),
 																		_List_fromArray(
 																			[
 																				$elm$html$Html$text(
-																				player.eb ? 'AI Player' : (player.eZ ? 'Ready' : 'Not Ready'))
+																				player.eg ? 'AI Player' : (player.e1 ? 'Ready' : 'Not Ready'))
 																			])),
 																		function () {
-																		if (canManagePlayerControl && (!player.eb)) {
+																		if (canManagePlayerControl && (!player.eg)) {
 																			if (!aiTypeName.$) {
 																				var typeName = aiTypeName.a;
 																				return A2(
@@ -30441,29 +30680,29 @@ var $author$project$View$SessionDetail$viewPlayerRow = function (userProfiles) {
 																_List_fromArray(
 																	[
 																		$elm$html$Html$Attributes$class(
-																		player.eZ ? 'btn btn-secondary btn-sm' : 'btn btn-success btn-sm'),
+																		player.e1 ? 'btn btn-secondary btn-sm' : 'btn btn-success btn-sm'),
 																		$elm$html$Html$Events$onClick(
 																		$author$project$Msg$SessionsMsg(
-																			A2($author$project$Update$Sessions$SetPlayerReady, sessionId, !player.eZ)))
+																			A2($author$project$Update$Sessions$SetPlayerReady, sessionId, !player.e1)))
 																	]),
 																_List_fromArray(
 																	[
 																		$elm$html$Html$text(
-																		player.eZ ? 'Unready' : 'Ready')
-																	])) : ((player.eb && (isManager && (!sessionStarted))) ? A2(
+																		player.e1 ? 'Unready' : 'Ready')
+																	])) : ((player.eg && (isManager && (!sessionStarted))) ? A2(
 																$elm$html$Html$button,
 																_List_fromArray(
 																	[
 																		$elm$html$Html$Attributes$class('btn btn-danger btn-sm session-detail__remove-bot'),
 																		$elm$html$Html$Events$onClick(
 																		$author$project$Msg$AdminMsg(
-																			A2($author$project$Update$Admin$RemoveBotPlayer, sessionId, player.d4))),
+																			A2($author$project$Update$Admin$RemoveBotPlayer, sessionId, player.d9))),
 																		$elm$html$Html$Attributes$title('Remove bot player')
 																	]),
 																_List_fromArray(
 																	[
 																		$elm$html$Html$text('×')
-																	])) : ((canManagePlayerControl && (!player.eb)) ? (isAIControlled ? A2(
+																	])) : ((canManagePlayerControl && (!player.eg)) ? (isAIControlled ? A2(
 																$elm$html$Html$button,
 																_List_fromArray(
 																	[
@@ -30525,7 +30764,7 @@ var $author$project$View$SessionDetail$viewTurnFailure = F2(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(failure.fv)
+							$elm$html$Html$text(failure.fz)
 						])),
 					A2(
 					$elm$html$Html$button,
@@ -30553,7 +30792,7 @@ var $author$project$View$SessionList$viewOrdersSummary = function (players) {
 		A2(
 			$elm$core$List$filter,
 			function ($) {
-				return $.ft;
+				return $.fx;
 			},
 			players));
 	var allSubmitted = _Utils_eq(submitted, total);
@@ -30579,7 +30818,7 @@ var $author$project$View$SessionDetail$viewTurnItem = F4(
 		var ordersBadge = function () {
 			if (!maybeOrdersStatus.$) {
 				var ordersStatus = maybeOrdersStatus.a;
-				return $author$project$View$SessionList$viewOrdersSummary(ordersStatus.eP);
+				return $author$project$View$SessionList$viewOrdersSummary(ordersStatus.eT);
 			} else {
 				return isLatest ? A2(
 					$elm$html$Html$span,
@@ -30618,10 +30857,10 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 	function (session, detail, availableTurns, ordersStatusByYear, model) {
 		var serverData = $author$project$Model$getCurrentServerData(model);
 		var isGlobalManager = function () {
-			var _v12 = serverData.an;
-			if (_v12.$ === 2) {
-				var info = _v12.a;
-				return info.ed;
+			var _v13 = serverData.an;
+			if (_v13.$ === 2) {
+				var info = _v13.a;
+				return info.ei;
 			} else {
 				return false;
 			}
@@ -30629,18 +30868,18 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 		var hasStarsExe = A2(
 			$elm$core$Maybe$withDefault,
 			false,
-			A2($elm$core$Dict$get, session.d4, serverData.cJ));
+			A2($elm$core$Dict$get, session.d9, serverData.cN));
 		var hasInvitation = A2(
 			$elm$core$List$any,
 			function (inv) {
-				return _Utils_eq(inv.fg, session.d4);
+				return _Utils_eq(inv.fk, session.d9);
 			},
-			serverData.bJ);
+			serverData.bL);
 		var currentUserId = $author$project$Model$getCurrentUserId(model);
 		var isManager = function () {
 			if (!currentUserId.$) {
 				var uid = currentUserId.a;
-				return A2($elm$core$List$member, uid, session.ek);
+				return A2($elm$core$List$member, uid, session.ep);
 			} else {
 				return false;
 			}
@@ -30648,7 +30887,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 		var isMemberOrManager = function () {
 			if (!currentUserId.$) {
 				var uid = currentUserId.a;
-				return A2($elm$core$List$member, uid, session.em) || A2($elm$core$List$member, uid, session.ek);
+				return A2($elm$core$List$member, uid, session.er) || A2($elm$core$List$member, uid, session.ep);
 			} else {
 				return false;
 			}
@@ -30659,9 +30898,9 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 				return A2(
 					$elm$core$List$any,
 					function (p) {
-						return _Utils_eq(p.fL, uid);
+						return _Utils_eq(p.fP, uid);
 					},
-					session.eP);
+					session.eT);
 			} else {
 				return false;
 			}
@@ -30675,15 +30914,15 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 					A2(
 						$elm$core$Maybe$map,
 						function ($) {
-							return $.eZ;
+							return $.e1;
 						},
 						$elm$core$List$head(
 							A2(
 								$elm$core$List$filter,
 								function (p) {
-									return _Utils_eq(p.fL, uid);
+									return _Utils_eq(p.fP, uid);
 								},
-								session.eP))));
+								session.eT))));
 			} else {
 				return false;
 			}
@@ -30697,32 +30936,32 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 					1,
 					A2(
 						$elm$core$Maybe$map,
-						function (_v7) {
-							var idx = _v7.a;
+						function (_v8) {
+							var idx = _v8.a;
 							return idx + 1;
 						},
 						$elm$core$List$head(
 							A2(
 								$elm$core$List$filter,
-								function (_v6) {
-									var p = _v6.b;
-									return _Utils_eq(p.fL, uid);
+								function (_v7) {
+									var p = _v7.b;
+									return _Utils_eq(p.fP, uid);
 								},
-								A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, session.eP)))));
+								A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, session.eT)))));
 			} else {
 				return 1;
 			}
 		}();
-		var canQuit = isMemberOrManager && ((!$author$project$Api$Session$isStarted(session)) && ((!currentPlayerReady) && ((!isManager) || ($elm$core$List$length(session.ek) > 1))));
-		var canJoin = (!isMemberOrManager) && ((!$author$project$Api$Session$isStarted(session)) && (session.ee || hasInvitation));
-		var canAddBot = (isManager || isGlobalManager) && ((!$author$project$Api$Session$isStarted(session)) && ($elm$core$List$length(session.eP) < 16));
-		var allPlayersReady = (!$elm$core$List$isEmpty(session.eP)) && A2(
+		var canQuit = isMemberOrManager && ((!$author$project$Api$Session$isStarted(session)) && ((!currentPlayerReady) && ((!isManager) || ($elm$core$List$length(session.ep) > 1))));
+		var canJoin = (!isMemberOrManager) && ((!$author$project$Api$Session$isStarted(session)) && (session.ej || hasInvitation));
+		var canAddBot = (isManager || isGlobalManager) && ((!$author$project$Api$Session$isStarted(session)) && ($elm$core$List$length(session.eT) < 16));
+		var allPlayersReady = (!$elm$core$List$isEmpty(session.eT)) && A2(
 			$elm$core$List$all,
 			function ($) {
-				return $.eZ;
+				return $.e1;
 			},
-			session.eP);
-		var startGameBlockedReason = $author$project$Api$Session$isStarted(session) ? $elm$core$Maybe$Just('Game has already started') : ((!session.fa) ? $elm$core$Maybe$Just('Rules must be configured first') : ($elm$core$List$isEmpty(session.eP) ? $elm$core$Maybe$Just('No players have joined yet') : ((!allPlayersReady) ? $elm$core$Maybe$Just('All players must be ready') : $elm$core$Maybe$Nothing)));
+			session.eT);
+		var startGameBlockedReason = $author$project$Api$Session$isStarted(session) ? $elm$core$Maybe$Just('Game has already started') : ((!session.fe) ? $elm$core$Maybe$Just('Rules must be configured first') : ($elm$core$List$isEmpty(session.eT) ? $elm$core$Maybe$Just('No players have joined yet') : ((!allPlayersReady) ? $elm$core$Maybe$Just('All players must be ready') : $elm$core$Maybe$Nothing)));
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -30759,7 +30998,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(session.et)
+									$elm$html$Html$text(session.ey)
 								])),
 							A2(
 							$elm$html$Html$div,
@@ -30776,7 +31015,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 											$elm$html$Html$Attributes$class('btn btn--primary'),
 											$elm$html$Html$Events$onClick(
 											$author$project$Msg$SessionsMsg(
-												$author$project$Update$Sessions$JoinSession(session.d4)))
+												$author$project$Update$Sessions$JoinSession(session.d9)))
 										]),
 									_List_fromArray(
 										[
@@ -30785,8 +31024,8 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 									function () {
 									if (isManager && (!$author$project$Api$Session$isStarted(session))) {
 										var isStarting = _Utils_eq(
-											model.cT,
-											$elm$core$Maybe$Just(session.d4));
+											model.cX,
+											$elm$core$Maybe$Just(session.d9));
 										if (isStarting) {
 											return A2(
 												$elm$html$Html$button,
@@ -30831,7 +31070,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 															$elm$html$Html$Attributes$class('btn btn--success'),
 															$elm$html$Html$Events$onClick(
 															$author$project$Msg$SessionsMsg(
-																$author$project$Update$Sessions$StartGame(session.d4)))
+																$author$project$Update$Sessions$StartGame(session.d9)))
 														]),
 													_List_fromArray(
 														[
@@ -30862,8 +31101,8 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 											$elm$html$Html$Attributes$class('btn btn--secondary'),
 											$elm$html$Html$Events$onClick(
 											$author$project$Msg$SessionsMsg(
-												$author$project$Update$Sessions$DownloadSessionBackup(session.d4))),
-											A2($elm$html$Html$Attributes$attribute, 'title', 'Download session backup')
+												$author$project$Update$Sessions$OpenSessionBackupDialog(session.d9))),
+											A2($elm$html$Html$Attributes$attribute, 'title', 'Download the files of all players, they will be informed')
 										]),
 									_List_fromArray(
 										[
@@ -30876,7 +31115,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 											$elm$html$Html$Attributes$class('btn btn--secondary'),
 											$elm$html$Html$Events$onClick(
 											$author$project$Msg$SessionsMsg(
-												$author$project$Update$Sessions$DownloadHistoricBackup(session.d4))),
+												$author$project$Update$Sessions$DownloadHistoricBackup(session.d9))),
 											A2(
 											$elm$html$Html$Attributes$attribute,
 											'title',
@@ -30893,7 +31132,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 											$elm$html$Html$Attributes$class('btn btn--secondary'),
 											$elm$html$Html$Events$onClick(
 											$author$project$Msg$SessionsMsg(
-												$author$project$Update$Sessions$ArchiveSession(session.d4))),
+												$author$project$Update$Sessions$ArchiveSession(session.d9))),
 											A2($elm$html$Html$Attributes$attribute, 'title', 'Mark session as archived (finished)')
 										]),
 									_List_fromArray(
@@ -30907,7 +31146,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 											$elm$html$Html$Attributes$class('btn btn--danger'),
 											$elm$html$Html$Events$onClick(
 											$author$project$Msg$SessionsMsg(
-												$author$project$Update$Sessions$DeleteSession(session.d4)))
+												$author$project$Update$Sessions$DeleteSession(session.d9)))
 										]),
 									_List_fromArray(
 										[
@@ -30920,7 +31159,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 											$elm$html$Html$Attributes$class('btn btn--secondary'),
 											$elm$html$Html$Events$onClick(
 											$author$project$Msg$SessionsMsg(
-												$author$project$Update$Sessions$QuitSession(session.d4)))
+												$author$project$Update$Sessions$QuitSession(session.d9)))
 										]),
 									_List_fromArray(
 										[
@@ -30932,9 +31171,9 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 					var sessionInvitees = A2(
 						$elm$core$List$filter,
 						function (inv) {
-							return _Utils_eq(inv.fg, session.d4);
+							return _Utils_eq(inv.fk, session.d9);
 						},
-						serverData.cE);
+						serverData.cH);
 					return A2(
 						$elm$html$Html$div,
 						_List_fromArray(
@@ -30944,12 +31183,24 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 						_List_fromArray(
 							[
 								function () {
-								var _v1 = A2($elm$core$Dict$get, session.d4, serverData.cO);
+								var _v1 = A2($elm$core$Dict$get, session.d9, serverData.cS);
 								if (!_v1.$) {
 									var failure = _v1.a;
-									return ((isManager || isGlobalManager) && $author$project$Api$Session$isStarted(session)) ? A2($author$project$View$SessionDetail$viewTurnFailure, session.d4, failure) : $elm$html$Html$text('');
+									return ((isManager || isGlobalManager) && $author$project$Api$Session$isStarted(session)) ? A2($author$project$View$SessionDetail$viewTurnFailure, session.d9, failure) : $elm$html$Html$text('');
 								} else {
 									return $elm$html$Html$text('');
+								}
+							}(),
+								function () {
+								var _v2 = A2(
+									$elm$core$Maybe$withDefault,
+									_List_Nil,
+									A2($elm$core$Dict$get, session.d9, serverData.cL));
+								if (!_v2.b) {
+									return $elm$html$Html$text('');
+								} else {
+									var accesses = _v2;
+									return $author$project$View$SessionDetail$viewFileAccesses(accesses);
 								}
 							}(),
 								A2(
@@ -31056,7 +31307,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 																_List_fromArray(
 																	[
 																		$elm$html$Html$text(
-																		session.ee ? 'Public' : 'Private')
+																		session.ej ? 'Public' : 'Private')
 																	]))
 															])),
 														A2(
@@ -31085,7 +31336,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 																	]),
 																_List_fromArray(
 																	[
-																		$elm$html$Html$text(session.d4)
+																		$elm$html$Html$text(session.d9)
 																	]))
 															])),
 														A2(
@@ -31106,14 +31357,14 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 																	[
 																		$elm$html$Html$text('Rules')
 																	])),
-																session.fa ? A2(
+																session.fe ? A2(
 																$elm$html$Html$button,
 																_List_fromArray(
 																	[
 																		$elm$html$Html$Attributes$class('btn btn-sm btn-secondary'),
 																		$elm$html$Html$Events$onClick(
 																		$author$project$Msg$RulesMsg(
-																			A2($author$project$Update$Rules$OpenRulesDialog, session.d4, session.fa)))
+																			A2($author$project$Update$Rules$OpenRulesDialog, session.d9, session.fe)))
 																	]),
 																_List_fromArray(
 																	[
@@ -31125,7 +31376,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 																		$elm$html$Html$Attributes$class('btn btn-sm btn-primary'),
 																		$elm$html$Html$Events$onClick(
 																		$author$project$Msg$RulesMsg(
-																			A2($author$project$Update$Rules$OpenRulesDialog, session.d4, session.fa)))
+																			A2($author$project$Update$Rules$OpenRulesDialog, session.d9, session.fe)))
 																	]),
 																_List_fromArray(
 																	[
@@ -31161,7 +31412,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 													[
 														$elm$html$Html$text(
 														'Managers (' + ($elm$core$String$fromInt(
-															$elm$core$List$length(session.ek)) + ')'))
+															$elm$core$List$length(session.ep)) + ')'))
 													])),
 												A2(
 												$elm$html$Html$div,
@@ -31169,7 +31420,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 													[
 														$elm$html$Html$Attributes$class('session-detail__members')
 													]),
-												$elm$core$List$isEmpty(session.ek) ? _List_fromArray(
+												$elm$core$List$isEmpty(session.ep) ? _List_fromArray(
 													[
 														A2(
 														$elm$html$Html$div,
@@ -31183,8 +31434,8 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 															]))
 													]) : A2(
 													$elm$core$List$map,
-													$author$project$View$SessionDetail$viewMemberId(serverData.c3),
-													session.ek))
+													$author$project$View$SessionDetail$viewMemberId(serverData.c7),
+													session.ep))
 											]))
 									])),
 								A2(
@@ -31213,7 +31464,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 													[
 														$elm$html$Html$text(
 														'Members (' + ($elm$core$String$fromInt(
-															$elm$core$List$length(session.em)) + ')'))
+															$elm$core$List$length(session.er)) + ')'))
 													])),
 												A2(
 												$elm$html$Html$div,
@@ -31221,7 +31472,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 													[
 														$elm$html$Html$Attributes$class('session-detail__members')
 													]),
-												$elm$core$List$isEmpty(session.em) ? _List_fromArray(
+												$elm$core$List$isEmpty(session.er) ? _List_fromArray(
 													[
 														A2(
 														$elm$html$Html$div,
@@ -31235,8 +31486,8 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 															]))
 													]) : A2(
 													$elm$core$List$map,
-													A3($author$project$View$SessionDetail$viewMemberWithPromote, serverData.c3, isManager, session.d4),
-													session.em))
+													A3($author$project$View$SessionDetail$viewMemberWithPromote, serverData.c7, isManager, session.d9),
+													session.er))
 											])),
 										A2(
 										$elm$html$Html$div,
@@ -31315,11 +31566,11 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 														_List_fromArray(
 															[
 																$elm$html$Html$text(
-																detail.eQ ? $author$project$View$Icons$expand : $author$project$View$Icons$collapse)
+																detail.eU ? $author$project$View$Icons$expand : $author$project$View$Icons$collapse)
 															])),
 														$elm$html$Html$text(
 														'Players (' + ($elm$core$String$fromInt(
-															$elm$core$List$length(session.eP)) + ')')),
+															$elm$core$List$length(session.eT)) + ')')),
 														A2(
 														$elm$html$Html$span,
 														_List_fromArray(
@@ -31338,7 +31589,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 														$elm$html$Html$Attributes$class('btn btn-success btn-sm'),
 														$elm$html$Html$Events$onClick(
 														$author$project$Msg$RacesMsg(
-															$author$project$Update$Races$OpenSetupRaceDialog(session.d4)))
+															$author$project$Update$Races$OpenSetupRaceDialog(session.d9)))
 													]),
 												_List_fromArray(
 													[
@@ -31352,7 +31603,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 														$elm$html$Html$Attributes$class('btn btn-secondary btn-sm'),
 														$elm$html$Html$Events$onClick(
 														$author$project$Msg$AdminMsg(
-															$author$project$Update$Admin$OpenAddBotDialog(session.d4))),
+															$author$project$Update$Admin$OpenAddBotDialog(session.d9))),
 														$elm$html$Html$Attributes$title('Add a bot player to this session')
 													]),
 												_List_fromArray(
@@ -31360,14 +31611,14 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 														$elm$html$Html$text('+ Add Bot')
 													])) : $elm$html$Html$text('')
 											])),
-										detail.eQ ? A2(
+										detail.eU ? A2(
 										$elm$html$Html$div,
 										_List_fromArray(
 											[
 												$elm$html$Html$Attributes$class('session-detail__players')
 											]),
 										function () {
-											if ($elm$core$List$isEmpty(session.eP)) {
+											if ($elm$core$List$isEmpty(session.eT)) {
 												return _List_fromArray(
 													[
 														A2(
@@ -31385,16 +31636,16 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 												var playerControlList = A2(
 													$elm$core$Maybe$withDefault,
 													_List_Nil,
-													A2($elm$core$Dict$get, session.d4, serverData.cL));
-												var myRace = A2($elm$core$Dict$get, session.d4, serverData.cM);
+													A2($elm$core$Dict$get, session.d9, serverData.cP));
+												var myRace = A2($elm$core$Dict$get, session.d9, serverData.cQ);
 												return A2(
 													$elm$core$List$indexedMap,
 													F2(
 														function (idx, player) {
-															return $author$project$View$SessionDetail$viewPlayerRow(serverData.c3)(myRace)(session.d4)(currentUserId)(isManager)(isGlobalManager)(
-																$author$project$Api$Session$isStarted(session))(detail.dz)(playerControlList)(idx)(player);
+															return $author$project$View$SessionDetail$viewPlayerRow(serverData.c7)(myRace)(session.d9)(currentUserId)(isManager)(isGlobalManager)(
+																$author$project$Api$Session$isStarted(session))(detail.dE)(playerControlList)(idx)(player);
 														}),
-													session.eP);
+													session.eT);
 											}
 										}()) : $elm$html$Html$text('')
 									])),
@@ -31438,9 +31689,9 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 															A2(
 																$elm$core$Maybe$map,
 																function ($) {
-																	return $.dG;
+																	return $.dL;
 																},
-																model.a0));
+																model.a1));
 														return A2(
 															$elm$html$Html$div,
 															_List_fromArray(
@@ -31467,7 +31718,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 																			$elm$html$Html$Attributes$class('btn btn--primary btn--sm'),
 																			$elm$html$Html$Events$onClick(
 																			$author$project$Msg$TurnFilesMsg(
-																				$author$project$Update$TurnFiles$LaunchStars(session.d4)))
+																				$author$project$Update$TurnFiles$LaunchStars(session.d9)))
 																		]),
 																	_List_fromArray(
 																		[
@@ -31491,7 +31742,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 																			$elm$html$Html$Attributes$class('btn btn--secondary btn--sm'),
 																			$elm$html$Html$Events$onClick(
 																			$author$project$Msg$TurnFilesMsg(
-																				$author$project$Update$TurnFiles$OpenGameDir(session.d4)))
+																				$author$project$Update$TurnFiles$OpenGameDir(session.d9)))
 																		]),
 																	_List_fromArray(
 																		[
@@ -31499,9 +31750,9 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 																		])),
 																	function () {
 																	if (enableBrowserStars) {
-																		var _v2 = model.aP;
-																		if (!_v2.$) {
-																			var serverUrl = _v2.a;
+																		var _v3 = model.aP;
+																		if (!_v3.$) {
+																			var serverUrl = _v3.a;
 																			return A2(
 																				$elm$html$Html$button,
 																				_List_fromArray(
@@ -31509,7 +31760,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 																						$elm$html$Html$Attributes$class('btn btn--primary btn--sm'),
 																						$elm$html$Html$Events$onClick(
 																						$author$project$Msg$AdminMsg(
-																							A2($author$project$Update$Admin$OpenStarsBrowser, serverUrl, session.d4))),
+																							A2($author$project$Update$Admin$OpenStarsBrowser, serverUrl, session.d9))),
 																						$elm$html$Html$Attributes$title('Play Stars! in the browser using DOSBox emulation')
 																					]),
 																				_List_fromArray(
@@ -31524,17 +31775,17 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 																	}
 																}(),
 																	function () {
-																	var _v3 = _Utils_Tuple2(
+																	var _v4 = _Utils_Tuple2(
 																		latestYear,
-																		A2($elm$core$Dict$get, session.d4, serverData.cM));
-																	if ((!_v3.a.$) && (!_v3.b.$)) {
-																		var year = _v3.a.a;
-																		var race = _v3.b.a;
-																		var _v4 = A2(
+																		A2($elm$core$Dict$get, session.d9, serverData.cQ));
+																	if ((!_v4.a.$) && (!_v4.b.$)) {
+																		var year = _v4.a.a;
+																		var race = _v4.b.a;
+																		var _v5 = A2(
 																			$elm$core$Maybe$andThen,
 																			$elm$core$Dict$get(year),
-																			A2($elm$core$Dict$get, session.d4, serverData.cP));
-																		if (!_v4.$) {
+																			A2($elm$core$Dict$get, session.d9, serverData.cT));
+																		if (!_v5.$) {
 																			return A2(
 																				$elm$html$Html$button,
 																				_List_fromArray(
@@ -31542,7 +31793,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 																						$elm$html$Html$Attributes$class('btn btn--secondary btn--sm'),
 																						$elm$html$Html$Events$onClick(
 																						$author$project$Msg$MapViewerMsg(
-																							A4($author$project$Update$MapViewer$OpenMapViewer, session.d4, year, race.ev, currentPlayerNumber)))
+																							A4($author$project$Update$MapViewer$OpenMapViewer, session.d9, year, race.eA, currentPlayerNumber)))
 																					]),
 																				_List_fromArray(
 																					[
@@ -31569,7 +31820,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 													function (year) {
 														return A4(
 															$author$project$View$SessionDetail$viewTurnItem,
-															session.d4,
+															session.d9,
 															year,
 															_Utils_eq(
 																latestYear,
@@ -31682,14 +31933,14 @@ var $author$project$View$SessionList$hasUnsubmittedTurn = F3(
 				A2(
 					$elm$core$List$filter,
 					function (p) {
-						return _Utils_eq(p.fL, userId);
+						return _Utils_eq(p.fP, userId);
 					},
-					session.eP));
+					session.eT));
 			if (_v0.$ === 1) {
 				return false;
 			} else {
 				var player = _v0.a;
-				var _v1 = A2($elm$core$Dict$get, session.d4, ordersStatusDict);
+				var _v1 = A2($elm$core$Dict$get, session.d9, ordersStatusDict);
 				if (_v1.$ === 1) {
 					return false;
 				} else {
@@ -31709,14 +31960,14 @@ var $author$project$View$SessionList$hasUnsubmittedTurn = F3(
 							A2(
 								$elm$core$List$filter,
 								function (pos) {
-									return _Utils_eq(pos.eO, player.eO);
+									return _Utils_eq(pos.eS, player.eS);
 								},
-								ordersStatus.eP));
+								ordersStatus.eT));
 						if (_v3.$ === 1) {
 							return false;
 						} else {
 							var playerOrderStatus = _v3.a;
-							return !playerOrderStatus.ft;
+							return !playerOrderStatus.fx;
 						}
 					}
 				}
@@ -31728,13 +31979,13 @@ var $author$project$View$SessionList$isPlayerInSession = F2(
 		return A2(
 			$elm$core$List$any,
 			function (p) {
-				return _Utils_eq(p.fL, userId);
+				return _Utils_eq(p.fP, userId);
 			},
-			session.eP);
+			session.eT);
 	});
 var $author$project$View$SessionList$isUserInSession = F2(
 	function (userId, session) {
-		return A2($elm$core$List$member, userId, session.em) || A2($elm$core$List$member, userId, session.ek);
+		return A2($elm$core$List$member, userId, session.er) || A2($elm$core$List$member, userId, session.ep);
 	});
 var $author$project$View$SessionList$filterSessions = F4(
 	function (maybeUserId, filter, sessions, ordersStatusDict) {
@@ -31760,14 +32011,14 @@ var $author$project$View$SessionList$filterSessions = F4(
 				return A2(
 					$elm$core$List$filter,
 					function (s) {
-						return s.ee && notArchived(s);
+						return s.ej && notArchived(s);
 					},
 					sessions);
 			case 3:
 				return A2(
 					$elm$core$List$filter,
 					function (s) {
-						return s.eM && notArchived(s);
+						return s.eQ && notArchived(s);
 					},
 					sessions);
 			case 4:
@@ -31776,14 +32027,14 @@ var $author$project$View$SessionList$filterSessions = F4(
 					return A2(
 						$elm$core$List$filter,
 						function (s) {
-							return notArchived(s) && ((!$author$project$Api$Session$isStarted(s)) && ((!A2($author$project$View$SessionList$isUserInSession, userId, s)) && ((!A2($author$project$View$SessionList$isPlayerInSession, userId, s)) && ((s.ee || s.eM) && ($elm$core$List$length(s.eP) < 16)))));
+							return notArchived(s) && ((!$author$project$Api$Session$isStarted(s)) && ((!A2($author$project$View$SessionList$isUserInSession, userId, s)) && ((!A2($author$project$View$SessionList$isPlayerInSession, userId, s)) && ((s.ej || s.eQ) && ($elm$core$List$length(s.eT) < 16)))));
 						},
 						sessions);
 				} else {
 					return A2(
 						$elm$core$List$filter,
 						function (s) {
-							return notArchived(s) && ((!$author$project$Api$Session$isStarted(s)) && (s.ee && ($elm$core$List$length(s.eP) < 16)));
+							return notArchived(s) && ((!$author$project$Api$Session$isStarted(s)) && (s.ej && ($elm$core$List$length(s.eT) < 16)));
 						},
 						sessions);
 				}
@@ -31869,19 +32120,19 @@ var $author$project$View$SessionList$viewSessionCard = F4(
 				var sessionTurns = A2(
 					$elm$core$Maybe$withDefault,
 					$elm$core$Dict$empty,
-					A2($elm$core$Dict$get, session.d4, allSessionTurns));
+					A2($elm$core$Dict$get, session.d9, allSessionTurns));
 				var ordersStatus = A2(
 					$elm$core$Maybe$withDefault,
 					$elm$core$Dict$empty,
-					A2($elm$core$Dict$get, session.d4, allSessionOrdersStatus));
+					A2($elm$core$Dict$get, session.d9, allSessionOrdersStatus));
 				var latestYear = $elm$core$List$maximum(
 					$elm$core$Dict$keys(sessionTurns));
 				return A2(
 					$elm$core$Maybe$map,
 					function (year) {
 						return {
-							b3: A2($elm$core$Dict$get, year, ordersStatus),
-							f9: year
+							b6: A2($elm$core$Dict$get, year, ordersStatus),
+							df: year
 						};
 					},
 					latestYear);
@@ -31896,7 +32147,7 @@ var $author$project$View$SessionList$viewSessionCard = F4(
 					$elm$html$Html$Attributes$class('session-card'),
 					$elm$html$Html$Events$onClick(
 					$author$project$Msg$SessionDetailMsg(
-						$author$project$Update$SessionDetail$ViewSessionDetail(session.d4)))
+						$author$project$Update$SessionDetail$ViewSessionDetail(session.d9)))
 				]),
 			_List_fromArray(
 				[
@@ -31916,7 +32167,7 @@ var $author$project$View$SessionList$viewSessionCard = F4(
 								]),
 							_List_fromArray(
 								[
-									$elm$html$Html$text(session.et)
+									$elm$html$Html$text(session.ey)
 								])),
 							A2(
 							$elm$html$Html$div,
@@ -31934,14 +32185,14 @@ var $author$project$View$SessionList$viewSessionCard = F4(
 											$elm$html$Html$Attributes$classList(
 											_List_fromArray(
 												[
-													_Utils_Tuple2('is-public', session.ee),
-													_Utils_Tuple2('is-private', !session.ee)
+													_Utils_Tuple2('is-public', session.ej),
+													_Utils_Tuple2('is-private', !session.ej)
 												]))
 										]),
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											session.ee ? 'Public' : 'Private')
+											session.ej ? 'Public' : 'Private')
 										])),
 									A2(
 									$elm$html$Html$span,
@@ -31989,13 +32240,13 @@ var $author$project$View$SessionList$viewSessionCard = F4(
 									_List_fromArray(
 										[
 											$elm$html$Html$text(
-											'Year ' + $elm$core$String$fromInt(turnInfo.f9))
+											'Year ' + $elm$core$String$fromInt(turnInfo.df))
 										])),
 									function () {
-									var _v1 = turnInfo.b3;
+									var _v1 = turnInfo.b6;
 									if (!_v1.$) {
 										var ordersStatus = _v1.a;
-										return $author$project$View$SessionList$viewOrdersSummary(ordersStatus.eP);
+										return $author$project$View$SessionList$viewOrdersSummary(ordersStatus.eT);
 									} else {
 										return A2(
 											$elm$html$Html$span,
@@ -32050,7 +32301,7 @@ var $author$project$View$SessionList$viewSessionCard = F4(
 										[
 											$elm$html$Html$text(
 											$elm$core$String$fromInt(
-												$elm$core$List$length(session.ek) + $elm$core$List$length(session.em)))
+												$elm$core$List$length(session.ep) + $elm$core$List$length(session.er)))
 										]))
 								])),
 							A2(
@@ -32081,7 +32332,7 @@ var $author$project$View$SessionList$viewSessionCard = F4(
 										[
 											$elm$html$Html$text(
 											$elm$core$String$fromInt(
-												$elm$core$List$length(session.eP)))
+												$elm$core$List$length(session.eT)))
 										]))
 								]))
 						])),
@@ -32103,7 +32354,7 @@ var $author$project$View$SessionList$viewSessionCard = F4(
 								[
 									$elm$html$Html$text(
 									$elm$core$String$fromInt(
-										$elm$core$List$length(session.ek) + $elm$core$List$length(session.em)) + ' users')
+										$elm$core$List$length(session.ep) + $elm$core$List$length(session.er)) + ' users')
 								])),
 							((!isAlreadyMemberOrManager) && (!$author$project$Api$Session$isStarted(session))) ? A2(
 							$elm$html$Html$button,
@@ -32112,14 +32363,14 @@ var $author$project$View$SessionList$viewSessionCard = F4(
 									$elm$html$Html$Attributes$class('btn btn-sm btn-primary session-card__action'),
 									$elm$html$Html$Events$onClick(
 									$author$project$Msg$SessionsMsg(
-										$author$project$Update$Sessions$JoinSession(session.d4))),
+										$author$project$Update$Sessions$JoinSession(session.d9))),
 									A2(
 									$elm$html$Html$Events$stopPropagationOn,
 									'click',
 									$elm$json$Json$Decode$succeed(
 										_Utils_Tuple2(
 											$author$project$Msg$SessionsMsg(
-												$author$project$Update$Sessions$JoinSession(session.d4)),
+												$author$project$Update$Sessions$JoinSession(session.d9)),
 											true)))
 								]),
 							_List_fromArray(
@@ -32132,7 +32383,7 @@ var $author$project$View$SessionList$viewSessionCard = F4(
 var $author$project$View$SessionList$viewSessionList = function (model) {
 	var serverData = $author$project$Model$getCurrentServerData(model);
 	var currentUserId = $author$project$Model$getCurrentUserId(model);
-	var filteredSessions = A4($author$project$View$SessionList$filterSessions, currentUserId, model.cI, serverData.cQ, serverData.cK);
+	var filteredSessions = A4($author$project$View$SessionList$filterSessions, currentUserId, model.cM, serverData.cU, serverData.cO);
 	return A2(
 		$elm$html$Html$div,
 		_List_fromArray(
@@ -32200,16 +32451,16 @@ var $author$project$View$SessionList$viewSessionList = function (model) {
 							]),
 						_List_fromArray(
 							[
-								A3($author$project$View$SessionList$viewFilterButton, 0, 'All', model.cI),
-								A3($author$project$View$SessionList$viewFilterButton, 1, 'My Sessions', model.cI),
-								A3($author$project$View$SessionList$viewFilterButton, 2, 'Public', model.cI),
-								A3($author$project$View$SessionList$viewFilterButton, 3, 'Invited', model.cI),
-								A4($author$project$View$SessionList$viewFilterButtonWithTooltip, 4, 'Joinable', model.cI, 'Sessions you can join (public or invited, with available player slots)'),
-								A4($author$project$View$SessionList$viewFilterButtonWithTooltip, 5, 'My Turn', model.cI, 'Sessions where you have a turn to submit'),
-								A4($author$project$View$SessionList$viewFilterButtonWithTooltip, 6, 'Archived', model.cI, 'Finished sessions that have been archived')
+								A3($author$project$View$SessionList$viewFilterButton, 0, 'All', model.cM),
+								A3($author$project$View$SessionList$viewFilterButton, 1, 'My Sessions', model.cM),
+								A3($author$project$View$SessionList$viewFilterButton, 2, 'Public', model.cM),
+								A3($author$project$View$SessionList$viewFilterButton, 3, 'Invited', model.cM),
+								A4($author$project$View$SessionList$viewFilterButtonWithTooltip, 4, 'Joinable', model.cM, 'Sessions you can join (public or invited, with available player slots)'),
+								A4($author$project$View$SessionList$viewFilterButtonWithTooltip, 5, 'My Turn', model.cM, 'Sessions where you have a turn to submit'),
+								A4($author$project$View$SessionList$viewFilterButtonWithTooltip, 6, 'Archived', model.cM, 'Finished sessions that have been archived')
 							]))
 					])),
-				$elm$core$List$isEmpty(filteredSessions) ? (((model.cI === 6) && (!serverData.a1)) ? A2(
+				$elm$core$List$isEmpty(filteredSessions) ? (((model.cM === 6) && (!serverData.a2)) ? A2(
 				$elm$html$Html$div,
 				_List_fromArray(
 					[
@@ -32253,7 +32504,7 @@ var $author$project$View$SessionList$viewSessionList = function (model) {
 					]),
 				A2(
 					$elm$core$List$map,
-					A3($author$project$View$SessionList$viewSessionCard, currentUserId, serverData.cP, serverData.cK),
+					A3($author$project$View$SessionList$viewSessionCard, currentUserId, serverData.cT, serverData.cO),
 					filteredSessions))
 			]));
 };
@@ -32269,10 +32520,10 @@ var $author$project$View$Layout$viewSessionListOrEmpty = function (model) {
 var $author$project$View$Layout$viewContent = function (model) {
 	var serverData = $author$project$Model$getCurrentServerData(model);
 	var dragPreview = function () {
-		var _v2 = model.cH;
+		var _v2 = model.cK;
 		if (!_v2.$) {
 			var detail = _v2.a;
-			var _v3 = detail.dz;
+			var _v3 = detail.dE;
 			if (!_v3.$) {
 				var dragState = _v3.a;
 				return A2(
@@ -32284,11 +32535,11 @@ var $author$project$View$Layout$viewContent = function (model) {
 							A2(
 							$elm$html$Html$Attributes$style,
 							'left',
-							$elm$core$String$fromFloat(dragState.es - 100) + 'px'),
+							$elm$core$String$fromFloat(dragState.ex - 100) + 'px'),
 							A2(
 							$elm$html$Html$Attributes$style,
 							'top',
-							$elm$core$String$fromFloat(dragState.bV - 20) + 'px'),
+							$elm$core$String$fromFloat(dragState.bX - 20) + 'px'),
 							A2($elm$html$Html$Attributes$style, 'pointer-events', 'none'),
 							A2($elm$html$Html$Attributes$style, 'z-index', '10000')
 						]),
@@ -32310,7 +32561,7 @@ var $author$project$View$Layout$viewContent = function (model) {
 										]),
 									_List_fromArray(
 										[
-											$elm$html$Html$text(dragState.dB)
+											$elm$html$Html$text(dragState.dG)
 										]))
 								]))
 						]));
@@ -32330,20 +32581,20 @@ var $author$project$View$Layout$viewContent = function (model) {
 		_List_fromArray(
 			[
 				function () {
-				var _v0 = model.cH;
+				var _v0 = model.cK;
 				if (!_v0.$) {
 					var detail = _v0.a;
-					var _v1 = A2($author$project$Model$getSessionById, detail.fg, serverData.cQ);
+					var _v1 = A2($author$project$Model$getSessionById, detail.fk, serverData.cU);
 					if (!_v1.$) {
 						var session = _v1.a;
 						var ordersStatusByYear = A2(
 							$elm$core$Maybe$withDefault,
 							$elm$core$Dict$empty,
-							A2($elm$core$Dict$get, session.d4, serverData.cK));
+							A2($elm$core$Dict$get, session.d9, serverData.cO));
 						var availableTurns = A2(
 							$elm$core$Maybe$withDefault,
 							$elm$core$Dict$empty,
-							A2($elm$core$Dict$get, session.d4, serverData.cP));
+							A2($elm$core$Dict$get, session.d9, serverData.cT));
 						return A5($author$project$View$SessionDetail$viewSessionDetail, session, detail, availableTurns, ordersStatusByYear, model);
 					} else {
 						return $author$project$View$Layout$viewSessionListOrEmpty(model);
@@ -32365,12 +32616,12 @@ var $author$project$View$Layout$viewHeader = function (model) {
 		A2(
 			$elm$core$Maybe$map,
 			function ($) {
-				return $.et;
+				return $.ey;
 			},
 			A2(
 				$elm$core$Maybe$andThen,
 				function (url) {
-					return A2($author$project$Model$getServerByUrl, url, model.cG);
+					return A2($author$project$Model$getServerByUrl, url, model.cJ);
 				},
 				model.aP)));
 	var serverData = $author$project$Model$getCurrentServerData(model);
@@ -32378,12 +32629,12 @@ var $author$project$View$Layout$viewHeader = function (model) {
 		var _v3 = serverData.an;
 		if (_v3.$ === 2) {
 			var info = _v3.a;
-			return info.ed;
+			return info.ei;
 		} else {
 			return false;
 		}
 	}();
-	var hasInvitations = !$elm$core$List$isEmpty(serverData.bJ);
+	var hasInvitations = !$elm$core$List$isEmpty(serverData.bL);
 	var connectionStatus = function () {
 		var _v1 = model.aP;
 		if (!_v1.$) {
@@ -32511,7 +32762,7 @@ var $author$project$View$Layout$viewHeader = function (model) {
 						function () {
 						var _v0 = model.aP;
 						if (!_v0.$) {
-							var isFetching = serverData.bq;
+							var isFetching = serverData.bs;
 							var btnClass = isFetching ? 'header__refresh-btn is-loading' : 'header__refresh-btn';
 							return A2(
 								$elm$html$Html$button,
@@ -32549,7 +32800,7 @@ var $author$project$View$Layout$viewHeader = function (model) {
 						_List_fromArray(
 							[
 								$elm$html$Html$text('👤'),
-								(serverData.ca > 0) ? A2(
+								(serverData.cd > 0) ? A2(
 								$elm$html$Html$span,
 								_List_fromArray(
 									[
@@ -32626,13 +32877,13 @@ var $author$project$View$Layout$viewStatusBar = function (model) {
 		return formatted + 's';
 	};
 	var sessionCountText = function () {
-		var _v1 = serverData.bP;
+		var _v1 = serverData.bR;
 		if (!_v1.$) {
 			var result = _v1.a;
-			return $elm$core$String$fromInt(result.ff) + (' sessions in ' + formatDuration(result.dD));
+			return $elm$core$String$fromInt(result.fj) + (' sessions in ' + formatDuration(result.dI));
 		} else {
 			return $elm$core$String$fromInt(
-				$elm$core$List$length(serverData.cQ)) + ' sessions';
+				$elm$core$List$length(serverData.cU)) + ' sessions';
 		}
 	}();
 	return A2(
@@ -32662,7 +32913,7 @@ var $author$project$View$Layout$viewStatusBar = function (model) {
 								$elm$html$Html$text(statusText)
 							])),
 						function () {
-						var _v0 = model.dI;
+						var _v0 = model.dN;
 						if (!_v0.$) {
 							var err = _v0.a;
 							return A2(
@@ -32802,11 +33053,11 @@ var $author$project$View$ServerBar$viewServerButton = F4(
 	function (selectedUrl, serverData, dragState, server) {
 		var isSelected = _Utils_eq(
 			selectedUrl,
-			$elm$core$Maybe$Just(server.fI));
+			$elm$core$Maybe$Just(server.fM));
 		var isDragging = function () {
 			if (!dragState.$) {
 				var ds = dragState.a;
-				return _Utils_eq(ds.dC, server.fI);
+				return _Utils_eq(ds.dH, server.fM);
 			} else {
 				return false;
 			}
@@ -32815,22 +33066,22 @@ var $author$project$View$ServerBar$viewServerButton = F4(
 			if (!dragState.$) {
 				var ds = dragState.a;
 				return _Utils_eq(
-					ds.dy,
-					$elm$core$Maybe$Just(server.fI));
+					ds.dD,
+					$elm$core$Maybe$Just(server.fM));
 			} else {
 				return false;
 			}
 		}();
 		var dragEvents = _List_fromArray(
 			[
-				$author$project$View$ServerBar$onMouseDownServer(server.fI),
+				$author$project$View$ServerBar$onMouseDownServer(server.fM),
 				$elm$html$Html$Events$onMouseEnter(
 				$author$project$Msg$DragDropMsg(
-					$author$project$Update$DragDrop$ServerDragEnter(server.fI))),
+					$author$project$Update$DragDrop$ServerDragEnter(server.fM))),
 				$elm$html$Html$Events$onMouseLeave(
 				$author$project$Msg$DragDropMsg($author$project$Update$DragDrop$ServerDragLeave))
 			]);
-		var connectionState = A2($author$project$Model$getConnectionState, server.fI, serverData);
+		var connectionState = A2($author$project$Model$getConnectionState, server.fM, serverData);
 		var statusClass = function () {
 			switch (connectionState.$) {
 				case 2:
@@ -32874,9 +33125,9 @@ var $author$project$View$ServerBar$viewServerButton = F4(
 							$elm$html$Html$Attributes$class('server-button__btn'),
 							$elm$html$Html$Events$onClick(
 							$author$project$Msg$ServerMsg(
-								$author$project$Update$Server$SelectServer(server.fI))),
-							$author$project$View$ServerBar$onContextMenu(server.fI),
-							$elm$html$Html$Attributes$title(server.et)
+								$author$project$Update$Server$SelectServer(server.fM))),
+							$author$project$View$ServerBar$onContextMenu(server.fM),
+							$elm$html$Html$Attributes$title(server.ey)
 						]),
 					_List_fromArray(
 						[
@@ -32889,7 +33140,7 @@ var $author$project$View$ServerBar$viewServerButton = F4(
 							_List_fromArray(
 								[
 									$elm$html$Html$text(
-									$author$project$View$ServerBar$serverInitials(server.et))
+									$author$project$View$ServerBar$serverInitials(server.ey))
 								]))
 						])),
 					A2(
@@ -32907,7 +33158,7 @@ var $author$project$View$ServerBar$viewServerButton = F4(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(server.et)
+							$elm$html$Html$text(server.ey)
 						]))
 				]));
 	});
@@ -32928,8 +33179,8 @@ var $author$project$View$ServerBar$viewServerBar = function (model) {
 					]),
 				A2(
 					$elm$core$List$map,
-					A3($author$project$View$ServerBar$viewServerButton, model.aP, model.aQ, model.cF),
-					model.cG)),
+					A3($author$project$View$ServerBar$viewServerButton, model.aP, model.aQ, model.cI),
+					model.cJ)),
 				A2(
 				$elm$html$Html$div,
 				_List_fromArray(
@@ -32982,7 +33233,7 @@ var $author$project$Update$Admin$OpenChangeApikeyDialog = {$: 34};
 var $author$project$Update$SessionDetail$OpenInvitationsDialog = {$: 8};
 var $author$project$Update$Races$OpenRacesDialog = {$: 0};
 var $author$project$View$Menus$viewUserMenu = function (model) {
-	if (!model.cR) {
+	if (!model.cV) {
 		return $elm$html$Html$text('');
 	} else {
 		var _v0 = model.aP;
@@ -32995,7 +33246,7 @@ var $author$project$View$Menus$viewUserMenu = function (model) {
 				var _v2 = serverData.an;
 				if (_v2.$ === 2) {
 					var info = _v2.a;
-					return $elm$core$String$isEmpty(info.fc) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(info.fc);
+					return $elm$core$String$isEmpty(info.fg) ? $elm$core$Maybe$Nothing : $elm$core$Maybe$Just(info.fg);
 				} else {
 					return $elm$core$Maybe$Nothing;
 				}
@@ -33170,12 +33421,12 @@ var $author$project$View$Menus$viewUserMenu = function (model) {
 	}
 };
 var $author$project$View$Layout$view = function (model) {
-	var isServerDragging = !_Utils_eq(model.cF, $elm$core$Maybe$Nothing);
+	var isServerDragging = !_Utils_eq(model.cI, $elm$core$Maybe$Nothing);
 	var isPlayerDragging = function () {
-		var _v0 = model.cH;
+		var _v0 = model.cK;
 		if (!_v0.$) {
 			var detail = _v0.a;
-			return !_Utils_eq(detail.dz, $elm$core$Maybe$Nothing);
+			return !_Utils_eq(detail.dE, $elm$core$Maybe$Nothing);
 		} else {
 			return false;
 		}
@@ -33196,15 +33447,15 @@ var $author$project$View$Layout$view = function (model) {
 			[
 				$author$project$View$ServerBar$viewServerBar(model),
 				$author$project$View$Layout$viewMainContent(model),
-				A2($author$project$View$Menus$viewContextMenu, model.ba, model.aQ),
+				A2($author$project$View$Menus$viewContextMenu, model.bb, model.aQ),
 				$author$project$View$Menus$viewUserMenu(model),
 				$author$project$View$Dialog$viewDialog(model),
-				$author$project$View$Layout$viewToast(model.c1)
+				$author$project$View$Layout$viewToast(model.c5)
 			]));
 };
 var $author$project$View$view = $author$project$View$Layout$view;
 var $author$project$Main$main = $elm$browser$Browser$element(
-	{d6: $author$project$Main$init, fu: $author$project$Subscriptions$subscriptions, fH: $author$project$Update$update, f3: $author$project$View$view});
+	{eb: $author$project$Main$init, fy: $author$project$Subscriptions$subscriptions, fL: $author$project$Update$update, f7: $author$project$View$view});
 _Platform_export({'Main':{'init':$author$project$Main$main(
 	$elm$json$Json$Decode$succeed(
 		{}))(0)}});}(this));

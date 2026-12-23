@@ -31,6 +31,7 @@ type Msg
     | NotificationRuleset String String String -- serverUrl, sessionId, action
     | NotificationPlayerRace String String String -- serverUrl, id, action
     | NotificationOrderStatus String String String -- serverUrl, sessionId, action
+    | NotificationFileAccess String String String -- serverUrl, sessionId, action
     | NotificationTurnFailure String String String -- serverUrl, sessionId, action
     | NotificationPendingRegistration String String String (Maybe String) (Maybe String) -- serverUrl, id, action, userProfileId, nickname
     | HideToast
@@ -274,6 +275,12 @@ update msg model =
 
             else
                 ( model, Cmd.none )
+
+        NotificationFileAccess serverUrl sessionId _ ->
+            -- A manager downloaded the files of all players
+            ( model
+            , Ports.getFileAccesses (Encode.getFileAccesses serverUrl sessionId)
+            )
 
         NotificationTurnFailure serverUrl sessionId action ->
             -- Only managers receive these

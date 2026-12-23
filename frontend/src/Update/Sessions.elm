@@ -10,6 +10,7 @@ Handles session listing, creation, joining, quitting, and archiving.
 -}
 
 import Api.Encode as Encode
+import Api.FileAccess exposing (FileAccess)
 import Api.Session exposing (Session)
 import Dict
 import Json.Encode as E
@@ -62,8 +63,10 @@ type Msg
       -- External Events
     | SessionsUpdated String
       -- Session Backup
+    | OpenSessionBackupDialog String -- sessionId
     | DownloadSessionBackup String
     | SessionBackupDownloaded String (Result String ())
+    | GotFileAccesses String String (Result String (List FileAccess)) -- serverUrl, sessionId, result
     | DownloadHistoricBackup String
     | HistoricBackupDownloaded String (Result String ())
 
@@ -156,6 +159,12 @@ update msg model =
 
         SessionsUpdated serverUrl ->
             handleSessionsUpdated model serverUrl
+
+        OpenSessionBackupDialog sessionId ->
+            ( { model | dialog = Just (SessionBackupDialog sessionId) }, Cmd.none )
+
+        GotFileAccesses serverUrl sessionId result ->
+            handleGotFileAccesses model serverUrl sessionId result
 
         DownloadSessionBackup sessionId ->
             handleDownloadSessionBackup model sessionId
@@ -1009,7 +1018,8 @@ handleDownloadSessionBackup : Model -> String -> ( Model, Cmd Msg )
 handleDownloadSessionBackup model sessionId =
     case model.selectedServerUrl of
         Just serverUrl ->
-            ( model
+            -- The manager confirmed in the dialog
+            ( { model | dialog = Nothing }
             , Ports.downloadSessionBackup
                 (E.object
                     [ ( "serverUrl", E.string serverUrl )
@@ -1019,6 +1029,26 @@ handleDownloadSessionBackup model sessionId =
             )
 
         Nothing ->
+            ( model, Cmd.none )
+
+
+{-| Handle who downloaded the files of all players.
+-}
+handleGotFileAccesses : Model -> String -> String -> Result String (List FileAccess) -> ( Model, Cmd Msg )
+handleGotFileAccesses model serverUrl sessionId result =
+    case result of
+        Ok accesses ->
+            ( { model
+                | serverData =
+                    updateServerData serverUrl
+                        (\sd -> { sd | sessionFileAccesses = Dict.insert sessionId accesses sd.sessionFileAccesses })
+                        model.serverData
+              }
+            , Cmd.none
+            )
+
+        Err _ ->
+            -- Don't show error: older servers do not have this
             ( model, Cmd.none )
 
 

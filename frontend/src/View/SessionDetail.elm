@@ -9,6 +9,7 @@ import Api.OrdersStatus exposing (OrdersStatus)
 import Api.PlayerControl exposing (ControlStatus(..), PlayerControlStatus)
 import Api.Race exposing (Race)
 import Api.Session exposing (Session, SessionPlayer, isArchived, isStarted)
+import Api.FileAccess exposing (FileAccess)
 import Api.TurnFailure exposing (TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
 import Api.UserProfile exposing (UserProfile)
@@ -228,8 +229,8 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
                   if isManager && isStarted session then
                     button
                         [ class "btn btn--secondary"
-                        , onClick (SessionsMsg (Update.Sessions.DownloadSessionBackup session.id))
-                        , attribute "title" "Download session backup"
+                        , onClick (SessionsMsg (Update.Sessions.OpenSessionBackupDialog session.id))
+                        , attribute "title" "Download the files of all players, they will be informed"
                         ]
                         [ text (Icons.download ++ " Backup") ]
 
@@ -303,6 +304,14 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
 
                 Nothing ->
                     text ""
+
+            -- Who downloaded the files of all players (visible to everyone)
+            , case Dict.get session.id serverData.sessionFileAccesses |> Maybe.withDefault [] of
+                [] ->
+                    text ""
+
+                accesses ->
+                    viewFileAccesses accesses
 
             -- Row 1: Info (2/3) + Managers (1/3)
             , div [ class "session-detail__section-row" ]
@@ -579,6 +588,14 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
                 text ""
             ]
         ]
+
+
+{-| Tell all players who downloaded the files of everyone, the last one first.
+-}
+viewFileAccesses : List FileAccess -> Html Msg
+viewFileAccesses accesses =
+    div [ class "session-detail__section session-detail__file-accesses" ]
+        (List.map (\access -> div [] [ text (Api.FileAccess.describe access) ]) accesses)
 
 
 {-| Tell managers that the current turn could not be generated, and let them unblock it.

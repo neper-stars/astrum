@@ -9,6 +9,7 @@ and don't affect other servers' data.
 
 import Api.OrdersStatus exposing (OrdersStatus)
 import Api.Session exposing (Session, SessionState(..))
+import Api.FileAccess
 import Api.TurnFailure exposing (TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
 import Dict
@@ -38,6 +39,7 @@ suite =
         , ordersStatusTests
         , viewInvitedSessionTests
         , blockedTurnTests
+        , fileAccessTests
         ]
 
 
@@ -1055,4 +1057,65 @@ blockedTurnTests =
                     |> Json.Decode.decodeString Api.Decode.turnFailure
                     |> Result.map (\f -> ( Api.TurnFailure.blockingPlayers f, List.map .playerOrder f.attempts ))
                     |> Expect.equal (Ok ( [ 0 ], [ Nothing, Just 0 ] ))
+        ]
+
+
+{-| Tests for managers downloading the files of all players.
+-}
+fileAccessTests : Test
+fileAccessTests =
+    let
+        serverUrl =
+            "http://serverA"
+
+        send msg model =
+            Tuple.first (update (SessionsMsg msg) model)
+
+        access =
+            { nickname = "merry", year = 2400, allYears = False, date = "2026-12-24 10:00" }
+
+        start =
+            { modelWithTwoServers | selectedServerUrl = Just serverUrl }
+
+        accessesOf url model =
+            Dict.get "session1" (getServerData url model.serverData).sessionFileAccesses
+    in
+    describe "Files of all players"
+        [ test "the manager is warned first" <|
+            \_ ->
+                start
+                    |> send (Update.Sessions.OpenSessionBackupDialog "session1")
+                    |> .dialog
+                    |> Expect.equal (Just (SessionBackupDialog "session1"))
+        , test "the warning closes when the download starts" <|
+            \_ ->
+                start
+                    |> send (Update.Sessions.OpenSessionBackupDialog "session1")
+                    |> send (Update.Sessions.DownloadSessionBackup "session1")
+                    |> .dialog
+                    |> Expect.equal Nothing
+        , test "accesses are stored for their server only" <|
+            \_ ->
+                let
+                    model =
+                        send (Update.Sessions.GotFileAccesses serverUrl "session1" (Ok [ access ])) start
+                in
+                ( accessesOf serverUrl model, accessesOf "http://serverB" model )
+                    |> Expect.equal ( Just [ access ], Nothing )
+        , test "an older server is not an error" <|
+            \_ ->
+                send (Update.Sessions.GotFileAccesses serverUrl "session1" (Err "not found")) start
+                    |> .error
+                    |> Expect.equal start.error
+        , test "the answer of the backend is decoded and described" <|
+            \_ ->
+                """[{"nickname":"merry","year":2400,"allYears":false,"date":"2026-12-24 10:00"},{"nickname":"admin","year":2401,"allYears":true,"date":"d"}]"""
+                    |> Json.Decode.decodeString Api.Decode.fileAccessList
+                    |> Result.map (List.map Api.FileAccess.describe)
+                    |> Expect.equal
+                        (Ok
+                            [ "merry downloaded the files of all players for year 2400 (2026-12-24 10:00)"
+                            , "admin downloaded the files of all players, up to year 2401 (d)"
+                            ]
+                        )
         ]

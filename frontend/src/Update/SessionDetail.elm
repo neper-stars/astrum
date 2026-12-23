@@ -163,6 +163,14 @@ handleViewSessionDetail model sessionId =
                             else
                                 []
 
+                        -- Everyone can see who downloaded the files of all players
+                        fileAccessesCmds =
+                            if Api.Session.isStarted session || Api.Session.isArchived session then
+                                [ Ports.getFileAccesses (Encode.getFileAccesses serverUrl sessionId) ]
+
+                            else
+                                []
+
                         -- Fetch player control status and turn failure for managers on started sessions
                         playerControlCmds =
                             if Api.Session.isStarted session && canViewPlayerControl then
@@ -178,7 +186,7 @@ handleViewSessionDetail model sessionId =
                             else
                                 []
                     in
-                    baseCmds ++ turnCmds ++ playerControlCmds
+                    baseCmds ++ turnCmds ++ playerControlCmds ++ fileAccessesCmds
 
                 _ ->
                     []

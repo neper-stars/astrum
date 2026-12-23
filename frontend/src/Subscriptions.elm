@@ -145,6 +145,7 @@ subscriptions model =
         , Ports.switchToAIResult (decodeResultWithServerUrl (D.succeed ()) (\url result -> AdminMsg (Update.Admin.SwitchToAIResult url result)))
         , Ports.switchToHumanResult (decodeResultWithServerUrl (D.succeed ()) (\url result -> AdminMsg (Update.Admin.SwitchToHumanResult url result)))
         , Ports.playerControlReceived decodePlayerControlResult
+        , Ports.fileAccessesReceived decodeFileAccessesResult
         , Ports.turnFailureReceived decodeTurnFailureResult
         , Ports.turnUnblocked (decodeResultWithServerUrl (D.succeed ()) (\url result -> AdminMsg (Update.Admin.UnblockTurnResult url result)))
 
@@ -180,6 +181,7 @@ subscriptions model =
         , Ports.notificationPlayerRace (decodeNotification Update.Notifications.NotificationPlayerRace)
         , Ports.notificationSessionTurn decodeSessionTurnNotification
         , Ports.notificationOrderStatus (decodeNotification Update.Notifications.NotificationOrderStatus)
+        , Ports.notificationFileAccess (decodeNotification Update.Notifications.NotificationFileAccess)
         , Ports.notificationTurnFailure (decodeNotification Update.Notifications.NotificationTurnFailure)
         , Ports.notificationPendingRegistration decodePendingRegistrationNotification
 
@@ -900,6 +902,32 @@ decodeSessionPlayerRace value =
 
         Err err ->
             RacesMsg (Update.Races.GotSessionPlayerRace "" "" (Err (D.errorToString err)))
+
+
+{-| Decode who downloaded the files of all players.
+
+The JavaScript sends: { serverUrl: "...", sessionId: "...", ok: [...] } | { serverUrl: "...", sessionId: "...", error: "..." }
+
+-}
+decodeFileAccessesResult : D.Value -> Msg
+decodeFileAccessesResult value =
+    let
+        decoder =
+            D.map3 Update.Sessions.GotFileAccesses
+                (D.field "serverUrl" D.string)
+                (D.field "sessionId" D.string)
+                (D.oneOf
+                    [ D.field "ok" Decode.fileAccessList |> D.map Ok
+                    , D.field "error" D.string |> D.map Err
+                    ]
+                )
+    in
+    case D.decodeValue decoder value of
+        Ok msg ->
+            SessionsMsg msg
+
+        Err _ ->
+            NoOp
 
 
 {-| Decode turn failure received result, null when the turn is not blocked.

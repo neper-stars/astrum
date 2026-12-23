@@ -1,0 +1,3 @@
+kind: Added
+body: Managers are warned before they download the backup of a running game, which has the files of all players. All players are then informed with a desktop notification and in the game page (needs a Neper server newer than v0.13.0)
+time: 2026-12-24T01:00:00.000000000+01:00

@@ -94,6 +94,7 @@ import Api.Race exposing (Race)
 import Api.Rules exposing (Rules)
 import Api.Server exposing (Server)
 import Api.Session exposing (Session)
+import Api.FileAccess exposing (FileAccess)
 import Api.TurnFailure exposing (TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
 import Api.UserProfile exposing (UserProfile, UserProfileState(..))
@@ -227,6 +228,7 @@ type alias ServerData =
     , sessionPlayerRaces : Dict String Race -- sessionId -> current user's race for that session
     , sessionPlayerControl : Dict String (List PlayerControlStatus) -- sessionId -> player control list (manager only)
     , sessionTurnFailures : Dict String TurnFailure -- sessionId -> why the current turn is blocked (manager only)
+    , sessionFileAccesses : Dict String (List FileAccess) -- sessionId -> who downloaded the files of all players
     , lastViewedSession : Maybe String -- sessionId of last viewed session for this server
     , fetchingSessions : Bool -- whether we're currently fetching sessions
     , fetchStartTime : Maybe Int -- milliseconds since epoch when fetch started
@@ -255,6 +257,7 @@ emptyServerData =
     , sessionPlayerRaces = Dict.empty
     , sessionPlayerControl = Dict.empty
     , sessionTurnFailures = Dict.empty
+    , sessionFileAccesses = Dict.empty
     , fetchingSessions = False
     , fetchStartTime = Nothing
     , lastFetchResult = Nothing
@@ -365,6 +368,7 @@ type Dialog
     | MapViewerDialog MapViewerForm -- embedded Stars! browser
     | AddBotDialog AddBotForm -- add bot player to session
     | SwitchToAIDialog SwitchToAIForm -- switch player to AI control
+    | SessionBackupDialog String -- sessionId, warn the manager that players will be informed
     | UnblockTurnDialog UnblockTurnForm -- discard the orders blocking a turn
 
 
