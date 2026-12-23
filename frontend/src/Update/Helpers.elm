@@ -3,6 +3,7 @@ module Update.Helpers exposing
     , moveItem
     , removeSessionTurn
     , setConnectionState
+    , setTurnFailure
     , storeSessionTurn
     , updateConnectForm
     , updateCreateSessionForm
@@ -25,6 +26,7 @@ managing server data, and list manipulation.
 -}
 
 import Api.Rules exposing (Rules)
+import Api.TurnFailure exposing (TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
 import Dict
 import Model exposing (..)
@@ -275,6 +277,18 @@ updateRaceBuilderForm model updater =
 
         _ ->
             model
+
+
+{-| Store why the current turn of a session is blocked, Nothing when it is not.
+-}
+setTurnFailure : String -> String -> Maybe TurnFailure -> Model -> Model
+setTurnFailure serverUrl sessionId maybeFailure model =
+    { model
+        | serverData =
+            updateServerData serverUrl
+                (\sd -> { sd | sessionTurnFailures = Dict.update sessionId (\_ -> maybeFailure) sd.sessionTurnFailures })
+                model.serverData
+    }
 
 
 {-| Set error on the current dialog form.

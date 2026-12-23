@@ -64,6 +64,7 @@ port module Ports exposing
     , getSessionsIncludeArchived
     , getPlayerControl
     , getTurn
+    , getTurnFailure
     , getUserProfiles
     , gifSaved
       -- Events from Go
@@ -93,6 +94,7 @@ port module Ports exposing
     , notificationRuleset
     , notificationSession
     , notificationSessionTurn
+    , notificationTurnFailure
     , ntvdmChecked
     , openGameDir
     , openStarsBrowserWindow
@@ -153,6 +155,9 @@ port module Ports exposing
     , switchToAIResult
     , switchToHumanResult
     , playerControlReceived
+    , turnFailureReceived
+    , turnUnblocked
+    , unblockTurn
     , setAutoDownloadStars
     , setEnableBrowserStars
     , setPlayerReady
@@ -369,6 +374,16 @@ port switchPlayerToHuman : E.Value -> Cmd msg
 
 
 port getPlayerControl : E.Value -> Cmd msg
+
+
+
+-- Blocked turns
+
+
+port getTurnFailure : E.Value -> Cmd msg
+
+
+port unblockTurn : E.Value -> Cmd msg
 
 
 
@@ -662,6 +677,16 @@ port playerControlReceived : (D.Value -> msg) -> Sub msg
 
 
 
+-- Blocked turns results
+
+
+port turnFailureReceived : (D.Value -> msg) -> Sub msg
+
+
+port turnUnblocked : (D.Value -> msg) -> Sub msg
+
+
+
 -- Race Builder
 
 
@@ -826,6 +851,9 @@ port notificationSessionTurn : (D.Value -> msg) -> Sub msg
 
 
 port notificationOrderStatus : (D.Value -> msg) -> Sub msg
+
+
+port notificationTurnFailure : (D.Value -> msg) -> Sub msg
 
 
 port notificationPendingRegistration : (D.Value -> msg) -> Sub msg

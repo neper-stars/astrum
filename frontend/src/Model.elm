@@ -42,6 +42,7 @@ module Model exposing
     , SetupRaceForm
     , SwitchToAIForm
     , TurnFilesForm
+    , UnblockTurnForm
     , UsersListPane(..)
     , UsersListState
     , defaultRaceConfig
@@ -58,6 +59,7 @@ module Model exposing
     , emptySetupRaceForm
     , emptySwitchToAIForm
     , emptyTurnFilesForm
+    , emptyUnblockTurnForm
     , emptyUsersListState
     , defaultServerUrl
     , getConnectionState
@@ -92,6 +94,7 @@ import Api.Race exposing (Race)
 import Api.Rules exposing (Rules)
 import Api.Server exposing (Server)
 import Api.Session exposing (Session)
+import Api.TurnFailure exposing (TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
 import Api.UserProfile exposing (UserProfile, UserProfileState(..))
 import Dict exposing (Dict)
@@ -223,6 +226,7 @@ type alias ServerData =
     , sessionHasStarsExe : Dict String Bool -- sessionId -> whether stars.exe exists in game dir
     , sessionPlayerRaces : Dict String Race -- sessionId -> current user's race for that session
     , sessionPlayerControl : Dict String (List PlayerControlStatus) -- sessionId -> player control list (manager only)
+    , sessionTurnFailures : Dict String TurnFailure -- sessionId -> why the current turn is blocked (manager only)
     , lastViewedSession : Maybe String -- sessionId of last viewed session for this server
     , fetchingSessions : Bool -- whether we're currently fetching sessions
     , fetchStartTime : Maybe Int -- milliseconds since epoch when fetch started
@@ -250,6 +254,7 @@ emptyServerData =
     , sessionHasStarsExe = Dict.empty
     , sessionPlayerRaces = Dict.empty
     , sessionPlayerControl = Dict.empty
+    , sessionTurnFailures = Dict.empty
     , fetchingSessions = False
     , fetchStartTime = Nothing
     , lastFetchResult = Nothing
@@ -360,6 +365,7 @@ type Dialog
     | MapViewerDialog MapViewerForm -- embedded Stars! browser
     | AddBotDialog AddBotForm -- add bot player to session
     | SwitchToAIDialog SwitchToAIForm -- switch player to AI control
+    | UnblockTurnDialog UnblockTurnForm -- discard the orders blocking a turn
 
 
 {-| Which pane is active in the users list dialog.
@@ -628,6 +634,29 @@ emptySwitchToAIForm sessionId playerOrder nickname =
     , playerOrder = playerOrder
     , nickname = nickname
     , selectedAIType = Api.AIType.HE
+    , error = Nothing
+    , submitting = False
+    }
+
+
+{-| Form state for unblocking a turn that could not be generated.
+-}
+type alias UnblockTurnForm =
+    { sessionId : String
+    , failure : TurnFailure
+    , discardOrders : Set Int -- playerOrder (0-indexed) of the players who have to submit new orders
+    , error : Maybe String
+    , submitting : Bool
+    }
+
+
+{-| Unblock turn form where the blocking players are selected.
+-}
+emptyUnblockTurnForm : String -> TurnFailure -> UnblockTurnForm
+emptyUnblockTurnForm sessionId failure =
+    { sessionId = sessionId
+    , failure = failure
+    , discardOrders = Set.fromList (Api.TurnFailure.blockingPlayers failure)
     , error = Nothing
     , submitting = False
     }

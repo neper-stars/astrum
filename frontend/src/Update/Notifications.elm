@@ -16,7 +16,7 @@ import Ports
 import Process
 import Set
 import Task
-import Update.Helpers exposing (removeSessionTurn, setConnectionState)
+import Update.Helpers exposing (removeSessionTurn, setConnectionState, setTurnFailure)
 
 
 {-| Notifications-specific messages.
@@ -31,6 +31,7 @@ type Msg
     | NotificationRuleset String String String -- serverUrl, sessionId, action
     | NotificationPlayerRace String String String -- serverUrl, id, action
     | NotificationOrderStatus String String String -- serverUrl, sessionId, action
+    | NotificationTurnFailure String String String -- serverUrl, sessionId, action
     | NotificationPendingRegistration String String String (Maybe String) (Maybe String) -- serverUrl, id, action, userProfileId, nickname
     | HideToast
 
@@ -244,7 +245,7 @@ update msg model =
                 ( _, Just year ) ->
                     -- For created/updated/ready, fetch the turn files and refresh orders status
                     -- Old years' orders status remain valid in the cache
-                    ( model
+                    ( setTurnFailure serverUrl sessionId Nothing model
                     , Cmd.batch
                         [ Ports.getTurn (Encode.getTurn serverUrl sessionId year True)
                         , Ports.getSession (Encode.getSession serverUrl sessionId)
@@ -254,7 +255,7 @@ update msg model =
 
                 ( "ready", Nothing ) ->
                     -- Turn ready without year - fetch latest turn and refresh orders status
-                    ( model
+                    ( setTurnFailure serverUrl sessionId Nothing model
                     , Cmd.batch
                         [ Ports.getLatestTurn (Encode.getLatestTurn serverUrl sessionId)
                         , Ports.getSession (Encode.getSession serverUrl sessionId)
@@ -273,6 +274,18 @@ update msg model =
 
             else
                 ( model, Cmd.none )
+
+        NotificationTurnFailure serverUrl sessionId action ->
+            -- Only managers receive these
+            if action == "deleted" then
+                ( setTurnFailure serverUrl sessionId Nothing model
+                , Cmd.none
+                )
+
+            else
+                ( model
+                , Ports.getTurnFailure (Encode.getTurnFailure serverUrl sessionId)
+                )
 
         NotificationPendingRegistration serverUrl _ action maybeUserProfileId _ ->
             let

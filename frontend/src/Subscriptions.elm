@@ -145,6 +145,8 @@ subscriptions model =
         , Ports.switchToAIResult (decodeResultWithServerUrl (D.succeed ()) (\url result -> AdminMsg (Update.Admin.SwitchToAIResult url result)))
         , Ports.switchToHumanResult (decodeResultWithServerUrl (D.succeed ()) (\url result -> AdminMsg (Update.Admin.SwitchToHumanResult url result)))
         , Ports.playerControlReceived decodePlayerControlResult
+        , Ports.turnFailureReceived decodeTurnFailureResult
+        , Ports.turnUnblocked (decodeResultWithServerUrl (D.succeed ()) (\url result -> AdminMsg (Update.Admin.UnblockTurnResult url result)))
 
         -- Race Builder
         , Ports.raceBuilderValidation (decodeResult Decode.raceValidation (RaceBuilderMsg << Update.RaceBuilder.RaceBuilderValidationReceived))
@@ -178,6 +180,7 @@ subscriptions model =
         , Ports.notificationPlayerRace (decodeNotification Update.Notifications.NotificationPlayerRace)
         , Ports.notificationSessionTurn decodeSessionTurnNotification
         , Ports.notificationOrderStatus (decodeNotification Update.Notifications.NotificationOrderStatus)
+        , Ports.notificationTurnFailure (decodeNotification Update.Notifications.NotificationTurnFailure)
         , Ports.notificationPendingRegistration decodePendingRegistrationNotification
 
         -- Turn files
@@ -897,6 +900,32 @@ decodeSessionPlayerRace value =
 
         Err err ->
             RacesMsg (Update.Races.GotSessionPlayerRace "" "" (Err (D.errorToString err)))
+
+
+{-| Decode turn failure received result, null when the turn is not blocked.
+
+The JavaScript sends: { serverUrl: "...", sessionId: "...", ok: {...} | null } | { serverUrl: "...", sessionId: "...", error: "..." }
+
+-}
+decodeTurnFailureResult : D.Value -> Msg
+decodeTurnFailureResult value =
+    let
+        decoder =
+            D.map3 (\serverUrl sessionId result -> ( serverUrl, sessionId, result ))
+                (D.field "serverUrl" D.string)
+                (D.field "sessionId" D.string)
+                (D.oneOf
+                    [ D.field "ok" (D.nullable Decode.turnFailure) |> D.map Ok
+                    , D.field "error" D.string |> D.map Err
+                    ]
+                )
+    in
+    case D.decodeValue decoder value of
+        Ok ( serverUrl, sessionId, result ) ->
+            AdminMsg (Update.Admin.GotTurnFailure serverUrl sessionId result)
+
+        Err err ->
+            AdminMsg (Update.Admin.GotTurnFailure "" "" (Err (D.errorToString err)))
 
 
 {-| Decode player control status received result.

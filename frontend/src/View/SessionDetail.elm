@@ -9,6 +9,7 @@ import Api.OrdersStatus exposing (OrdersStatus)
 import Api.PlayerControl exposing (ControlStatus(..), PlayerControlStatus)
 import Api.Race exposing (Race)
 import Api.Session exposing (Session, SessionPlayer, isArchived, isStarted)
+import Api.TurnFailure exposing (TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
 import Api.UserProfile exposing (UserProfile)
 import Dict
@@ -284,8 +285,20 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
                 List.filter (\inv -> inv.sessionId == session.id) serverData.sentInvitations
           in
           div [ class "session-detail__content" ]
-            [ -- Row 1: Info (2/3) + Managers (1/3)
-              div [ class "session-detail__section-row" ]
+            [ -- Blocked turn (managers only, when started)
+              case Dict.get session.id serverData.sessionTurnFailures of
+                Just failure ->
+                    if (isManager || isGlobalManager) && isStarted session then
+                        viewTurnFailure session.id failure
+
+                    else
+                        text ""
+
+                Nothing ->
+                    text ""
+
+            -- Row 1: Info (2/3) + Managers (1/3)
+            , div [ class "session-detail__section-row" ]
                 [ div [ class "session-detail__section session-detail__section--two-thirds" ]
                     [ h3 [ class "session-detail__section-title" ] [ text "Info" ]
                     , div [ class "session-detail__info" ]
@@ -558,6 +571,21 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
               else
                 text ""
             ]
+        ]
+
+
+{-| Tell managers that the current turn could not be generated, and let them unblock it.
+-}
+viewTurnFailure : String -> TurnFailure -> Html Msg
+viewTurnFailure sessionId failure =
+    div [ class "session-detail__section session-detail__turn-failure" ]
+        [ span [ class "session-detail__turn-failure-summary" ] [ text failure.summary ]
+        , button
+            [ class "btn btn-primary btn-sm"
+            , onClick (AdminMsg (Update.Admin.OpenUnblockTurnDialog sessionId failure))
+            , title "See what happened, then discard the blocking orders or try again"
+            ]
+            [ text "Unblock..." ]
         ]
 
 

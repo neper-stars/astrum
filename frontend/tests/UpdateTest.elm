@@ -9,14 +9,20 @@ and don't affect other servers' data.
 
 import Api.OrdersStatus exposing (OrdersStatus)
 import Api.Session exposing (Session, SessionState(..))
+import Api.TurnFailure exposing (TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
 import Dict
+import Api.Decode
 import Expect
+import Json.Decode
 import Model exposing (..)
 import Msg exposing (Msg(..))
+import Set
 import Test exposing (..)
 import Time
 import Update exposing (update)
+import Update.Admin
+import Update.Notifications
 import Update.Sessions
 import Update.SessionDetail
 import Update.TurnFiles
@@ -31,6 +37,7 @@ suite =
         , turnFilesTests
         , ordersStatusTests
         , viewInvitedSessionTests
+        , blockedTurnTests
         ]
 
 
@@ -944,3 +951,108 @@ makeOrdersStatus sessionId year =
     , pendingYear = year
     , players = []
     }
+
+
+{-| Tests for managers unblocking a turn.
+-}
+blockedTurnTests : Test
+blockedTurnTests =
+    let
+        serverUrl =
+            "http://serverA"
+
+        failure : TurnFailure
+        failure =
+            { year = 2400
+            , summary = "Blocking: merry (player 1). Passing: gollum (player 2)."
+            , attempts =
+                [ attempt "all_orders" Nothing True
+                , attempt "no_orders" Nothing False
+                , attempt "one_player" (Just 0) True
+                , attempt "one_player" (Just 1) False
+                ]
+            }
+
+        attempt orders playerOrder blocking =
+            { orders = orders
+            , playerOrder = playerOrder
+            , nickname = ""
+            , blocking = blocking
+            , engineMessage = ""
+            , error = ""
+            , screenshot = ""
+            }
+
+        send msg model =
+            Tuple.first (update msg model)
+
+        blockedModel =
+            { modelWithTwoServers | selectedServerUrl = Just serverUrl }
+                |> send (AdminMsg (Update.Admin.GotTurnFailure serverUrl "session1" (Ok (Just failure))))
+
+        failureOf url model =
+            Dict.get "session1" (getServerData url model.serverData).sessionTurnFailures
+
+        discardOrders model =
+            case model.dialog of
+                Just (UnblockTurnDialog form) ->
+                    Just (Set.toList form.discardOrders)
+
+                _ ->
+                    Nothing
+
+        openDialog =
+            send (AdminMsg (Update.Admin.OpenUnblockTurnDialog "session1" failure))
+    in
+    describe "Blocked turns"
+        [ test "the failure is stored for its server only" <|
+            \_ ->
+                ( failureOf serverUrl blockedModel, failureOf "http://serverB" blockedModel )
+                    |> Expect.equal ( Just failure, Nothing )
+        , test "it is forgotten when the turn is ready" <|
+            \_ ->
+                blockedModel
+                    |> send (NotificationsMsg (Update.Notifications.NotificationSessionTurn serverUrl "session1" "ready" (Just 2401)))
+                    |> failureOf serverUrl
+                    |> Expect.equal Nothing
+        , test "it is forgotten when another manager unblocks the turn" <|
+            \_ ->
+                blockedModel
+                    |> send (NotificationsMsg (Update.Notifications.NotificationTurnFailure serverUrl "session1" "deleted"))
+                    |> failureOf serverUrl
+                    |> Expect.equal Nothing
+        , test "the blocking players are selected first" <|
+            \_ ->
+                openDialog blockedModel
+                    |> discardOrders
+                    |> Expect.equal (Just [ 0 ])
+        , test "players can be selected and unselected" <|
+            \_ ->
+                openDialog blockedModel
+                    |> send (AdminMsg (Update.Admin.ToggleDiscardOrders 0))
+                    |> send (AdminMsg (Update.Admin.ToggleDiscardOrders 1))
+                    |> discardOrders
+                    |> Expect.equal (Just [ 1 ])
+        , test "the dialog closes when the turn is unblocked" <|
+            \_ ->
+                let
+                    model =
+                        openDialog blockedModel
+                            |> send (AdminMsg Update.Admin.SubmitUnblockTurn)
+                            |> send (AdminMsg (Update.Admin.UnblockTurnResult serverUrl (Ok ())))
+                in
+                ( model.dialog, failureOf serverUrl model )
+                    |> Expect.equal ( Nothing, Nothing )
+        , test "the dialog stays open with the error of the server" <|
+            \_ ->
+                openDialog blockedModel
+                    |> send (AdminMsg (Update.Admin.UnblockTurnResult serverUrl (Err "this turn is not blocked")))
+                    |> discardOrders
+                    |> Expect.equal (Just [ 0 ])
+        , test "the report of the backend is decoded" <|
+            \_ ->
+                """{"year":2400,"summary":"s","attempts":[{"orders":"no_orders","nickname":"","blocking":false,"engineMessage":"","error":"","screenshot":""},{"orders":"one_player","playerOrder":0,"nickname":"merry","blocking":true,"engineMessage":"corrupt","error":"","screenshot":"UE5H"}]}"""
+                    |> Json.Decode.decodeString Api.Decode.turnFailure
+                    |> Result.map (\f -> ( Api.TurnFailure.blockingPlayers f, List.map .playerOrder f.attempts ))
+                    |> Expect.equal (Ok ( [ 0 ], [ Nothing, Just 0 ] ))
+        ]

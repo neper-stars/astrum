@@ -14,6 +14,8 @@ module Api.Encode exposing
     , generateMap
     , getLatestTurn
     , getOrdersStatus
+    , getTurnFailure
+    , unblockTurn
     , getRaceTemplate
     , getRules
     , getSession
@@ -215,6 +217,28 @@ getOrdersStatus serverUrl sessionId =
     E.object
         [ ( "serverUrl", E.string serverUrl )
         , ( "sessionId", E.string sessionId )
+        ]
+
+
+{-| Encode get turn failure request.
+-}
+getTurnFailure : String -> String -> E.Value
+getTurnFailure serverUrl sessionId =
+    E.object
+        [ ( "serverUrl", E.string serverUrl )
+        , ( "sessionId", E.string sessionId )
+        ]
+
+
+{-| Encode unblock turn request, with the players (0-indexed) who have to submit new orders.
+-}
+unblockTurn : String -> String -> Int -> List Int -> E.Value
+unblockTurn serverUrl sessionId year discardOrders =
+    E.object
+        [ ( "serverUrl", E.string serverUrl )
+        , ( "sessionId", E.string sessionId )
+        , ( "year", E.int year )
+        , ( "discardOrders", E.list E.int discardOrders )
         ]
 
 

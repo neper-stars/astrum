@@ -15,6 +15,7 @@ import View.Dialog.Auth exposing (viewConnectDialog, viewRegisterDialog)
 import View.Dialog.Bots exposing (viewAddBotDialog)
 import View.Dialog.MapViewer exposing (viewMapViewerDialog)
 import View.Dialog.SwitchToAI exposing (viewSwitchToAIDialog)
+import View.Dialog.UnblockTurn exposing (viewUnblockTurnDialog)
 import View.Dialog.RaceBuilder exposing (viewRaceBuilderDialog)
 import View.Dialog.Races exposing (viewRacesDialog, viewSetupRaceDialog)
 import View.Dialog.Rules exposing (viewRulesDialog)
@@ -112,5 +113,8 @@ viewDialog model =
 
                         SwitchToAIDialog form ->
                             viewSwitchToAIDialog form
+
+                        UnblockTurnDialog form ->
+                            viewUnblockTurnDialog form
                     ]
                 ]

@@ -1576,3 +1576,78 @@
   min-width: 350px;
   max-width: 400px;
 }
+
+// -----------------------------------------------------------------------------
+// Unblock Turn Dialog
+// -----------------------------------------------------------------------------
+.unblock-turn-dialog {
+  width: 640px;
+  max-width: 90vw;
+
+  &__summary {
+    margin-bottom: $spacing-sm;
+    font-weight: $font-weight-medium;
+  }
+
+  &__hint {
+    margin-bottom: $spacing-lg;
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
+
+  &__attempts {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__attempt {
+    padding: $spacing-md;
+    background-color: $bg-tertiary;
+    border-radius: $radius-sm;
+  }
+
+  &__attempt-header {
+    @include flex-between;
+  }
+
+  &__player {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    font-weight: $font-weight-medium;
+  }
+
+  &__result {
+    color: $color-success;
+    font-size: $font-size-sm;
+
+    &--blocking {
+      color: $color-danger;
+    }
+  }
+
+  &__message {
+    margin-top: $spacing-sm;
+    font-size: $font-size-sm;
+    white-space: pre-wrap;
+    user-select: text;
+  }
+
+  &__screenshot {
+    margin-top: $spacing-sm;
+    font-size: $font-size-sm;
+
+    summary {
+      color: $text-link;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      margin-top: $spacing-sm;
+      border-radius: $radius-sm;
+    }
+  }
+}

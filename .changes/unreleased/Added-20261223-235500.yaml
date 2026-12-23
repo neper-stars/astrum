@@ -1,0 +1,3 @@
+kind: Added
+body: When orders block the turn, session managers are notified, see which players are blocking with the messages and screenshots of Stars!, and can discard their orders or try again (needs a Neper server newer than v0.12.1)
+time: 2026-12-23T23:55:00.000000000+01:00

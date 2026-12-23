@@ -556,6 +556,37 @@ function initPorts(app) {
     }
 
     // =========================================================================
+    // Blocked turns (managers only)
+    // =========================================================================
+
+    if (app.ports.getTurnFailure) {
+        app.ports.getTurnFailure.subscribe(async (data) => {
+            try {
+                // null when the turn is not blocked
+                const result = await window.go.main.App.GetTurnFailure(data.serverUrl, data.sessionId);
+                app.ports.turnFailureReceived.send({
+                    serverUrl: data.serverUrl,
+                    sessionId: data.sessionId,
+                    ok: result || null
+                });
+            } catch (err) {
+                app.ports.turnFailureReceived.send({
+                    serverUrl: data.serverUrl,
+                    sessionId: data.sessionId,
+                    error: err.message || String(err)
+                });
+            }
+        });
+    }
+
+    if (app.ports.unblockTurn) {
+        app.ports.unblockTurn.subscribe(async (data) => {
+            callGoWithContext(app.ports.turnUnblocked, data.serverUrl,
+                window.go.main.App.UnblockTurn(data.serverUrl, data.sessionId, data.year, data.discardOrders));
+        });
+    }
+
+    // =========================================================================
     // Race Builder
     // =========================================================================
 
@@ -925,7 +956,8 @@ function initWailsEvents(app) {
         { event: "race", port: "notificationRace" },
         { event: "ruleset", port: "notificationRuleset" },
         { event: "session_player_race", port: "notificationPlayerRace" },
-        { event: "order_status", port: "notificationOrderStatus" }
+        { event: "order_status", port: "notificationOrderStatus" },
+        { event: "turn_failure", port: "notificationTurnFailure" }
     ];
 
     const actions = ["created", "updated", "deleted"];

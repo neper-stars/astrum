@@ -13,6 +13,7 @@ module Api.Decode exposing
     , serverList
     , session
     , sessionList
+    , turnFailure
     , turnFiles
     , userProfileList
     , wineCheckResult
@@ -38,6 +39,7 @@ import Api.Server exposing (Server)
 import Api.Session exposing (Session, SessionPlayer, SessionState)
 import Api.Session as Session
 import Api.StartingDistance as StartingDistance exposing (StartingDistance)
+import Api.TurnFailure exposing (TurnAttempt, TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
 import Api.UniverseSize as UniverseSize exposing (UniverseSize)
 import Api.UserProfile exposing (UserProfile, UserProfileState)
@@ -437,6 +439,36 @@ playerOrderStatus =
         |> required "nickname" D.string
         |> required "isBot" D.bool
         |> required "submitted" D.bool
+
+
+
+-- =============================================================================
+-- TURN FAILURE DECODERS
+-- =============================================================================
+
+
+{-| Decode the report of a turn that could not be generated.
+-}
+turnFailure : Decoder TurnFailure
+turnFailure =
+    D.succeed TurnFailure
+        |> required "year" D.int
+        |> required "summary" D.string
+        |> required "attempts" (D.list turnAttempt)
+
+
+{-| Decode what happened with some orders.
+-}
+turnAttempt : Decoder TurnAttempt
+turnAttempt =
+    D.succeed TurnAttempt
+        |> required "orders" D.string
+        |> optional "playerOrder" (D.maybe D.int) Nothing
+        |> required "nickname" D.string
+        |> required "blocking" D.bool
+        |> required "engineMessage" D.string
+        |> required "error" D.string
+        |> required "screenshot" D.string
 
 
 

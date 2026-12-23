@@ -163,7 +163,7 @@ handleViewSessionDetail model sessionId =
                             else
                                 []
 
-                        -- Fetch player control status for managers on started sessions
+                        -- Fetch player control status and turn failure for managers on started sessions
                         playerControlCmds =
                             if Api.Session.isStarted session && canViewPlayerControl then
                                 [ Ports.getPlayerControl
@@ -172,6 +172,7 @@ handleViewSessionDetail model sessionId =
                                         , ( "sessionId", E.string sessionId )
                                         ]
                                     )
+                                , Ports.getTurnFailure (Encode.getTurnFailure serverUrl sessionId)
                                 ]
 
                             else

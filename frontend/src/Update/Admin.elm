@@ -15,13 +15,16 @@ import Api.BotLevel exposing (BotLevel)
 import Api.BotRace exposing (BotRace)
 import Api.Encode as Encode
 import Api.PlayerControl exposing (PlayerControlStatus)
+import Api.TurnFailure exposing (TurnFailure)
 import Api.UserProfile exposing (UserProfile, UserProfileState(..))
 import Dict
 import Json.Encode as E
 import Model exposing (..)
 import Ports
 import Process
+import Set
 import Task
+import Update.Helpers exposing (setTurnFailure)
 
 
 {-| Admin messages.
@@ -86,6 +89,12 @@ type Msg
     | SwitchToHuman String Int -- sessionId, playerOrder
     | SwitchToHumanResult String (Result String ()) -- serverUrl, result
     | GotPlayerControl String String (Result String (List PlayerControlStatus)) -- serverUrl, sessionId, result
+      -- Blocked Turn Messages
+    | GotTurnFailure String String (Result String (Maybe TurnFailure)) -- serverUrl, sessionId, result
+    | OpenUnblockTurnDialog String TurnFailure -- sessionId, failure
+    | ToggleDiscardOrders Int -- playerOrder
+    | SubmitUnblockTurn
+    | UnblockTurnResult String (Result String ()) -- serverUrl, result
 
 
 {-| Update function for admin messages.
@@ -249,6 +258,24 @@ update msg model =
 
         GotPlayerControl serverUrl sessionId result ->
             handleGotPlayerControl model serverUrl sessionId result
+
+        -- Blocked Turn
+        GotTurnFailure serverUrl sessionId result ->
+            handleGotTurnFailure model serverUrl sessionId result
+
+        OpenUnblockTurnDialog sessionId failure ->
+            ( { model | dialog = Just (UnblockTurnDialog (emptyUnblockTurnForm sessionId failure)) }
+            , Cmd.none
+            )
+
+        ToggleDiscardOrders playerOrder ->
+            handleToggleDiscardOrders model playerOrder
+
+        SubmitUnblockTurn ->
+            handleSubmitUnblockTurn model
+
+        UnblockTurnResult serverUrl result ->
+            handleUnblockTurnResult model serverUrl result
 
 
 
@@ -1329,3 +1356,94 @@ handleGotPlayerControl model serverUrl sessionId result =
         Err _ ->
             -- Don't show error for player control - it's optional and may fail for non-managers
             ( model, Cmd.none )
+
+
+
+-- =============================================================================
+-- BLOCKED TURN
+-- =============================================================================
+
+
+{-| Handle got turn failure result.
+-}
+handleGotTurnFailure : Model -> String -> String -> Result String (Maybe TurnFailure) -> ( Model, Cmd Msg )
+handleGotTurnFailure model serverUrl sessionId result =
+    case result of
+        Ok maybeFailure ->
+            ( setTurnFailure serverUrl sessionId maybeFailure model, Cmd.none )
+
+        Err _ ->
+            -- Don't show error: the report is optional and nobody asked for it explicitly
+            ( model, Cmd.none )
+
+
+{-| Select or unselect a player whose orders must be discarded.
+-}
+handleToggleDiscardOrders : Model -> Int -> ( Model, Cmd Msg )
+handleToggleDiscardOrders model playerOrder =
+    case model.dialog of
+        Just (UnblockTurnDialog form) ->
+            let
+                discardOrders =
+                    if Set.member playerOrder form.discardOrders then
+                        Set.remove playerOrder form.discardOrders
+
+                    else
+                        Set.insert playerOrder form.discardOrders
+            in
+            ( { model | dialog = Just (UnblockTurnDialog { form | discardOrders = discardOrders }) }
+            , Cmd.none
+            )
+
+        _ ->
+            ( model, Cmd.none )
+
+
+{-| Submit unblock turn request.
+-}
+handleSubmitUnblockTurn : Model -> ( Model, Cmd Msg )
+handleSubmitUnblockTurn model =
+    case ( model.selectedServerUrl, model.dialog ) of
+        ( Just serverUrl, Just (UnblockTurnDialog form) ) ->
+            ( { model | dialog = Just (UnblockTurnDialog { form | submitting = True, error = Nothing }) }
+            , Ports.unblockTurn
+                (Encode.unblockTurn serverUrl form.sessionId form.failure.year (Set.toList form.discardOrders))
+            )
+
+        _ ->
+            ( model, Cmd.none )
+
+
+{-| Handle unblock turn result.
+-}
+handleUnblockTurnResult : Model -> String -> Result String () -> ( Model, Cmd Msg )
+handleUnblockTurnResult model serverUrl result =
+    case ( result, model.dialog ) of
+        ( Ok (), Just (UnblockTurnDialog form) ) ->
+            -- The server also notifies: this refreshes the orders status
+            let
+                unblocked =
+                    setTurnFailure serverUrl form.sessionId Nothing model
+
+                message =
+                    if Set.isEmpty form.discardOrders then
+                        "The server is trying again"
+
+                    else
+                        "Orders discarded, new ones can be submitted"
+            in
+            ( { unblocked | dialog = Nothing, toast = Just message }
+            , Process.sleep 3000
+                |> Task.perform (\_ -> HideToast)
+            )
+
+        ( Ok (), _ ) ->
+            ( model, Cmd.none )
+
+        ( Err err, Just (UnblockTurnDialog form) ) ->
+            ( { model | dialog = Just (UnblockTurnDialog { form | submitting = False, error = Just err }) }
+            , Cmd.none
+            )
+
+        ( Err err, _ ) ->
+            ( { model | error = Just err }, Cmd.none )
