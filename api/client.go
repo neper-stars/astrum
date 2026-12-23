@@ -159,6 +159,10 @@ func parseResponse(resp *http.Response, v interface{}) error {
 		// Try to parse error response
 		var apiErr APIError
 		if err := json.Unmarshal(body, &apiErr); err == nil && apiErr.Message != "" {
+			if apiErr.Code == 0 {
+				// Neper does not always repeat the status in the body
+				apiErr.Code = resp.StatusCode
+			}
 			return &apiErr
 		}
 		return fmt.Errorf("HTTP %d: %s", resp.StatusCode, string(body))

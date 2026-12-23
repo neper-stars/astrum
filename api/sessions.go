@@ -213,6 +213,22 @@ func (c *Client) GetOrdersStatus(ctx context.Context, sessionID string, year int
 	return status, nil
 }
 
+// GetTurnFailure retrieves the report of a turn that could not be generated (manager only)
+func (c *Client) GetTurnFailure(ctx context.Context, sessionID string, year int) (*TurnFailure, error) {
+	var failure TurnFailure
+	if err := c.get(ctx, SessionTurnFailurePath(sessionID, year), &failure); err != nil {
+		return nil, err
+	}
+	return &failure, nil
+}
+
+// UnblockTurn discards the orders of some players (0-indexed) after a turn failure, they can
+// then submit new ones. Without any player, the server tries again with the same orders (manager only)
+func (c *Client) UnblockTurn(ctx context.Context, sessionID string, year int, discardOrders []int) error {
+	req := &TurnUnblockRequest{DiscardOrders: discardOrders}
+	return c.post(ctx, SessionTurnUnblockPath(sessionID, year), req, nil)
+}
+
 // GetSessionFiles retrieves all session files (manager only, for backup)
 func (c *Client) GetSessionFiles(ctx context.Context, sessionID string) (*SessionFiles, error) {
 	var files SessionFiles

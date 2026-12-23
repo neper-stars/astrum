@@ -61,6 +61,29 @@ type PlayerOrderStatus struct {
 	Submitted   bool   `json:"submitted"`
 }
 
+// TurnFailure tells why a turn could not be generated (session managers only)
+type TurnFailure struct {
+	Year     int           `json:"year"`
+	Summary  string        `json:"summary"`
+	Attempts []TurnAttempt `json:"attempts"`
+}
+
+// TurnAttempt is what happened when the server generated the turn with some orders
+type TurnAttempt struct {
+	Orders        string `json:"orders"`       // "all_orders", "no_orders" or "one_player"
+	PlayerOrder   *int   `json:"player_order"` // 0-15, only with "one_player"
+	Nickname      string `json:"nickname"`
+	Result        string `json:"result"`         // "passing" or "blocking"
+	EngineMessage string `json:"engine_message"` // Text of the window Stars! was showing, if any
+	Error         string `json:"error"`          // Other reason of the failure
+	Screenshot    string `json:"screenshot"`     // Base64 encoded PNG file
+}
+
+// TurnUnblockRequest tells how to unblock a turn that could not be generated
+type TurnUnblockRequest struct {
+	DiscardOrders []int `json:"discard_orders"` // Players (0-15) who have to submit new orders
+}
+
 // ConnectionState represents the current connection state
 type ConnectionState struct {
 	Status      string    // "connected", "disconnected", "connecting", "error"
@@ -80,4 +103,5 @@ const (
 	NotificationTypeOrderStatus         = "order_status"
 	NotificationTypePendingRegistration = "pending_registration"
 	NotificationTypePlayerControl       = "player_control"
+	NotificationTypeTurnFailure         = "turn_failure"
 )

@@ -158,6 +158,11 @@ func SessionRulesPath(sessionID string) string {
 	return fmt.Sprintf("%s/%s/rules", SessionsBase, sessionID)
 }
 
+// SessionTurnFailurePath returns the path to turn failure for a session.
+func SessionTurnFailurePath(sessionID string, year int) string {
+	return fmt.Sprintf("%s/%s/turn/%d/failure", SessionsBase, sessionID, year)
+}
+
 // SessionTurnLatestPath returns the path to turn latest for a session.
 func SessionTurnLatestPath(sessionID string) string {
 	return fmt.Sprintf("%s/%s/turn/latest", SessionsBase, sessionID)
@@ -166,6 +171,11 @@ func SessionTurnLatestPath(sessionID string) string {
 // SessionTurnPath returns the path to turn for a session.
 func SessionTurnPath(sessionID string, year int) string {
 	return fmt.Sprintf("%s/%s/turn/%d", SessionsBase, sessionID, year)
+}
+
+// SessionTurnUnblockPath returns the path to turn unblock for a session.
+func SessionTurnUnblockPath(sessionID string, year int) string {
+	return fmt.Sprintf("%s/%s/turn/%d/unblock", SessionsBase, sessionID, year)
 }
 
 // =============================================================================
