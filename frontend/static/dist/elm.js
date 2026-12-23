@@ -30869,7 +30869,7 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 										[
 											$elm$html$Html$text($author$project$View$Icons$download + ' Backup')
 										])) : $elm$html$Html$text(''),
-									(isPlayer && $author$project$Api$Session$isStarted(session)) ? A2(
+									(isPlayer && ($author$project$Api$Session$isStarted(session) || $author$project$Api$Session$isArchived(session))) ? A2(
 									$elm$html$Html$button,
 									_List_fromArray(
 										[
@@ -30877,7 +30877,10 @@ var $author$project$View$SessionDetail$viewSessionDetail = F5(
 											$elm$html$Html$Events$onClick(
 											$author$project$Msg$SessionsMsg(
 												$author$project$Update$Sessions$DownloadHistoricBackup(session.d4))),
-											A2($elm$html$Html$Attributes$attribute, 'title', 'Download all historic game files')
+											A2(
+											$elm$html$Html$Attributes$attribute,
+											'title',
+											$author$project$Api$Session$isArchived(session) ? 'Download the historic game files of all players' : 'Download your own historic game files')
 										]),
 									_List_fromArray(
 										[

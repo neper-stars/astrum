@@ -235,12 +235,19 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
 
                   else
                     text ""
-                , -- Historic Backup button (players only, when started)
-                  if isPlayer && isStarted session then
+                , -- Historic Backup button (players only, when started or archived)
+                  -- The server only gives the player's own files until the session is archived
+                  if isPlayer && (isStarted session || isArchived session) then
                     button
                         [ class "btn btn--secondary"
                         , onClick (SessionsMsg (Update.Sessions.DownloadHistoricBackup session.id))
-                        , attribute "title" "Download all historic game files"
+                        , attribute "title"
+                            (if isArchived session then
+                                "Download the historic game files of all players"
+
+                             else
+                                "Download your own historic game files"
+                            )
                         ]
                         [ text (Icons.download ++ " Historic") ]
 

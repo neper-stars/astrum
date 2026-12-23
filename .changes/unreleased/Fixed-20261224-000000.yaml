@@ -1,0 +1,3 @@
+kind: Fixed
+body: The Historic backup stays available when a session is archived, it then has the files of all players (needs a Neper server newer than v0.13.0)
+time: 2026-12-24T00:00:00.000000000+01:00
