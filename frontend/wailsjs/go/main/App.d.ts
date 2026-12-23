@@ -82,6 +82,8 @@ export function GetConnectionState(arg1:string):Promise<main.ConnectionState>;
 
 export function GetCurrentAPIKey(arg1:string):Promise<string>;
 
+export function GetFileAccesses(arg1:string,arg2:string):Promise<Array<main.FileAccessInfo>>;
+
 export function GetInvitations(arg1:string):Promise<Array<main.InvitationInfo>>;
 
 export function GetLatestTurn(arg1:string,arg2:string):Promise<main.TurnFilesInfo>;

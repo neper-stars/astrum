@@ -162,6 +162,10 @@ export function GetCurrentAPIKey(arg1) {
   return window['go']['main']['App']['GetCurrentAPIKey'](arg1);
 }
 
+export function GetFileAccesses(arg1, arg2) {
+  return window['go']['main']['App']['GetFileAccesses'](arg1, arg2);
+}
+
 export function GetInvitations(arg1) {
   return window['go']['main']['App']['GetInvitations'](arg1);
 }

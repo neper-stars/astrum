@@ -222,6 +222,15 @@ func (c *Client) GetTurnFailure(ctx context.Context, sessionID string, year int)
 	return &failure, nil
 }
 
+// GetLatestTurnFailure retrieves the same report for the current turn (manager only)
+func (c *Client) GetLatestTurnFailure(ctx context.Context, sessionID string) (*TurnFailure, error) {
+	var failure TurnFailure
+	if err := c.get(ctx, SessionTurnLatestFailurePath(sessionID), &failure); err != nil {
+		return nil, err
+	}
+	return &failure, nil
+}
+
 // UnblockTurn discards the orders of some players (0-indexed) after a turn failure, they can
 // then submit new ones. Without any player, the server tries again with the same orders (manager only)
 func (c *Client) UnblockTurn(ctx context.Context, sessionID string, year int, discardOrders []int) error {
@@ -229,7 +238,18 @@ func (c *Client) UnblockTurn(ctx context.Context, sessionID string, year int, di
 	return c.post(ctx, SessionTurnUnblockPath(sessionID, year), req, nil)
 }
 
+// GetFileAccesses retrieves who downloaded the files of all players during the game, the last one first
+func (c *Client) GetFileAccesses(ctx context.Context, sessionID string) ([]FileAccess, error) {
+	var accesses []FileAccess
+	if err := c.get(ctx, SessionFileAccessesPath(sessionID), &accesses); err != nil {
+		return nil, err
+	}
+	return accesses, nil
+}
+
 // GetSessionFiles retrieves all session files (manager only, for backup)
+// The server informs all players each time, until the session is archived: only use it when the
+// manager was warned
 func (c *Client) GetSessionFiles(ctx context.Context, sessionID string) (*SessionFiles, error) {
 	var files SessionFiles
 	if err := c.get(ctx, SessionFilesPath(sessionID), &files); err != nil {

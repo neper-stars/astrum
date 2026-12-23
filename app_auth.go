@@ -207,6 +207,11 @@ func (a *App) setupNotificationCallbacks(notifMgr *notification.Manager, serverU
 			go a.showTurnBlockedNotification(serverURL, nID, n.Metadata)
 		}
 
+		// Show desktop notification when a manager downloads the files of all players
+		if nType == api.NotificationTypeFileAccess && nAction == async.ResourceChangeActionCreated {
+			go a.showFileAccessNotification(serverURL, nID, n.Metadata)
+		}
+
 		// Handle session updates - check if session started and we should begin monitoring
 		if nType == api.NotificationTypeSession && nAction == async.ResourceChangeActionUpdated {
 			go a.checkAndStartMonitoring(serverURL, nID)
@@ -289,6 +294,42 @@ func (a *App) showTurnBlockedNotification(serverURL, sessionID string, metadata 
 	if err := beeep.Notify(title, message, a.notificationIcon); err != nil {
 		logger.App.Warn().Err(err).Msg("Failed to show desktop notification")
 	}
+}
+
+// showFileAccessNotification shows a desktop notification when a manager downloads the files of all players
+func (a *App) showFileAccessNotification(serverURL, sessionID string, metadata interface{}) {
+	message := a.fileAccessMessage(serverURL, metadata)
+	if message == "" {
+		return
+	}
+	title := "Files accessed in " + a.sessionName(serverURL, sessionID)
+	if err := beeep.Notify(title, message, a.notificationIcon); err != nil {
+		logger.App.Warn().Err(err).Msg("Failed to show desktop notification")
+	}
+}
+
+// fileAccessMessage tells who downloaded the files of all players
+// It is empty for the manager who did it: they were warned and confirmed
+func (a *App) fileAccessMessage(serverURL string, metadata interface{}) string {
+	metaMap, ok := metadata.(map[string]interface{})
+	if !ok {
+		return ""
+	}
+	a.mu.RLock()
+	authMgr := a.authManagers[serverURL]
+	a.mu.RUnlock()
+	if authMgr != nil {
+		if userInfo := authMgr.GetUserInfo(); userInfo != nil && metaMap["user_profile_id"] == userInfo.User.ID {
+			return ""
+		}
+	}
+
+	nickname, _ := metaMap["nickname"].(string)
+	year, _ := metaMap["year"].(float64)
+	if allYears, _ := metaMap["all_years"].(bool); allYears {
+		return fmt.Sprintf("%s downloaded the files of all players, up to year %d", nickname, int(year))
+	}
+	return fmt.Sprintf("%s downloaded the files of all players for year %d", nickname, int(year))
 }
 
 // showRegistrationApprovedNotification shows a desktop notification when a registration is approved

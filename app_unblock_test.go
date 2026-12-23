@@ -24,6 +24,7 @@ type fakeNeper struct {
 	failure   string   // report of the turn failure, if any
 	unblock   string   // last unblock request
 	notPlayer bool     // the user has no turn files
+	accesses  int      // downloads of the files of all players: they are informed each time
 }
 
 func (f *fakeNeper) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -51,13 +52,17 @@ func (f *fakeNeper) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		_, _ = w.Write([]byte(`{"year":2400}`))
+	case "GET /api/v1/sessions/ring/file_accesses":
+		_, _ = w.Write([]byte(`[{"id":"2","user_profile_id":"adminID","nickname":"admin","year":2401,"all_years":true,"created_at":"2026-12-24T10:00:00.000Z"},
+			{"id":"1","user_profile_id":"merryID","nickname":"merry","year":2400,"created_at":"2026-12-23T10:00:00.000Z"}]`))
 	case "GET /api/v1/sessions/ring/files":
+		f.accesses++
 		_, _ = w.Write([]byte(`{"year":2400}`))
 	case "PUT /api/v1/sessions/ring/turn/2400":
 		f.uploads = append(f.uploads, string(body))
 		f.submitted = true
 		_, _ = w.Write([]byte(`{}`))
-	case "GET /api/v1/sessions/ring/turn/2400/failure":
+	case "GET /api/v1/sessions/ring/turn/2400/failure", "GET /api/v1/sessions/ring/turn/latest/failure":
 		if f.failure == "" {
 			notFound()
 			return
@@ -123,6 +128,10 @@ func TestTurnFailure(t *testing.T) {
 	info, err := a.GetTurnFailure(url, "ring")
 	require.NoError(t, err)
 	require.Nil(t, info, "the turn is not blocked")
+	neper.notPlayer = true
+	info, err = a.GetTurnFailure(url, "ring")
+	require.NoError(t, err)
+	require.Nil(t, info, "the turn is not blocked")
 
 	neper.failure = `{"year":2400,"summary":"Blocking: merry","attempts":[
 		{"orders":"no_orders","result":"passing"},
@@ -143,6 +152,28 @@ func TestTurnFailure(t *testing.T) {
 		}, info.Attempts[1])
 	}
 
+	assert.Zero(t, neper.accesses, "players must not be informed when a manager looks at a session")
+
 	require.NoError(t, a.UnblockTurn(url, "ring", 2400, []int{0}))
 	assert.JSONEq(t, `{"discard_orders":[0]}`, neper.unblock)
+}
+
+func TestFileAccesses(t *testing.T) {
+	a, url := newTestApp(t, &fakeNeper{})
+
+	infos, err := a.GetFileAccesses(url, "ring")
+	require.NoError(t, err)
+	require.Len(t, infos, 2)
+	assert.Equal(t, "admin", infos[0].Nickname)
+	assert.True(t, infos[0].AllYears)
+	assert.Equal(t, 2400, infos[1].Year)
+	assert.False(t, infos[1].AllYears)
+	assert.Regexp(t, `^2026-12-2\d \d\d:\d\d$`, infos[1].Date)
+
+	access := func(userID string, allYears bool) map[string]interface{} {
+		return map[string]interface{}{"user_profile_id": userID, "nickname": "merry", "year": float64(2400), "all_years": allYears}
+	}
+	assert.Equal(t, "merry downloaded the files of all players for year 2400", a.fileAccessMessage(url, access("merryID", false)))
+	assert.Equal(t, "merry downloaded the files of all players, up to year 2400", a.fileAccessMessage(url, access("merryID", true)))
+	assert.Empty(t, a.fileAccessMessage(url, access("gollumID", false)), "no message for the user who did it")
 }

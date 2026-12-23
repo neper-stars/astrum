@@ -228,6 +228,7 @@ func (a *App) GetLatestTurn(serverURL, sessionID string) (*TurnFilesInfo, error)
 }
 
 // DownloadSessionBackup downloads all session files and creates a backup zip (manager only)
+// The server informs all players: the manager must be warned before
 // The zip is saved to the game directory as <year>-backup.zip with files in backup/<year>/ subfolder
 func (a *App) DownloadSessionBackup(serverURL, sessionID string) error {
 	a.mu.RLock()
@@ -452,19 +453,15 @@ func (a *App) GetTurnFailure(serverURL, sessionID string) (*TurnFailureInfo, err
 	}
 	ctx := mgr.GetContext()
 
-	year := 0
-	if latestTurn, err := client.GetLatestTurn(ctx, sessionID); err == nil {
-		year = int(latestTurn.Year)
+	var failure *api.TurnFailure
+	latestTurn, err := client.GetLatestTurn(ctx, sessionID)
+	if err == nil {
+		failure, err = client.GetTurnFailure(ctx, sessionID, int(latestTurn.Year))
 	} else {
-		// Only players have turns, managers who do not play get the year from the session files
-		files, err := client.GetSessionFiles(ctx, sessionID)
-		if err != nil {
-			return nil, fmt.Errorf("failed to get the current year: %w", err)
-		}
-		year = int(files.Year)
+		// Only players have turns, managers who do not play do not know the year. Never use the
+		// session files here: all players would be informed.
+		failure, err = client.GetLatestTurnFailure(ctx, sessionID)
 	}
-
-	failure, err := client.GetTurnFailure(ctx, sessionID, year)
 	if err != nil {
 		var apiErr *api.APIError
 		if errors.As(err, &apiErr) && apiErr.Code == http.StatusNotFound {
@@ -490,6 +487,34 @@ func (a *App) GetTurnFailure(serverURL, sessionID string) (*TurnFailureInfo, err
 		}
 	}
 	return info, nil
+}
+
+// GetFileAccesses tells who downloaded the files of all players during the game, the last one first
+func (a *App) GetFileAccesses(serverURL, sessionID string) ([]FileAccessInfo, error) {
+	a.mu.RLock()
+	client, ok := a.clients[serverURL]
+	mgr, mgrOk := a.authManagers[serverURL]
+	a.mu.RUnlock()
+
+	if !ok || !mgrOk {
+		return nil, fmt.Errorf("not connected to server: %s", serverURL)
+	}
+
+	accesses, err := client.GetFileAccesses(mgr.GetContext(), sessionID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get file accesses: %w", err)
+	}
+
+	infos := make([]FileAccessInfo, len(accesses))
+	for i, access := range accesses {
+		infos[i] = FileAccessInfo{
+			Nickname: access.Nickname,
+			Year:     access.Year,
+			AllYears: access.AllYears,
+			Date:     access.CreatedAt.Local().Format("2006-01-02 15:04"),
+		}
+	}
+	return infos, nil
 }
 
 // UnblockTurn discards the orders of some players (0-indexed) so that they can submit new ones,

@@ -187,6 +187,24 @@ export namespace main {
 	        this.ctime = source["ctime"];
 	    }
 	}
+	export class FileAccessInfo {
+	    nickname: string;
+	    year: number;
+	    allYears: boolean;
+	    date: string;
+
+	    static createFrom(source: any = {}) {
+	        return new FileAccessInfo(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.nickname = source["nickname"];
+	        this.year = source["year"];
+	        this.allYears = source["allYears"];
+	        this.date = source["date"];
+	    }
+	}
 	export class GifSaveRequest {
 	    serverUrl: string;
 	    sessionId: string;

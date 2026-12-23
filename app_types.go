@@ -189,6 +189,14 @@ type PlayerOrderStatusInfo struct {
 	Submitted   bool   `json:"submitted"`
 }
 
+// FileAccessInfo is a download of the files of all players by a manager during the game
+type FileAccessInfo struct {
+	Nickname string `json:"nickname"`
+	Year     int    `json:"year"`
+	AllYears bool   `json:"allYears"` // The files of the previous years too
+	Date     string `json:"date"`     // Local time, ready to display
+}
+
 // TurnFailureInfo tells why the current turn could not be generated
 type TurnFailureInfo struct {
 	Year     int               `json:"year"`

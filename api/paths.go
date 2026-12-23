@@ -78,6 +78,11 @@ func SessionBackupPath(sessionID string) string {
 	return fmt.Sprintf("%s/%s/backup", SessionsBase, sessionID)
 }
 
+// SessionFileAccessesPath returns the path to file accesses for a session.
+func SessionFileAccessesPath(sessionID string) string {
+	return fmt.Sprintf("%s/%s/file_accesses", SessionsBase, sessionID)
+}
+
 // SessionFilesPath returns the path to files for a session.
 func SessionFilesPath(sessionID string) string {
 	return fmt.Sprintf("%s/%s/files", SessionsBase, sessionID)
@@ -161,6 +166,11 @@ func SessionRulesPath(sessionID string) string {
 // SessionTurnFailurePath returns the path to turn failure for a session.
 func SessionTurnFailurePath(sessionID string, year int) string {
 	return fmt.Sprintf("%s/%s/turn/%d/failure", SessionsBase, sessionID, year)
+}
+
+// SessionTurnLatestFailurePath returns the path to turn latest failure for a session.
+func SessionTurnLatestFailurePath(sessionID string) string {
+	return fmt.Sprintf("%s/%s/turn/latest/failure", SessionsBase, sessionID)
 }
 
 // SessionTurnLatestPath returns the path to turn latest for a session.

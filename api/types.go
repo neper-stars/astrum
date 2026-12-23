@@ -79,6 +79,15 @@ type TurnAttempt struct {
 	Screenshot    string `json:"screenshot"`     // Base64 encoded PNG file
 }
 
+// FileAccess is a download of the files of all players by a manager during the game
+type FileAccess struct {
+	UserProfileID string    `json:"user_profile_id"`
+	Nickname      string    `json:"nickname"`
+	Year          int       `json:"year"`
+	AllYears      bool      `json:"all_years"` // The files of the previous years too
+	CreatedAt     time.Time `json:"created_at"`
+}
+
 // TurnUnblockRequest tells how to unblock a turn that could not be generated
 type TurnUnblockRequest struct {
 	DiscardOrders []int `json:"discard_orders"` // Players (0-15) who have to submit new orders
@@ -104,4 +113,5 @@ const (
 	NotificationTypePendingRegistration = "pending_registration"
 	NotificationTypePlayerControl       = "player_control"
 	NotificationTypeTurnFailure         = "turn_failure"
+	NotificationTypeFileAccess          = "file_access"
 )
