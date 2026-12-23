@@ -2,10 +2,10 @@ apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
   - git:
-      commitTitle: Release v0.12.1
-      sha: d277e76b43b19f6260736ade9d960ecb0e73dd08
+      commitTitle: Release v0.13.0
+      sha: d150d4695aa1dc46c7a404746f1e180fdf0e679e
       tags:
-      - v0.12.1
+      - v0.13.0
     path: .
   path: dependencies/neper
 kind: LockConfig
