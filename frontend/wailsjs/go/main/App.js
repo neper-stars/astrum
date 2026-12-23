@@ -222,6 +222,10 @@ export function GetTurn(arg1, arg2, arg3, arg4) {
   return window['go']['main']['App']['GetTurn'](arg1, arg2, arg3, arg4);
 }
 
+export function GetTurnFailure(arg1, arg2) {
+  return window['go']['main']['App']['GetTurnFailure'](arg1, arg2);
+}
+
 export function GetUserProfiles(arg1) {
   return window['go']['main']['App']['GetUserProfiles'](arg1);
 }
@@ -364,6 +368,10 @@ export function SwitchPlayerToAI(arg1, arg2, arg3, arg4) {
 
 export function SwitchPlayerToHuman(arg1, arg2, arg3) {
   return window['go']['main']['App']['SwitchPlayerToHuman'](arg1, arg2, arg3);
+}
+
+export function UnblockTurn(arg1, arg2, arg3, arg4) {
+  return window['go']['main']['App']['UnblockTurn'](arg1, arg2, arg3, arg4);
 }
 
 export function UpdateServer(arg1, arg2, arg3) {

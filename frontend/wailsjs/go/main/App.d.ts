@@ -112,6 +112,8 @@ export function GetSessionsIncludeArchived(arg1:string):Promise<Array<main.Sessi
 
 export function GetTurn(arg1:string,arg2:string,arg3:number,arg4:boolean):Promise<main.TurnFilesInfo>;
 
+export function GetTurnFailure(arg1:string,arg2:string):Promise<main.TurnFailureInfo>;
+
 export function GetUserProfiles(arg1:string):Promise<Array<main.UserProfileInfo>>;
 
 export function HasDefaultServer():Promise<boolean>;
@@ -183,6 +185,8 @@ export function StartGame(arg1:string,arg2:string):Promise<void>;
 export function SwitchPlayerToAI(arg1:string,arg2:string,arg3:number,arg4:string):Promise<void>;
 
 export function SwitchPlayerToHuman(arg1:string,arg2:string,arg3:number):Promise<void>;
+
+export function UnblockTurn(arg1:string,arg2:string,arg3:number,arg4:Array<number>):Promise<void>;
 
 export function UpdateServer(arg1:string,arg2:string,arg3:string):Promise<void>;
 

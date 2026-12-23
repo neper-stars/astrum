@@ -3,12 +3,15 @@ package main
 import (
 	"archive/zip"
 	"encoding/base64"
+	"errors"
 	"fmt"
+	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
 	goruntime "runtime"
 
+	"github.com/neper-stars/astrum/api"
 	"github.com/neper-stars/astrum/lib/logger"
 	"github.com/neper-stars/neper/lib/wine"
 )
@@ -434,6 +437,85 @@ func (a *App) GetOrdersStatus(serverURL, sessionID string) (*OrdersStatusInfo, e
 		PendingYear: currentYear,
 		Players:     players,
 	}, nil
+}
+
+// GetTurnFailure tells why the current turn could not be generated (manager only)
+// It returns nil when the turn is not blocked
+func (a *App) GetTurnFailure(serverURL, sessionID string) (*TurnFailureInfo, error) {
+	a.mu.RLock()
+	client, ok := a.clients[serverURL]
+	mgr, mgrOk := a.authManagers[serverURL]
+	a.mu.RUnlock()
+
+	if !ok || !mgrOk {
+		return nil, fmt.Errorf("not connected to server: %s", serverURL)
+	}
+	ctx := mgr.GetContext()
+
+	year := 0
+	if latestTurn, err := client.GetLatestTurn(ctx, sessionID); err == nil {
+		year = int(latestTurn.Year)
+	} else {
+		// Only players have turns, managers who do not play get the year from the session files
+		files, err := client.GetSessionFiles(ctx, sessionID)
+		if err != nil {
+			return nil, fmt.Errorf("failed to get the current year: %w", err)
+		}
+		year = int(files.Year)
+	}
+
+	failure, err := client.GetTurnFailure(ctx, sessionID, year)
+	if err != nil {
+		var apiErr *api.APIError
+		if errors.As(err, &apiErr) && apiErr.Code == http.StatusNotFound {
+			return nil, nil // the turn is not blocked, or the server is too old to tell
+		}
+		return nil, fmt.Errorf("failed to get turn failure: %w", err)
+	}
+
+	info := &TurnFailureInfo{
+		Year:     failure.Year,
+		Summary:  failure.Summary,
+		Attempts: make([]TurnAttemptInfo, len(failure.Attempts)),
+	}
+	for i, attempt := range failure.Attempts {
+		info.Attempts[i] = TurnAttemptInfo{
+			Orders:        attempt.Orders,
+			PlayerOrder:   attempt.PlayerOrder,
+			Nickname:      attempt.Nickname,
+			Blocking:      attempt.Result == "blocking",
+			EngineMessage: attempt.EngineMessage,
+			Error:         attempt.Error,
+			Screenshot:    attempt.Screenshot,
+		}
+	}
+	return info, nil
+}
+
+// UnblockTurn discards the orders of some players (0-indexed) so that they can submit new ones,
+// or asks the server to try again with the same orders if there is no player (manager only)
+func (a *App) UnblockTurn(serverURL, sessionID string, year int, discardOrders []int) error {
+	a.mu.RLock()
+	client, ok := a.clients[serverURL]
+	mgr, mgrOk := a.authManagers[serverURL]
+	a.mu.RUnlock()
+
+	if !ok || !mgrOk {
+		return fmt.Errorf("not connected to server: %s", serverURL)
+	}
+
+	if err := client.UnblockTurn(mgr.GetContext(), sessionID, year, discardOrders); err != nil {
+		return fmt.Errorf("failed to unblock turn: %w", err)
+	}
+
+	logger.App.Info().
+		Str("serverUrl", serverURL).
+		Str("sessionId", sessionID).
+		Int("year", year).
+		Ints("discardOrders", discardOrders).
+		Msg("Unblocked turn")
+
+	return nil
 }
 
 // OpenGameDir opens the game directory for a session in the system file explorer

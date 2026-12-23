@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
 	"github.com/neper-stars/astrum/api"
@@ -113,4 +114,35 @@ func TestSubmitAgainAfterDiscardedOrders(t *testing.T) {
 	require.NoError(t, submit("good"))
 	require.Len(t, neper.uploads, 2)
 	require.ErrorContains(t, submit("changed"), "order conflict", "the new file is protected too")
+}
+
+func TestTurnFailure(t *testing.T) {
+	neper := &fakeNeper{}
+	a, url := newTestApp(t, neper)
+
+	info, err := a.GetTurnFailure(url, "ring")
+	require.NoError(t, err)
+	require.Nil(t, info, "the turn is not blocked")
+
+	neper.failure = `{"year":2400,"summary":"Blocking: merry","attempts":[
+		{"orders":"no_orders","result":"passing"},
+		{"orders":"one_player","player_order":0,"nickname":"merry","result":"blocking","engine_message":"corrupt","screenshot":"UE5H"}]}`
+	for _, neper.notPlayer = range []bool{false, true} {
+		info, err = a.GetTurnFailure(url, "ring")
+		require.NoError(t, err)
+		require.NotNil(t, info)
+		assert.Equal(t, 2400, info.Year)
+		assert.Equal(t, "Blocking: merry", info.Summary)
+		require.Len(t, info.Attempts, 2)
+		assert.False(t, info.Attempts[0].Blocking)
+		assert.Nil(t, info.Attempts[0].PlayerOrder)
+		merry := 0
+		assert.Equal(t, TurnAttemptInfo{
+			Orders: "one_player", PlayerOrder: &merry, Nickname: "merry", Blocking: true,
+			EngineMessage: "corrupt", Screenshot: "UE5H",
+		}, info.Attempts[1])
+	}
+
+	require.NoError(t, a.UnblockTurn(url, "ring", 2400, []int{0}))
+	assert.JSONEq(t, `{"discard_orders":[0]}`, neper.unblock)
 }

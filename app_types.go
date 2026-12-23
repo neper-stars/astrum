@@ -189,6 +189,24 @@ type PlayerOrderStatusInfo struct {
 	Submitted   bool   `json:"submitted"`
 }
 
+// TurnFailureInfo tells why the current turn could not be generated
+type TurnFailureInfo struct {
+	Year     int               `json:"year"`
+	Summary  string            `json:"summary"`
+	Attempts []TurnAttemptInfo `json:"attempts"`
+}
+
+// TurnAttemptInfo is what happened when the server generated the turn with some orders
+type TurnAttemptInfo struct {
+	Orders        string `json:"orders"`                // "all_orders", "no_orders" or "one_player"
+	PlayerOrder   *int   `json:"playerOrder,omitempty"` // 0-indexed, only with "one_player"
+	Nickname      string `json:"nickname"`
+	Blocking      bool   `json:"blocking"`
+	EngineMessage string `json:"engineMessage"` // Text of the window Stars! was showing, if any
+	Error         string `json:"error"`         // Other reason of the failure
+	Screenshot    string `json:"screenshot"`    // Base64 encoded PNG file
+}
+
 // PlayerControlStatusInfo is the JSON-friendly representation of player control status
 type PlayerControlStatusInfo struct {
 	PlayerOrder   int     `json:"playerOrder"`

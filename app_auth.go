@@ -202,6 +202,11 @@ func (a *App) setupNotificationCallbacks(notifMgr *notification.Manager, serverU
 				Msg("Notification received")
 		}
 
+		// Show desktop notification to managers when a turn cannot be generated
+		if nType == api.NotificationTypeTurnFailure && nAction == async.ResourceChangeActionCreated {
+			go a.showTurnBlockedNotification(serverURL, nID, n.Metadata)
+		}
+
 		// Handle session updates - check if session started and we should begin monitoring
 		if nType == api.NotificationTypeSession && nAction == async.ResourceChangeActionUpdated {
 			go a.checkAndStartMonitoring(serverURL, nID)
@@ -240,19 +245,7 @@ func (a *App) showTurnReadyNotification(serverURL, sessionID string, metadata in
 		}
 	}
 
-	// Get session name from the server
-	sessionName := sessionID // fallback to ID
-	a.mu.RLock()
-	client, ok := a.clients[serverURL]
-	mgr, mgrOk := a.authManagers[serverURL]
-	a.mu.RUnlock()
-
-	if ok && mgrOk {
-		ctx := mgr.GetContext()
-		if session, err := client.GetSession(ctx, sessionID); err == nil {
-			sessionName = session.Name
-		}
-	}
+	sessionName := a.sessionName(serverURL, sessionID)
 
 	// Build notification message
 	title := "Turn Ready"
@@ -267,6 +260,34 @@ func (a *App) showTurnReadyNotification(serverURL, sessionID string, metadata in
 			Str("sessionName", sessionName).
 			Int("year", year).
 			Msg("Desktop notification shown for new turn")
+	}
+}
+
+// sessionName gets the name of a session from the server, or its ID if this fails
+func (a *App) sessionName(serverURL, sessionID string) string {
+	a.mu.RLock()
+	client, ok := a.clients[serverURL]
+	mgr, mgrOk := a.authManagers[serverURL]
+	a.mu.RUnlock()
+
+	if ok && mgrOk {
+		if session, err := client.GetSession(mgr.GetContext(), sessionID); err == nil {
+			return session.Name
+		}
+	}
+	return sessionID
+}
+
+// showTurnBlockedNotification shows a desktop notification when a turn cannot be generated
+// The server only tells session managers
+func (a *App) showTurnBlockedNotification(serverURL, sessionID string, metadata interface{}) {
+	message := ""
+	if metaMap, ok := metadata.(map[string]interface{}); ok {
+		message, _ = metaMap["summary"].(string)
+	}
+	title := "Turn blocked in " + a.sessionName(serverURL, sessionID)
+	if err := beeep.Notify(title, message, a.notificationIcon); err != nil {
+		logger.App.Warn().Err(err).Msg("Failed to show desktop notification")
 	}
 }
 
