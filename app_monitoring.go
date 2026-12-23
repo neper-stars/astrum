@@ -182,9 +182,9 @@ func (a *App) rescanAndUploadPendingOrders(serverURL, sessionID, gameDir string,
 	// Get year from order file
 	orderYear := validator.Year()
 
-	// Check if we already have a hash stored for this year (to know if upload is needed)
+	// Remember the hash stored for this year (to know if something was uploaded)
 	orderKey := fmt.Sprintf("order:%d", orderYear)
-	hadHashBefore := a.fileHashTracker.GetHash(serverURL, sessionID, orderKey) != ""
+	hashBefore := a.fileHashTracker.GetHash(serverURL, sessionID, orderKey)
 
 	// Use submit handler which handles hash checking, conflict detection, and uploading
 	submitHandler := a.createSubmitHandler(serverURL)
@@ -198,8 +198,8 @@ func (a *App) rescanAndUploadPendingOrders(serverURL, sessionID, gameDir string,
 		return
 	}
 
-	// Only emit event if we actually uploaded (didn't have hash before, have it now)
-	if hadHashBefore {
+	// Only emit event if we actually uploaded (the stored hash is a new one)
+	if a.fileHashTracker.GetHash(serverURL, sessionID, orderKey) == hashBefore {
 		logger.Monitor.Debug().
 			Str("sessionID", sessionID).
 			Int("year", orderYear).
@@ -300,6 +300,42 @@ func (a *App) checkAndStartMonitoring(serverURL, sessionID string) {
 	}
 }
 
+// ordersDiscarded returns true if the server has no orders from the current user for this year.
+// Session managers can discard orders we already uploaded when they block the turn.
+func (a *App) ordersDiscarded(serverURL, sessionID string, year int) (bool, error) {
+	a.mu.RLock()
+	client, ok := a.clients[serverURL]
+	authMgr, authOk := a.authManagers[serverURL]
+	a.mu.RUnlock()
+
+	if !ok || !authOk {
+		return false, fmt.Errorf("not connected to server: %s", serverURL)
+	}
+	userInfo := authMgr.GetUserInfo()
+	if userInfo == nil {
+		return false, fmt.Errorf("no user info available")
+	}
+	session, err := client.GetSession(authMgr.GetContext(), sessionID)
+	if err != nil {
+		return false, err
+	}
+	statuses, err := client.GetOrdersStatus(authMgr.GetContext(), sessionID, year)
+	if err != nil {
+		return false, err
+	}
+	for _, player := range session.Players {
+		if player.UserProfileID != userInfo.User.ID {
+			continue
+		}
+		for _, status := range statuses {
+			if int64(status.PlayerOrder) == player.PlayerOrder {
+				return !status.Submitted, nil
+			}
+		}
+	}
+	return false, fmt.Errorf("current user is not a player in this session")
+}
+
 // createSubmitHandler creates a handler function that submits orders to the server
 func (a *App) createSubmitHandler(serverURL string) monitor.SubmitHandler {
 	return func(srvURL, sessionID string, year int, data []byte) error {
@@ -318,26 +354,38 @@ func (a *App) createSubmitHandler(serverURL string) monitor.SubmitHandler {
 				return nil
 			}
 
-			// Hash differs for same year - this is a conflict
-			// Stars! shouldn't allow modifying submitted orders
-			logger.Monitor.Error().
+			// Hash differs for same year: this is expected when a manager discarded
+			// our orders because they were blocking the turn
+			discarded, err := a.ordersDiscarded(srvURL, sessionID, year)
+			if err != nil {
+				return fmt.Errorf("failed to check if the server still has our orders: %w", err)
+			}
+			if !discarded {
+				// The server still has the other file - this is a conflict
+				// Stars! shouldn't allow modifying submitted orders
+				logger.Monitor.Error().
+					Str("sessionID", sessionID).
+					Int("year", year).
+					Str("storedHash", storedHash[:16]+"...").
+					Str("currentHash", currentHash[:16]+"...").
+					Msg("Order file was modified after upload - this indicates a problem")
+
+				// Emit conflict event to frontend
+				a.mu.RLock()
+				shuttingDown := a.shuttingDown
+				a.mu.RUnlock()
+				if !shuttingDown {
+					runtime.EventsEmit(a.ctx, "order:conflict", srvURL, sessionID, year)
+				}
+				return fmt.Errorf("order conflict: file modified after upload for year %d", year)
+			}
+			logger.Monitor.Info().
 				Str("sessionID", sessionID).
 				Int("year", year).
-				Str("storedHash", storedHash[:16]+"...").
-				Str("currentHash", currentHash[:16]+"...").
-				Msg("Order file was modified after upload - this indicates a problem")
-
-			// Emit conflict event to frontend
-			a.mu.RLock()
-			shuttingDown := a.shuttingDown
-			a.mu.RUnlock()
-			if !shuttingDown {
-				runtime.EventsEmit(a.ctx, "order:conflict", srvURL, sessionID, year)
-			}
-			return fmt.Errorf("order conflict: file modified after upload for year %d", year)
+				Msg("Our orders were discarded by a manager, uploading the new ones")
 		}
 
-		// No stored hash for this year - this is a new order, proceed with upload
+		// The server has no orders from us for this year, proceed with upload
 		a.mu.RLock()
 		client, ok := a.clients[srvURL]
 		authMgr, authOk := a.authManagers[srvURL]

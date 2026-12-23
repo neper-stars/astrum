@@ -1,0 +1,3 @@
+kind: Fixed
+body: New orders are uploaded instead of being reported as a conflict when a manager discarded the previous ones
+time: 2026-12-23T23:56:00.000000000+01:00
