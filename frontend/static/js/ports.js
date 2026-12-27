@@ -719,6 +719,14 @@ function initPorts(app) {
         });
     }
 
+    if (app.ports.openPlay) {
+        app.ports.openPlay.subscribe(async (data) => {
+            callGo(app.ports.playOpened,
+                window.go.main.App.PlayURL(data.serverUrl, data.sessionId)
+                    .then((url) => ({ serverUrl: data.serverUrl, url: url })));
+        });
+    }
+
     if (app.ports.launchStars) {
         app.ports.launchStars.subscribe(async (data) => {
             callGo(app.ports.launchStarsResult,
@@ -1048,6 +1056,28 @@ function initGlobalEvents(app) {
         const dialog = iframe.closest('.stars-browser-dialog');
         return dialog !== null;
     }
+
+    // The page of the server that plays the turns asks for a token before each call to its API.
+    // Only that frame gets it, and only while it shows this server.
+    window.addEventListener('message', async (event) => {
+        const frame = document.getElementById('stars-browser-iframe');
+        if (!frame || event.source !== frame.contentWindow || event.data?.type !== 'stars-modernclient:token') {
+            return;
+        }
+        const serverUrl = frame.dataset.serverUrl;
+        const origin = new URL(serverUrl).origin;
+        if (event.origin !== origin) {
+            return;
+        }
+        const answer = { type: event.data.type, id: event.data.id };
+        try {
+            answer.token = await window.go.main.App.PlayToken(serverUrl);
+        } catch (err) {
+            answer.error = err.message || String(err);
+        }
+        // The browser does not deliver it if the frame went to another site meanwhile
+        event.source.postMessage(answer, origin);
+    });
 
     // Escape key handler
     document.addEventListener('keydown', (event) => {

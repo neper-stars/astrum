@@ -136,6 +136,10 @@ export function LogDebug(arg1:string):Promise<void>;
 
 export function OpenGameDir(arg1:string,arg2:string):Promise<void>;
 
+export function PlayToken(arg1:string):Promise<string>;
+
+export function PlayURL(arg1:string,arg2:string):Promise<string>;
+
 export function PromoteMember(arg1:string,arg2:string,arg3:string):Promise<void>;
 
 export function QuitSession(arg1:string,arg2:string):Promise<void>;

@@ -1470,10 +1470,10 @@
 // =============================================================================
 
 .stars-browser-dialog {
-  // Fullscreen-like dialog for the embedded browser
-  width: 95vw;
+  // Fullscreen-like dialog for the embedded browser, as large as .dialog allows
+  width: 90vw;
   height: 90vh;
-  max-width: 95vw;
+  max-width: 90vw;
   max-height: 90vh;
   display: flex;
   flex-direction: column;

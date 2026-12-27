@@ -25,6 +25,8 @@ type fakeNeper struct {
 	unblock   string   // last unblock request
 	notPlayer bool     // the user has no turn files
 	accesses  int      // downloads of the files of all players: they are informed each time
+
+	gameClient bool // the server has /play/
 }
 
 func (f *fakeNeper) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -36,6 +38,8 @@ func (f *fakeNeper) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	switch r.Method + " " + r.URL.Path {
 	case "POST /api/v1/auth/authenticate":
 		_, _ = w.Write([]byte(`"a token of more than twenty characters"`))
+	case "GET /play/":
+		f.servePlay(w)
 	case "GET /api/v1/auth/userinfo":
 		_, _ = w.Write([]byte(`{"user":{"id":"gollumID","nickname":"gollum"}}`))
 	case "GET /api/v1/sessions/ring":

@@ -24,6 +24,7 @@ module Model exposing
     , NtvdmCheckResult
     , PRTInfo
     , PendingActionState(..)
+    , PlayPage
     , RaceBuilderForm
     , RaceBuilderMode(..)
     , RaceBuilderOrigin(..)
@@ -370,6 +371,15 @@ type Dialog
     | SwitchToAIDialog SwitchToAIForm -- switch player to AI control
     | SessionBackupDialog String -- sessionId, warn the manager that players will be informed
     | UnblockTurnDialog UnblockTurnForm -- discard the orders blocking a turn
+    | PlayDialog PlayPage -- the game client of the server
+
+
+{-| The page of a server that plays the turns of a session.
+-}
+type alias PlayPage =
+    { serverUrl : String
+    , url : String
+    }
 
 
 {-| Which pane is active in the users list dialog.

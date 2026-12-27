@@ -514,7 +514,17 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
                                     |> Maybe.withDefault False
                           in
                           div [ class "session-detail__section-actions" ]
-                            [ -- Launch Stars! button: disabled when browser mode is enabled
+                            [ -- Play with the game client of the server
+                              if Dict.member session.id serverData.sessionPlayerRaces then
+                                button
+                                    [ class "btn btn--primary btn--sm"
+                                    , onClick (TurnFilesMsg (Update.TurnFiles.Play session.id))
+                                    ]
+                                    [ text "Play" ]
+
+                              else
+                                text ""
+                            , -- Launch Stars! button: disabled when browser mode is enabled
                               if enableBrowserStars then
                                 button
                                     [ class "btn btn--primary btn--sm"

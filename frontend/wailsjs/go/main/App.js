@@ -270,6 +270,14 @@ export function OpenGameDir(arg1, arg2) {
   return window['go']['main']['App']['OpenGameDir'](arg1, arg2);
 }
 
+export function PlayToken(arg1) {
+  return window['go']['main']['App']['PlayToken'](arg1);
+}
+
+export function PlayURL(arg1, arg2) {
+  return window['go']['main']['App']['PlayURL'](arg1, arg2);
+}
+
 export function PromoteMember(arg1, arg2, arg3) {
   return window['go']['main']['App']['PromoteMember'](arg1, arg2, arg3);
 }

@@ -27,6 +27,8 @@ type Msg
     | OpenGameDir String -- sessionId
     | LaunchStars String -- sessionId
     | LaunchStarsResult (Result String ())
+    | Play String -- sessionId
+    | PlayOpened (Result String PlayPage)
     | GotHasStarsExe (Result String { serverUrl : String, sessionId : String, hasStarsExe : Bool })
     | GotOrdersStatus String (Result String OrdersStatus) -- serverUrl, result
 
@@ -53,6 +55,12 @@ update msg model =
 
         LaunchStarsResult result ->
             handleLaunchStarsResult model result
+
+        Play sessionId ->
+            handlePlay model sessionId
+
+        PlayOpened result ->
+            handlePlayOpened model result
 
         GotHasStarsExe result ->
             handleGotHasStarsExe model result
@@ -355,6 +363,34 @@ handleLaunchStarsResult model result =
 
         Err errMsg ->
             -- Show error to user
+            ( { model | error = Just errMsg }, Cmd.none )
+
+
+{-| Play the turns of a session, with the game client of the server.
+-}
+handlePlay : Model -> String -> ( Model, Cmd Msg )
+handlePlay model sessionId =
+    case model.selectedServerUrl of
+        Just serverUrl ->
+            ( model, Ports.openPlay (Encode.launchStars serverUrl sessionId) )
+
+        Nothing ->
+            ( model, Cmd.none )
+
+
+{-| Show the game client, unless the user selected another server meanwhile.
+-}
+handlePlayOpened : Model -> Result String PlayPage -> ( Model, Cmd Msg )
+handlePlayOpened model result =
+    case result of
+        Ok page ->
+            if model.selectedServerUrl == Just page.serverUrl then
+                ( { model | dialog = Just (PlayDialog page) }, Cmd.none )
+
+            else
+                ( model, Cmd.none )
+
+        Err errMsg ->
             ( { model | error = Just errMsg }, Cmd.none )
 
 

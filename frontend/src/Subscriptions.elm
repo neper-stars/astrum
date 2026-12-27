@@ -219,6 +219,7 @@ subscriptions model =
 
         -- Launch Stars
         , Ports.launchStarsResult (decodeResult (D.succeed ()) (TurnFilesMsg << Update.TurnFiles.LaunchStarsResult))
+        , Ports.playOpened (decodeResult (D.map2 Model.PlayPage (D.field "serverUrl" D.string) (D.field "url" D.string)) (TurnFilesMsg << Update.TurnFiles.PlayOpened))
 
         -- Has Stars Exe
         , Ports.hasStarsExeResult

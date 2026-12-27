@@ -14,6 +14,7 @@ import View.Dialog.ApiKey exposing (viewChangeApikeyDialog)
 import View.Dialog.Auth exposing (viewConnectDialog, viewRegisterDialog)
 import View.Dialog.Bots exposing (viewAddBotDialog)
 import View.Dialog.MapViewer exposing (viewMapViewerDialog)
+import View.Dialog.Play exposing (viewPlayDialog)
 import View.Dialog.SwitchToAI exposing (viewSwitchToAIDialog)
 import View.Dialog.UnblockTurn exposing (viewUnblockTurnDialog)
 import View.Dialog.RaceBuilder exposing (viewRaceBuilderDialog)
@@ -120,5 +121,8 @@ viewDialog model =
 
                         UnblockTurnDialog form ->
                             viewUnblockTurnDialog form
+
+                        PlayDialog page ->
+                            viewPlayDialog page
                     ]
                 ]

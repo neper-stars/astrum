@@ -40,6 +40,31 @@ suite =
         , viewInvitedSessionTests
         , blockedTurnTests
         , fileAccessTests
+        , playTests
+        ]
+
+
+{-| The game client opens for the server that the user sees.
+-}
+playTests : Test
+playTests =
+    let
+        opened result =
+            update (TurnFilesMsg (Update.TurnFiles.PlayOpened result)) { modelWithTwoServers | selectedServerUrl = Just "https://a.test", dialog = Nothing, error = Nothing } |> Tuple.first
+    in
+    describe "Play"
+        [ test "shows the page of the server" <|
+            \_ ->
+                (opened (Ok { serverUrl = "https://a.test", url = "https://a.test/play/?session=ring" })).dialog
+                    |> Expect.equal (Just (PlayDialog { serverUrl = "https://a.test", url = "https://a.test/play/?session=ring" }))
+        , test "not when another server is selected meanwhile" <|
+            \_ ->
+                (opened (Ok { serverUrl = "https://b.test", url = "https://b.test/play/?session=ring" })).dialog
+                    |> Expect.equal Nothing
+        , test "tells why it does not open" <|
+            \_ ->
+                (opened (Err "this server does not have the game client")).error
+                    |> Expect.equal (Just "this server does not have the game client")
         ]
 
 

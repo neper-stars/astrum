@@ -82,6 +82,8 @@ port module Ports exposing
     , latestTurnReceived
     , launchStars
     , launchStarsResult
+    , openPlay
+    , playOpened
     , loadRaceFileConfig
     , mapGenerated
     , mapSaved
@@ -455,6 +457,9 @@ port openGameDir : E.Value -> Cmd msg
 port launchStars : E.Value -> Cmd msg
 
 
+port openPlay : E.Value -> Cmd msg
+
+
 port checkHasStarsExe : E.Value -> Cmd msg
 
 
@@ -796,6 +801,9 @@ port apiKeyReceived : (D.Value -> msg) -> Sub msg
 
 
 port launchStarsResult : (D.Value -> msg) -> Sub msg
+
+
+port playOpened : (D.Value -> msg) -> Sub msg
 
 
 port hasStarsExeResult : (D.Value -> msg) -> Sub msg
