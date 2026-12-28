@@ -896,9 +896,8 @@ export namespace main {
 	    id: string;
 	    nickname: string;
 	    email: string;
-	    isActive: boolean;
+	    state: string;
 	    isManager: boolean;
-	    pending: boolean;
 	    message?: string;
 	
 	    static createFrom(source: any = {}) {
@@ -910,9 +909,8 @@ export namespace main {
 	        this.id = source["id"];
 	        this.nickname = source["nickname"];
 	        this.email = source["email"];
-	        this.isActive = source["isActive"];
+	        this.state = source["state"];
 	        this.isManager = source["isManager"];
-	        this.pending = source["pending"];
 	        this.message = source["message"];
 	    }
 	}
