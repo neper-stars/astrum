@@ -304,7 +304,7 @@ Icons are stored as 1-32, matching file names 01.png to 32.png.
 -}
 raceIconPath : Int -> String
 raceIconPath iconNum =
-    "/images/race_icons/" ++ String.padLeft 2 '0' (String.fromInt iconNum) ++ ".png"
+    "images/race_icons/" ++ String.padLeft 2 '0' (String.fromInt iconNum) ++ ".png"
 
 
 {-| Wrap icon number to stay in valid range 1-32.

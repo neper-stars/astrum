@@ -90,10 +90,10 @@ viewDialog model =
                                         |> Maybe.map (Set.member form.year)
                                         |> Maybe.withDefault False
                             in
-                            viewTurnFilesDialog form hasConflict
+                            viewTurnFilesDialog model.inBrowser form hasConflict
 
                         SettingsDialog ->
-                            viewSettingsDialog model.appSettings model.wineCheckInProgress model.wineCheckMessage model.ntvdmCheckInProgress model.ntvdmCheckResult model.confirmingBrowserStars
+                            viewSettingsDialog model.inBrowser model.appSettings model.wineCheckInProgress model.wineCheckMessage model.ntvdmCheckInProgress model.ntvdmCheckResult model.confirmingBrowserStars
 
                         UsersListDialog state ->
                             viewUsersListDialog state
@@ -102,7 +102,7 @@ viewDialog model =
                             viewCreateUserDialog form
 
                         ChangeApikeyDialog state ->
-                            viewChangeApikeyDialog state
+                            viewChangeApikeyDialog model.inBrowser state
 
                         RaceBuilderDialog form ->
                             viewRaceBuilderDialog form

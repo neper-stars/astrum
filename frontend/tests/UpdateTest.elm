@@ -24,6 +24,7 @@ import Time
 import Update exposing (update)
 import Update.Admin
 import Update.Notifications
+import Update.Server
 import Update.Sessions
 import Update.SessionDetail
 import Update.TurnFiles
@@ -41,6 +42,40 @@ suite =
         , blockedTurnTests
         , fileAccessTests
         , playTests
+        , browserTests
+        ]
+
+
+{-| A page of the server itself has nothing to choose: it asks to sign in at once.
+-}
+browserTests : Test
+browserTests =
+    let
+        neper =
+            { url = "https://neper.test", name = "Neper", iconUrl = Nothing, hasCredentials = False, defaultUsername = Nothing, isConnected = False, order = 0 }
+
+        started inBrowser =
+            init { inBrowser = inBrowser }
+                |> Tuple.first
+                |> update (ServerMsg (Update.Server.GotServers (Ok [ neper ])))
+                |> Tuple.first
+    in
+    describe "Host"
+        [ test "in a browser, the only server is selected and asks to sign in" <|
+            \_ ->
+                started True
+                    |> Expect.all
+                        [ .selectedServerUrl >> Expect.equal (Just neper.url)
+                        , .dialog >> Expect.equal (Just (ConnectDialog neper.url emptyConnectForm))
+                        , .loading >> Expect.equal False
+                        ]
+        , test "the desktop application lets the user choose" <|
+            \_ ->
+                started False
+                    |> Expect.all
+                        [ .selectedServerUrl >> Expect.equal Nothing
+                        , .dialog >> Expect.equal Nothing
+                        ]
         ]
 
 
@@ -622,7 +657,7 @@ viewInvitedSessionTests =
                         initialModel =
                             let
                                 ( base, _ ) =
-                                    init
+                                    init { inBrowser = False }
                             in
                             { base
                                 | selectedServerUrl = Just "http://serverA"
@@ -641,7 +676,7 @@ viewInvitedSessionTests =
                 \_ ->
                     let
                         ( initialModel, _ ) =
-                            init
+                            init { inBrowser = False }
 
                         modelWithDialog =
                             { initialModel | dialog = Just InvitationsDialog }
@@ -861,7 +896,7 @@ modelWithTwoServers : Model
 modelWithTwoServers =
     let
         ( baseModel, _ ) =
-            init
+            init { inBrowser = False }
 
         serverAData =
             { emptyServerData
@@ -903,7 +938,7 @@ modelWithThreeConnections : Model
 modelWithThreeConnections =
     let
         ( baseModel, _ ) =
-            init
+            init { inBrowser = False }
 
         -- userA and userB can see the private session
         conn1Data =

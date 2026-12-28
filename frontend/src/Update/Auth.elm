@@ -28,7 +28,7 @@ type Msg
     | SubmitConnect String -- serverUrl
     | SubmitRegister String -- serverUrl
     | ConnectResult String (Result String { username : String, userId : String, isManager : Bool, serialKey : String }) -- serverUrl, result
-    | RegisterResult String (Result String { userId : String, nickname : String, pending : Bool }) -- serverUrl, result
+    | RegisterResult String (Result String { userId : String, nickname : String, pending : Bool, apikey : Maybe String }) -- serverUrl, result
     | Disconnect String -- serverUrl
     | DisconnectResult String (Result String ()) -- serverUrl, result
 
@@ -196,6 +196,7 @@ update msg model =
                                 | submitting = False
                                 , success = True
                                 , pending = regResult.pending
+                                , apikey = regResult.apikey
                             }
                         )
                     , Cmd.none

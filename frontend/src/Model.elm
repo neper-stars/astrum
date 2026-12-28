@@ -123,10 +123,14 @@ defaultServerUrl =
 
 
 {-| Flags passed from JavaScript on initialization.
-Currently empty but reserved for future use (e.g., initial config).
+
+inBrowser: the page comes from a Neper server, in a browser. This server is then the only one, and there
+are no game directories, no Wine and no original Stars! executable.
+
 -}
 type alias Flags =
-    {}
+    { inBrowser : Bool
+    }
 
 
 
@@ -161,8 +165,10 @@ type alias NtvdmCheckResult =
 {-| The complete application state.
 -}
 type alias Model =
-    { -- Server list (from config)
-      servers : List Server
+    { inBrowser : Bool -- See Flags
+
+    -- Server list (from config)
+    , servers : List Server
     , selectedServerUrl : Maybe String
     , hasDefaultServer : Bool -- Whether the default Neper server exists
 
@@ -268,9 +274,10 @@ emptyServerData =
 
 {-| Initialize the model with default values.
 -}
-init : ( Model, Cmd msg )
-init =
-    ( { servers = []
+init : Flags -> ( Model, Cmd msg )
+init flags =
+    ( { inBrowser = flags.inBrowser
+      , servers = []
       , selectedServerUrl = Nothing
       , hasDefaultServer = False -- Checked on startup via hasDefaultServer port
       , serverData = Dict.empty
@@ -557,6 +564,7 @@ type alias RegisterForm =
     , submitting : Bool
     , success : Bool
     , pending : Bool -- True if registration succeeded but needs admin approval
+    , apikey : Maybe String -- The new API key, when nothing else keeps it for the user
     }
 
 
@@ -571,6 +579,7 @@ emptyRegisterForm =
     , submitting = False
     , success = False
     , pending = False
+    , apikey = Nothing
     }
 
 

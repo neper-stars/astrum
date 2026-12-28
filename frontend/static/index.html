@@ -64,7 +64,7 @@
         // Initialize Elm and connect ports
         const app = Elm.Main.init({
             node: document.getElementById('app'),
-            flags: {}
+            flags: { inBrowser: false }
         });
 
         // Initialize all port handlers and event listeners

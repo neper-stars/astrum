@@ -412,7 +412,7 @@
     -moz-appearance: none;
 
     // Custom dropdown arrow
-    background-image: url("/icons/dropdown-arrow.svg");
+    background-image: url("../icons/dropdown-arrow.svg");
     background-repeat: no-repeat;
     background-position: right $spacing-md center;
 
@@ -1206,7 +1206,7 @@
       appearance: none;
       -webkit-appearance: none;
       -moz-appearance: none;
-      background-image: url("/icons/dropdown-arrow.svg");
+      background-image: url("../icons/dropdown-arrow.svg");
       background-repeat: no-repeat;
       background-position: right $spacing-md center;
 

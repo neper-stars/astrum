@@ -13,8 +13,8 @@ import Update.Admin
 
 {-| Dialog for changing your own API key.
 -}
-viewChangeApikeyDialog : ChangeApikeyState -> Html Msg
-viewChangeApikeyDialog state =
+viewChangeApikeyDialog : Bool -> ChangeApikeyState -> Html Msg
+viewChangeApikeyDialog inBrowser state =
     div [ class "dialog change-apikey-dialog" ]
         [ div [ class "dialog__header" ]
             [ h2 [ class "dialog__title" ] [ text "Change API Key" ]
@@ -33,7 +33,7 @@ viewChangeApikeyDialog state =
                     viewChangingApikey
 
                 ChangeComplete newApikey ->
-                    viewChangeApikeyComplete newApikey
+                    viewChangeApikeyComplete inBrowser newApikey
             ]
         ]
 
@@ -77,8 +77,8 @@ viewChangingApikey =
 
 {-| View showing the new API key after change.
 -}
-viewChangeApikeyComplete : String -> Html Msg
-viewChangeApikeyComplete newApikey =
+viewChangeApikeyComplete : Bool -> String -> Html Msg
+viewChangeApikeyComplete inBrowser newApikey =
     div [ class "change-apikey-dialog__result" ]
         [ div [ class "change-apikey-dialog__result-icon" ] [ text "\u{2713}" ]
         , h3 [ class "change-apikey-dialog__result-title" ]
@@ -87,8 +87,12 @@ viewChangeApikeyComplete newApikey =
             [ text "Please save this key. The server will not show it again:" ]
         , div [ class "change-apikey-dialog__result-key" ]
             [ text newApikey ]
-        , p [ class "change-apikey-dialog__result-note" ]
-            [ text "Your stored credentials have been updated automatically." ]
+        , if inBrowser then
+            text ""
+
+          else
+            p [ class "change-apikey-dialog__result-note" ]
+                [ text "Your stored credentials have been updated automatically." ]
         , button
             [ class "btn btn--primary"
             , onClick (AdminMsg Update.Admin.CancelChangeApikey)

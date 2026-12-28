@@ -11,6 +11,7 @@ import Html.Attributes exposing (..)
 import Html.Events exposing (..)
 import Model exposing (ConnectForm, RegisterForm)
 import Msg exposing (Msg(..))
+import Update.Admin
 import Update.Auth
 import Update.Server
 import View.Helpers exposing (viewFormError)
@@ -20,11 +21,12 @@ import View.Helpers exposing (viewFormError)
 -}
 viewConnectDialog : String -> ConnectForm -> Html Msg
 viewConnectDialog serverUrl form =
-    div []
+    Html.form [ onSubmit (AuthMsg (Update.Auth.SubmitConnect serverUrl)) ]
         [ div [ class "dialog__header" ]
             [ h2 [ class "dialog__title" ] [ text "Connect to Server" ]
             , button
                 [ class "dialog__close"
+                , type_ "button"
                 , onClick (ServerMsg Update.Server.CloseDialog)
                 ]
                 [ text "x" ]
@@ -32,10 +34,13 @@ viewConnectDialog serverUrl form =
         , div [ class "dialog__body" ]
             [ div [ class "connect-dialog__tabs" ]
                 [ button
-                    [ class "connect-dialog__tab is-active" ]
+                    [ class "connect-dialog__tab is-active"
+                    , type_ "button"
+                    ]
                     [ text "Login" ]
                 , button
                     [ class "connect-dialog__tab"
+                    , type_ "button"
                     , onClick (AuthMsg Update.Auth.SwitchToRegister)
                     ]
                     [ text "Register" ]
@@ -46,6 +51,8 @@ viewConnectDialog serverUrl form =
                 , input
                     [ class "form-input"
                     , type_ "text"
+                    , name "username"
+                    , attribute "autocomplete" "username"
                     , placeholder "Your nickname"
                     , value form.username
                     , onInput (AuthMsg << Update.Auth.UpdateConnectUsername)
@@ -57,6 +64,8 @@ viewConnectDialog serverUrl form =
                 , input
                     [ class "form-input"
                     , type_ "password"
+                    , name "password"
+                    , attribute "autocomplete" "current-password"
                     , placeholder "Your API key"
                     , value form.password
                     , onInput (AuthMsg << Update.Auth.UpdateConnectPassword)
@@ -67,13 +76,14 @@ viewConnectDialog serverUrl form =
         , div [ class "dialog__footer dialog__footer--right" ]
             [ button
                 [ class "btn btn-secondary"
+                , type_ "button"
                 , onClick (ServerMsg Update.Server.CloseDialog)
                 ]
                 [ text "Cancel" ]
             , button
                 [ class "btn btn-primary"
                 , classList [ ( "btn-loading", form.submitting ) ]
-                , onClick (AuthMsg (Update.Auth.SubmitConnect serverUrl))
+                , type_ "submit"
                 , disabled form.submitting
                 ]
                 [ text "Connect" ]
@@ -97,7 +107,7 @@ viewRegisterDialog serverUrl form =
         , div [ class "dialog__body" ]
             (if form.success then
                 [ div [ class "register-success" ]
-                    [ div [ class "register-success__icon" ] [ text "\u{2713}" ]
+                    [ div [ class "register-success__icon" ] [ text "✓" ]
                     , h3 [ class "register-success__title" ]
                         [ text
                             (if form.pending then
@@ -119,6 +129,21 @@ viewRegisterDialog serverUrl form =
                          else
                             [ text "You are now connected to the server with full access." ]
                         )
+                    , case form.apikey of
+                        Just apikey ->
+                            div [ class "change-apikey-dialog__result" ]
+                                [ div [ class "change-apikey-dialog__result-warning" ]
+                                    [ text "Please save this key. The server will not show it again:" ]
+                                , div [ class "change-apikey-dialog__result-key" ] [ text apikey ]
+                                , button
+                                    [ class "btn btn-secondary"
+                                    , onClick (AdminMsg (Update.Admin.CopyToClipboard apikey))
+                                    ]
+                                    [ text "Copy API Key" ]
+                                ]
+
+                        Nothing ->
+                            text ""
                     ]
                 ]
 

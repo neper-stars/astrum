@@ -15,8 +15,8 @@ import Update.UI
 
 {-| Dialog for configuring application settings.
 -}
-viewSettingsDialog : Maybe AppSettings -> Bool -> Maybe String -> Bool -> Maybe NtvdmCheckResult -> Bool -> Html Msg
-viewSettingsDialog maybeSettings wineCheckInProgress wineCheckMessage ntvdmCheckInProgress ntvdmCheckResult confirmingBrowserStars =
+viewSettingsDialog : Bool -> Maybe AppSettings -> Bool -> Maybe String -> Bool -> Maybe NtvdmCheckResult -> Bool -> Html Msg
+viewSettingsDialog inBrowser maybeSettings wineCheckInProgress wineCheckMessage ntvdmCheckInProgress ntvdmCheckResult confirmingBrowserStars =
     let
         serversDir =
             maybeSettings
@@ -60,10 +60,10 @@ viewSettingsDialog maybeSettings wineCheckInProgress wineCheckMessage ntvdmCheck
                 [ class "dialog__close"
                 , onClick (ServerMsg Update.Server.CloseDialog)
                 ]
-                [ text "\u{00D7}" ]
+                [ text "×" ]
             ]
         , div [ class "dialog__body" ]
-            [ div [ class "settings-dialog__section" ]
+            ([ div [ class "settings-dialog__section" ]
                 [ h3 [ class "settings-dialog__section-title" ] [ text "Display" ]
                 , div [ class "settings-dialog__field" ]
                     [ label [ class "settings-dialog__label" ]
@@ -98,129 +98,136 @@ viewSettingsDialog maybeSettings wineCheckInProgress wineCheckMessage ntvdmCheck
                         [ text "Shortcuts: Ctrl+Plus/Minus, Ctrl+Scroll, or Ctrl+0 to reset." ]
                     ]
                 ]
-            , div [ class "settings-dialog__section" ]
-                [ h3 [ class "settings-dialog__section-title" ] [ text "Game Files" ]
-                , div [ class "settings-dialog__field" ]
-                    [ label [ class "settings-dialog__label" ] [ text "Servers Directory" ]
-                    , div [ class "settings-dialog__path-row" ]
-                        [ span [ class "settings-dialog__path" ] [ text serversDir ]
-                        , button
-                            [ class "btn btn--secondary btn--small"
-                            , onClick (SettingsMsg Update.Settings.SelectServersDir)
-                            ]
-                            [ text "Change..." ]
-                        ]
-                    , p [ class "settings-dialog__hint" ]
-                        [ text "Game files for each session are stored in subdirectories under this folder." ]
-                    ]
-                , div [ class "settings-dialog__field" ]
-                    [ label [ class "settings-dialog__checkbox-label" ]
-                        [ input
-                            [ type_ "checkbox"
-                            , checked autoDownloadStars
-                            , onCheck (SettingsMsg << Update.Settings.SetAutoDownloadStars)
-                            ]
-                            []
-                        , text "Auto download Stars.exe"
-                        ]
-                    , p [ class "settings-dialog__hint" ]
-                        [ text "Automatically download Stars.exe from the server to each session directory." ]
-                    ]
-                ]
-            , div [ class "settings-dialog__section" ]
-                [ h3 [ class "settings-dialog__section-title" ] [ text "Wine (Linux)" ]
-                , div [ class "settings-dialog__field" ]
-                    [ label [ class "settings-dialog__checkbox-label" ]
-                        [ input
-                            [ type_ "checkbox"
-                            , checked useWine
-                            , onCheck (SettingsMsg << Update.Settings.SetUseWine)
-                            ]
-                            []
-                        , text "Use Wine to launch Stars!"
-                        ]
-                    , p [ class "settings-dialog__hint" ]
-                        [ text "Enable this on Linux to run Stars! through Wine." ]
-                    ]
-                , div [ class "settings-dialog__field" ]
-                    [ label [ class "settings-dialog__label" ] [ text "Wine Prefixes Directory" ]
-                    , div [ class "settings-dialog__path-row" ]
-                        [ span [ class "settings-dialog__path" ] [ text winePrefixesDir ]
-                        , button
-                            [ class "btn btn--secondary btn--small"
-                            , onClick (SettingsMsg Update.Settings.SelectWinePrefixesDir)
-                            , disabled (not useWine)
-                            ]
-                            [ text "Change..." ]
-                        ]
-                    , p [ class "settings-dialog__hint" ]
-                        [ text "Directory containing per-server Wine prefixes. Each server gets its own prefix for separate serial keys." ]
-                    ]
-                , div [ class "settings-dialog__field" ]
-                    [ div [ class "settings-dialog__wine-check-row" ]
-                        [ button
-                            [ class "btn btn--secondary"
-                            , onClick (SettingsMsg Update.Settings.CheckWineInstall)
-                            , disabled (not useWine || wineCheckInProgress)
-                            ]
-                            [ text
-                                (if wineCheckInProgress then
-                                    "Checking..."
+             ]
+                ++ (if inBrowser then
+                        []
 
-                                 else
-                                    "Check Wine Installation"
-                                )
+                    else
+                        [ div [ class "settings-dialog__section" ]
+                            [ h3 [ class "settings-dialog__section-title" ] [ text "Game Files" ]
+                            , div [ class "settings-dialog__field" ]
+                                [ label [ class "settings-dialog__label" ] [ text "Servers Directory" ]
+                                , div [ class "settings-dialog__path-row" ]
+                                    [ span [ class "settings-dialog__path" ] [ text serversDir ]
+                                    , button
+                                        [ class "btn btn--secondary btn--small"
+                                        , onClick (SettingsMsg Update.Settings.SelectServersDir)
+                                        ]
+                                        [ text "Change..." ]
+                                    ]
+                                , p [ class "settings-dialog__hint" ]
+                                    [ text "Game files for each session are stored in subdirectories under this folder." ]
+                                ]
+                            , div [ class "settings-dialog__field" ]
+                                [ label [ class "settings-dialog__checkbox-label" ]
+                                    [ input
+                                        [ type_ "checkbox"
+                                        , checked autoDownloadStars
+                                        , onCheck (SettingsMsg << Update.Settings.SetAutoDownloadStars)
+                                        ]
+                                        []
+                                    , text "Auto download Stars.exe"
+                                    ]
+                                , p [ class "settings-dialog__hint" ]
+                                    [ text "Automatically download Stars.exe from the server to each session directory." ]
+                                ]
                             ]
-                        , viewWineStatus validWineInstall wineCheckMessage
-                        ]
-                    , p [ class "settings-dialog__hint" ]
-                        [ text "Verifies that 32-bit Wine is properly installed and working." ]
-                    ]
-                ]
-            , div [ class "settings-dialog__section" ]
-                [ h3 [ class "settings-dialog__section-title" ] [ text "16-bit Support (Windows)" ]
-                , div [ class "settings-dialog__field" ]
-                    [ p [ class "settings-dialog__hint" ]
-                        [ text "Stars! is a 16-bit application. 64-bit Windows requires OTVDM (winevdm) to run 16-bit programs. 32-bit Windows uses native NTVDM." ]
-                    ]
-                , div [ class "settings-dialog__field" ]
-                    [ div [ class "settings-dialog__wine-check-row" ]
-                        [ button
-                            [ class "btn btn--secondary"
-                            , onClick (SettingsMsg Update.Settings.CheckNtvdmSupport)
-                            , disabled ntvdmCheckInProgress
-                            ]
-                            [ text
-                                (if ntvdmCheckInProgress then
-                                    "Checking..."
+                        , div [ class "settings-dialog__section" ]
+                            [ h3 [ class "settings-dialog__section-title" ] [ text "Wine (Linux)" ]
+                            , div [ class "settings-dialog__field" ]
+                                [ label [ class "settings-dialog__checkbox-label" ]
+                                    [ input
+                                        [ type_ "checkbox"
+                                        , checked useWine
+                                        , onCheck (SettingsMsg << Update.Settings.SetUseWine)
+                                        ]
+                                        []
+                                    , text "Use Wine to launch Stars!"
+                                    ]
+                                , p [ class "settings-dialog__hint" ]
+                                    [ text "Enable this on Linux to run Stars! through Wine." ]
+                                ]
+                            , div [ class "settings-dialog__field" ]
+                                [ label [ class "settings-dialog__label" ] [ text "Wine Prefixes Directory" ]
+                                , div [ class "settings-dialog__path-row" ]
+                                    [ span [ class "settings-dialog__path" ] [ text winePrefixesDir ]
+                                    , button
+                                        [ class "btn btn--secondary btn--small"
+                                        , onClick (SettingsMsg Update.Settings.SelectWinePrefixesDir)
+                                        , disabled (not useWine)
+                                        ]
+                                        [ text "Change..." ]
+                                    ]
+                                , p [ class "settings-dialog__hint" ]
+                                    [ text "Directory containing per-server Wine prefixes. Each server gets its own prefix for separate serial keys." ]
+                                ]
+                            , div [ class "settings-dialog__field" ]
+                                [ div [ class "settings-dialog__wine-check-row" ]
+                                    [ button
+                                        [ class "btn btn--secondary"
+                                        , onClick (SettingsMsg Update.Settings.CheckWineInstall)
+                                        , disabled (not useWine || wineCheckInProgress)
+                                        ]
+                                        [ text
+                                            (if wineCheckInProgress then
+                                                "Checking..."
 
-                                 else
-                                    "Check 16-bit Support"
-                                )
+                                             else
+                                                "Check Wine Installation"
+                                            )
+                                        ]
+                                    , viewWineStatus validWineInstall wineCheckMessage
+                                    ]
+                                , p [ class "settings-dialog__hint" ]
+                                    [ text "Verifies that 32-bit Wine is properly installed and working." ]
+                                ]
                             ]
-                        , viewNtvdmStatus ntvdmCheckResult
-                        ]
-                    , p [ class "settings-dialog__hint" ]
-                        [ text "Checks for OTVDM (64-bit) or NTVDM (32-bit) to run Stars!." ]
-                    ]
-                ]
-            , div [ class "settings-dialog__section" ]
-                [ h3 [ class "settings-dialog__section-title" ] [ text "Experimental" ]
-                , div [ class "settings-dialog__field" ]
-                    [ label [ class "settings-dialog__checkbox-label" ]
-                        [ input
-                            [ type_ "checkbox"
-                            , checked enableBrowserStars
-                            , onCheck (UIMsg << Update.UI.RequestEnableBrowserStars)
+                        , div [ class "settings-dialog__section" ]
+                            [ h3 [ class "settings-dialog__section-title" ] [ text "16-bit Support (Windows)" ]
+                            , div [ class "settings-dialog__field" ]
+                                [ p [ class "settings-dialog__hint" ]
+                                    [ text "Stars! is a 16-bit application. 64-bit Windows requires OTVDM (winevdm) to run 16-bit programs. 32-bit Windows uses native NTVDM." ]
+                                ]
+                            , div [ class "settings-dialog__field" ]
+                                [ div [ class "settings-dialog__wine-check-row" ]
+                                    [ button
+                                        [ class "btn btn--secondary"
+                                        , onClick (SettingsMsg Update.Settings.CheckNtvdmSupport)
+                                        , disabled ntvdmCheckInProgress
+                                        ]
+                                        [ text
+                                            (if ntvdmCheckInProgress then
+                                                "Checking..."
+
+                                             else
+                                                "Check 16-bit Support"
+                                            )
+                                        ]
+                                    , viewNtvdmStatus ntvdmCheckResult
+                                    ]
+                                , p [ class "settings-dialog__hint" ]
+                                    [ text "Checks for OTVDM (64-bit) or NTVDM (32-bit) to run Stars!." ]
+                                ]
                             ]
-                            []
-                        , text "Enable Stars! in Browser"
+                        , div [ class "settings-dialog__section" ]
+                            [ h3 [ class "settings-dialog__section-title" ] [ text "Experimental" ]
+                            , div [ class "settings-dialog__field" ]
+                                [ label [ class "settings-dialog__checkbox-label" ]
+                                    [ input
+                                        [ type_ "checkbox"
+                                        , checked enableBrowserStars
+                                        , onCheck (UIMsg << Update.UI.RequestEnableBrowserStars)
+                                        ]
+                                        []
+                                    , text "Enable Stars! in Browser"
+                                    ]
+                                , p [ class "settings-dialog__hint settings-dialog__hint--warning" ]
+                                    [ text "Run Stars! directly in your browser using DOSBox emulation. This is experimental and should not be mixed with the native Stars! executable." ]
+                                ]
+                            ]
                         ]
-                    , p [ class "settings-dialog__hint settings-dialog__hint--warning" ]
-                        [ text "Run Stars! directly in your browser using DOSBox emulation. This is experimental and should not be mixed with the native Stars! executable." ]
-                    ]
-                ]
-            ]
+                   )
+            )
         , div [ class "dialog__footer" ]
             [ button
                 [ class "btn btn--secondary"

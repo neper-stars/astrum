@@ -32,10 +32,10 @@ On startup, we immediately request the list of servers from the Go backend.
 
 -}
 init : Flags -> ( Model, Cmd Msg )
-init _ =
+init flags =
     let
         ( model, cmd ) =
-            Model.init
+            Model.init flags
     in
     ( model
     , Cmd.batch

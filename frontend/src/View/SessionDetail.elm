@@ -4,12 +4,12 @@ module View.SessionDetail exposing (viewSessionDetail)
 -}
 
 import Api.AIType
+import Api.FileAccess exposing (FileAccess)
 import Api.Invitation exposing (Invitation)
 import Api.OrdersStatus exposing (OrdersStatus)
 import Api.PlayerControl exposing (ControlStatus(..), PlayerControlStatus)
 import Api.Race exposing (Race)
 import Api.Session exposing (Session, SessionPlayer, isArchived, isStarted)
-import Api.FileAccess exposing (FileAccess)
 import Api.TurnFailure exposing (TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
 import Api.UserProfile exposing (UserProfile)
@@ -131,11 +131,6 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
                 && List.all .ready session.players
 
         -- Determine if game can be started (rules set + all players ready + not already started)
-        -- Check if stars.exe exists in the game directory
-        hasStarsExe =
-            Dict.get session.id serverData.sessionHasStarsExe
-                |> Maybe.withDefault False
-
         -- Reason why game can't be started (for tooltip)
         startGameBlockedReason =
             if isStarted session then
@@ -507,13 +502,7 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
                     [ div [ class "session-detail__section-header" ]
                         [ h3 [ class "session-detail__section-title" ]
                             [ text ("Turns (" ++ String.fromInt (Dict.size availableTurns) ++ ")") ]
-                        , let
-                            enableBrowserStars =
-                                model.appSettings
-                                    |> Maybe.map .enableBrowserStars
-                                    |> Maybe.withDefault False
-                          in
-                          div [ class "session-detail__section-actions" ]
+                        , div [ class "session-detail__section-actions" ]
                             [ -- Play with the game client of the server
                               if Dict.member session.id serverData.sessionPlayerRaces then
                                 button
@@ -524,65 +513,11 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
 
                               else
                                 text ""
-                            , -- Launch Stars! button: disabled when browser mode is enabled
-                              if enableBrowserStars then
-                                button
-                                    [ class "btn btn--primary btn--sm"
-                                    , disabled True
-                                    , title "You enabled Stars! in browser. Do not mix Stars! executables to manipulate files."
-                                    ]
-                                    [ text "Launch Stars!" ]
-
-                              else if hasStarsExe then
-                                button
-                                    [ class "btn btn--primary btn--sm"
-                                    , onClick (TurnFilesMsg (Update.TurnFiles.LaunchStars session.id))
-                                    ]
-                                    [ text "Launch Stars!" ]
-
-                              else
-                                button
-                                    [ class "btn btn--primary btn--sm"
-                                    , disabled True
-                                    , title "stars.exe not found in game directory. Enable auto-download in Settings or manually copy stars.exe."
-                                    ]
-                                    [ text "Launch Stars!" ]
-                            , button
-                                [ class "btn btn--secondary btn--sm"
-                                , onClick (TurnFilesMsg (Update.TurnFiles.OpenGameDir session.id))
-                                ]
-                                [ text "Open Game Dir" ]
-                            , -- Play in Browser button: only show when browser mode is enabled
-                              if enableBrowserStars then
-                                case model.selectedServerUrl of
-                                    Just serverUrl ->
-                                        button
-                                            [ class "btn btn--primary btn--sm"
-                                            , onClick (AdminMsg (Update.Admin.OpenStarsBrowser serverUrl session.id))
-                                            , title "Play Stars! in the browser using DOSBox emulation"
-                                            ]
-                                            [ text "Play in Browser" ]
-
-                                    Nothing ->
-                                        text ""
-
-                              else
+                            , if model.inBrowser then
                                 text ""
-                            , case ( latestYear, Dict.get session.id serverData.sessionPlayerRaces ) of
-                                ( Just year, Just race ) ->
-                                    case Dict.get session.id serverData.sessionTurns |> Maybe.andThen (Dict.get year) of
-                                        Just _ ->
-                                            button
-                                                [ class "btn btn--secondary btn--sm"
-                                                , onClick (MapViewerMsg (Update.MapViewer.OpenMapViewer session.id year race.nameSingular currentPlayerNumber))
-                                                ]
-                                                [ text "View Map" ]
 
-                                        Nothing ->
-                                            text ""
-
-                                _ ->
-                                    text ""
+                              else
+                                viewOriginalGame session model latestYear currentPlayerNumber
                             ]
                         ]
                     , div [ class "session-detail__turns" ]
@@ -597,6 +532,86 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
               else
                 text ""
             ]
+        ]
+
+
+{-| What needs the game directory: the original Stars!, and the map of its files.
+-}
+viewOriginalGame : Session -> Model -> Maybe Int -> Int -> Html Msg
+viewOriginalGame session model latestYear currentPlayerNumber =
+    let
+        serverData =
+            getCurrentServerData model
+
+        hasStarsExe =
+            Dict.get session.id serverData.sessionHasStarsExe
+                |> Maybe.withDefault False
+
+        enableBrowserStars =
+            model.appSettings
+                |> Maybe.map .enableBrowserStars
+                |> Maybe.withDefault False
+    in
+    span [ class "session-detail__section-actions" ]
+        [ -- Launch Stars! button: disabled when browser mode is enabled
+          if enableBrowserStars then
+            button
+                [ class "btn btn--primary btn--sm"
+                , disabled True
+                , title "You enabled Stars! in browser. Do not mix Stars! executables to manipulate files."
+                ]
+                [ text "Launch Stars!" ]
+
+          else if hasStarsExe then
+            button
+                [ class "btn btn--primary btn--sm"
+                , onClick (TurnFilesMsg (Update.TurnFiles.LaunchStars session.id))
+                ]
+                [ text "Launch Stars!" ]
+
+          else
+            button
+                [ class "btn btn--primary btn--sm"
+                , disabled True
+                , title "stars.exe not found in game directory. Enable auto-download in Settings or manually copy stars.exe."
+                ]
+                [ text "Launch Stars!" ]
+        , button
+            [ class "btn btn--secondary btn--sm"
+            , onClick (TurnFilesMsg (Update.TurnFiles.OpenGameDir session.id))
+            ]
+            [ text "Open Game Dir" ]
+        , -- Play in Browser button: only show when browser mode is enabled
+          if enableBrowserStars then
+            case model.selectedServerUrl of
+                Just serverUrl ->
+                    button
+                        [ class "btn btn--primary btn--sm"
+                        , onClick (AdminMsg (Update.Admin.OpenStarsBrowser serverUrl session.id))
+                        , title "Play Stars! in the browser using DOSBox emulation"
+                        ]
+                        [ text "Play in Browser" ]
+
+                Nothing ->
+                    text ""
+
+          else
+            text ""
+        , case ( latestYear, Dict.get session.id serverData.sessionPlayerRaces ) of
+            ( Just year, Just race ) ->
+                case Dict.get session.id serverData.sessionTurns |> Maybe.andThen (Dict.get year) of
+                    Just _ ->
+                        button
+                            [ class "btn btn--secondary btn--sm"
+                            , onClick (MapViewerMsg (Update.MapViewer.OpenMapViewer session.id year race.nameSingular currentPlayerNumber))
+                            ]
+                            [ text "View Map" ]
+
+                    Nothing ->
+                        text ""
+
+            _ ->
+                text ""
         ]
 
 

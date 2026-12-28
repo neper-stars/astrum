@@ -18,6 +18,7 @@ import Html.Events exposing (..)
 import Model exposing (..)
 import Msg exposing (Msg(..))
 import Update.Admin
+import Update.Server
 import Update.Sessions
 import Update.Settings
 import Update.UI
@@ -51,7 +52,11 @@ view model =
         [ class "app"
         , classList [ ( "app--dragging", isDragging ) ]
         ]
-        [ viewServerBar model
+        [ if model.inBrowser then
+            text ""
+
+          else
+            viewServerBar model
         , viewMainContent model
         , viewContextMenu model.contextMenu model.serverData
         , viewUserMenu model
@@ -257,7 +262,7 @@ viewSessionListOrEmpty model =
                 viewSessionList model
 
             else
-                viewDisconnectedState
+                viewDisconnectedState model.inBrowser serverUrl
 
 
 viewEmptyState : Html Msg
@@ -270,13 +275,21 @@ viewEmptyState =
         ]
 
 
-viewDisconnectedState : Html Msg
-viewDisconnectedState =
+viewDisconnectedState : Bool -> String -> Html Msg
+viewDisconnectedState inBrowser serverUrl =
     div [ class "empty-state" ]
         [ div [ class "empty-state__icon" ] [ text "!" ]
         , h2 [ class "empty-state__title" ] [ text "Not Connected" ]
-        , p [ class "empty-state__description" ]
-            [ text "Click on the server to connect." ]
+        , if inBrowser then
+            button
+                [ class "btn btn-primary"
+                , onClick (ServerMsg (Update.Server.SelectServer serverUrl))
+                ]
+                [ text "Connect" ]
+
+          else
+            p [ class "empty-state__description" ]
+                [ text "Click on the server to connect." ]
         ]
 
 

@@ -388,10 +388,12 @@ decodeRegisterResult : D.Value -> Msg
 decodeRegisterResult value =
     let
         registrationResultDecoder =
-            D.map3 (\userId nickname pending -> { userId = userId, nickname = nickname, pending = pending })
+            D.map4 (\userId nickname pending apikey -> { userId = userId, nickname = nickname, pending = pending, apikey = apikey })
                 (D.field "userId" D.string)
                 (D.field "nickname" D.string)
                 (D.field "pending" D.bool)
+                -- Only in a browser: the desktop application keeps it in the keyring
+                (D.maybe (D.field "apikey" D.string))
 
         decoder =
             D.map2 Tuple.pair

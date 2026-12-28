@@ -17,8 +17,8 @@ import View.Helpers exposing (viewFormError)
 
 {-| Dialog for viewing turn files and orders status.
 -}
-viewTurnFilesDialog : TurnFilesForm -> Bool -> Html Msg
-viewTurnFilesDialog form hasConflict =
+viewTurnFilesDialog : Bool -> TurnFilesForm -> Bool -> Html Msg
+viewTurnFilesDialog inBrowser form hasConflict =
     div [ class "turn-files-dialog" ]
         [ div [ class "dialog__header" ]
             [ h2 [ class "dialog__title" ]
@@ -64,12 +64,16 @@ viewTurnFilesDialog form hasConflict =
             , div [ class "turn-files-dialog__section" ]
                 [ div [ class "turn-files-dialog__section-header" ]
                     [ h3 [ class "turn-files-dialog__section-title" ] [ text "Turn Files" ]
-                    , button
-                        [ class "btn btn--small btn--secondary"
-                        , onClick (TurnFilesMsg (Update.TurnFiles.OpenGameDir form.sessionId))
-                        , title "Open game directory"
-                        ]
-                        [ text "Open Directory" ]
+                    , if inBrowser then
+                        text ""
+
+                      else
+                        button
+                            [ class "btn btn--small btn--secondary"
+                            , onClick (TurnFilesMsg (Update.TurnFiles.OpenGameDir form.sessionId))
+                            , title "Open game directory"
+                            ]
+                            [ text "Open Directory" ]
                     ]
                 , if form.loading then
                     div [ class "turn-files-dialog__loading" ]
@@ -103,15 +107,15 @@ viewTurnFilesDialog form hasConflict =
                 ]
             ]
         , div [ class "dialog__footer" ]
-            [ case form.turnFiles of
-                Just _ ->
+            [ case ( inBrowser, form.turnFiles ) of
+                ( False, Just _ ) ->
                     button
                         [ class "btn btn--secondary"
                         , onClick (MapViewerMsg (Update.MapViewer.OpenMapViewer form.sessionId form.year form.raceName form.playerNumber))
                         ]
                         [ text "View Map" ]
 
-                Nothing ->
+                _ ->
                     text ""
             , button
                 [ class "btn btn--secondary"

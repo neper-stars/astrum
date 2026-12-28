@@ -53,13 +53,22 @@ update msg model =
         GotServers result ->
             case result of
                 Ok servers ->
-                    ( { model
-                        | servers = servers
-                        , loading = False
-                        , error = Nothing
-                      }
-                    , Ports.getAppSettings ()
-                    )
+                    let
+                        loaded =
+                            { model
+                                | servers = servers
+                                , loading = False
+                                , error = Nothing
+                            }
+                    in
+                    case ( model.inBrowser, servers ) of
+                        ( True, server :: _ ) ->
+                            -- There is nothing to choose
+                            update (SelectServer server.url) loaded
+                                |> Tuple.mapSecond (\cmd -> Cmd.batch [ cmd, Ports.getAppSettings () ])
+
+                        _ ->
+                            ( loaded, Ports.getAppSettings () )
 
                 Err err ->
                     ( { model
