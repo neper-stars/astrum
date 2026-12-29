@@ -1,0 +1,124 @@
+// =============================================================================
+// RULES
+// The rules of a game, of shared/View/Rules.elm. The game client uses this file too.
+// =============================================================================
+@use 'shared' as *;
+
+.rules {
+  // Two columns where there is room for them
+  columns: 340px 2;
+  column-gap: $spacing-xl;
+
+  &__section {
+    break-inside: avoid;
+    margin-bottom: $spacing-xl;
+    background-color: $bg-tertiary;
+    border-radius: $radius-md;
+    overflow: hidden;
+  }
+
+  &__section-title {
+    padding: $spacing-md $spacing-lg;
+    margin: 0;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $text-secondary;
+    background-color: rgba($bg-primary, 0.5);
+  }
+
+  &__section-content {
+    padding: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    min-height: 32px;
+  }
+
+  &__label {
+    color: $text-secondary;
+    font-size: $font-size-sm;
+    min-width: 140px;
+    flex-shrink: 0;
+  }
+
+  &__sentence {
+    display: block;
+    line-height: 28px;
+    font-size: $font-size-md;
+    color: $text-primary;
+  }
+
+  &__description {
+    margin: $spacing-xs 0 0 0;
+    font-size: $font-size-xs;
+    color: $text-muted;
+    padding-left: $spacing-xl;
+  }
+
+  &__check {
+    vertical-align: middle;
+    margin: 0 $spacing-sm 0 0;
+    width: 18px;
+    height: 18px;
+    accent-color: $accent-primary;
+  }
+
+  &__select,
+  &__number {
+    background-color: $bg-primary;
+    border: 1px solid $bg-hover;
+    border-radius: $radius-sm;
+    color: $text-primary;
+    transition: border-color $transition-fast;
+
+    &:focus {
+      outline: none;
+      border-color: $accent-primary;
+    }
+
+    // What was chosen must stay readable
+    &:disabled {
+      opacity: 0.8;
+    }
+  }
+
+  &__select {
+    flex: 1;
+    min-width: 0;
+    padding: $spacing-sm $spacing-xxl $spacing-sm $spacing-md;
+    font-size: $font-size-md;
+
+    // Same arrow in all browsers
+    appearance: none;
+
+    &:enabled {
+      cursor: pointer;
+      background-image: url("../icons/dropdown-arrow.svg");
+      background-repeat: no-repeat;
+      background-position: right $spacing-md center;
+
+      &:hover {
+        border-color: $text-muted;
+      }
+    }
+
+    option {
+      background-color: $bg-tertiary;
+      color: $text-primary;
+    }
+  }
+
+  &__number {
+    width: 60px;
+    margin: 0 $spacing-xs;
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-size-sm;
+    text-align: center;
+  }
+}

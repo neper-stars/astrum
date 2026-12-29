@@ -1,5 +1,6 @@
 module Api.Decode exposing
     ( appSettings
+    , fileAccessList
     , invitationList
     , ntvdmCheckResult
     , ordersStatus
@@ -13,7 +14,6 @@ module Api.Decode exposing
     , serverList
     , session
     , sessionList
-    , fileAccessList
     , turnFailure
     , turnFiles
     , userProfileList
@@ -26,7 +26,7 @@ These decoders handle the JSON responses from the Go backend.
 
 -}
 
-import Api.Density as Density exposing (Density)
+import Api.FileAccess exposing (FileAccess)
 import Api.Invitation exposing (Invitation)
 import Api.LRT as LRT exposing (LRT)
 import Api.LeftoverPointsOption as LeftoverPointsOption exposing (LeftoverPointsOption)
@@ -37,15 +37,10 @@ import Api.Race exposing (Race)
 import Api.ResearchLevel as ResearchLevel exposing (ResearchLevel)
 import Api.Rules exposing (Rules)
 import Api.Server exposing (Server)
-import Api.Session exposing (Session, SessionPlayer, SessionState)
-import Api.Session as Session
-import Api.StartingDistance as StartingDistance exposing (StartingDistance)
-import Api.FileAccess exposing (FileAccess)
+import Api.Session as Session exposing (Session, SessionPlayer, SessionState)
 import Api.TurnFailure exposing (TurnAttempt, TurnFailure)
 import Api.TurnFiles exposing (TurnFiles)
-import Api.UniverseSize as UniverseSize exposing (UniverseSize)
-import Api.UserProfile exposing (UserProfile, UserProfileState)
-import Api.UserProfile as UserProfile
+import Api.UserProfile as UserProfile exposing (UserProfile, UserProfileState)
 import Json.Decode as D exposing (Decoder)
 import Json.Decode.Pipeline exposing (optional, required)
 import Model exposing (HabitabilityDisplay, LRTInfo, PRTInfo, RaceConfig, RaceValidation, RaceValidationError)
@@ -262,91 +257,11 @@ raceList =
 -- =============================================================================
 
 
-{-| Decode a UniverseSize from an integer.
--}
-universeSizeDecoder : Decoder UniverseSize
-universeSizeDecoder =
-    D.int
-        |> D.andThen
-            (\n ->
-                case UniverseSize.fromInt n of
-                    Just size ->
-                        D.succeed size
-
-                    Nothing ->
-                        D.fail ("Invalid universe size: " ++ String.fromInt n)
-            )
-
-
-{-| Decode a Density from an integer.
--}
-densityDecoder : Decoder Density
-densityDecoder =
-    D.int
-        |> D.andThen
-            (\n ->
-                case Density.fromInt n of
-                    Just d ->
-                        D.succeed d
-
-                    Nothing ->
-                        D.fail ("Invalid density: " ++ String.fromInt n)
-            )
-
-
-{-| Decode a StartingDistance from an integer.
--}
-startingDistanceDecoder : Decoder StartingDistance
-startingDistanceDecoder =
-    D.int
-        |> D.andThen
-            (\n ->
-                case StartingDistance.fromInt n of
-                    Just d ->
-                        D.succeed d
-
-                    Nothing ->
-                        D.fail ("Invalid starting distance: " ++ String.fromInt n)
-            )
-
-
 {-| Decode game rules/ruleset.
 -}
 rules : Decoder Rules
 rules =
-    D.succeed Rules
-        -- Universe Configuration
-        |> optional "universeSize" universeSizeDecoder UniverseSize.Small
-        |> optional "density" densityDecoder Density.Normal
-        |> optional "startingDistance" startingDistanceDecoder StartingDistance.Moderate
-        |> optional "randomSeed" (D.maybe D.int) Nothing
-        -- Game Options
-        |> optional "maximumMinerals" D.bool False
-        |> optional "slowerTechAdvances" D.bool False
-        |> optional "acceleratedBbsPlay" D.bool False
-        |> optional "noRandomEvents" D.bool False
-        |> optional "computerPlayersFormAlliances" D.bool False
-        |> optional "publicPlayerScores" D.bool False
-        |> optional "galaxyClumping" D.bool False
-        -- Victory Conditions
-        |> optional "vcOwnsPercentOfPlanets" D.bool True
-        |> optional "vcOwnsPercentOfPlanetsValue" D.int 60
-        |> optional "vcAttainTechInFields" D.bool True
-        |> optional "vcAttainTechInFieldsTechValue" D.int 22
-        |> optional "vcAttainTechInFieldsFieldsValue" D.int 4
-        |> optional "vcExceedScoreOf" D.bool False
-        |> optional "vcExceedScoreOfValue" D.int 11000
-        |> optional "vcExceedNextPlayerScoreBy" D.bool True
-        |> optional "vcExceedNextPlayerScoreByValue" D.int 100
-        |> optional "vcHasProductionCapacityOf" D.bool False
-        |> optional "vcHasProductionCapacityOfValue" D.int 100
-        |> optional "vcOwnsCapitalShips" D.bool False
-        |> optional "vcOwnsCapitalShipsValue" D.int 100
-        |> optional "vcHaveHighestScoreAfterYears" D.bool False
-        |> optional "vcHaveHighestScoreAfterYearsValue" D.int 100
-        -- Victory Condition Meta
-        |> optional "vcWinnerMustMeet" D.int 1
-        |> optional "vcMinYearsBeforeWinner" D.int 50
+    Api.Rules.decoder
 
 
 

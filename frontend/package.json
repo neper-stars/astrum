@@ -8,9 +8,9 @@
     "build:elm:debug": "elm make src/Main.elm --debug --output=static/dist/elm.js",
     "build:scss": "sass styles/main.scss static/dist/styles.css --style=compressed --no-source-map",
     "watch": "npm-run-all --parallel watch:*",
-    "watch:elm": "chokidar \"src/**/*.elm\" -c \"npm run build:elm:debug\"",
+    "watch:elm": "chokidar \"src/**/*.elm\" \"shared/**/*.elm\" -c \"npm run build:elm:debug\"",
     "watch:scss": "sass styles/main.scss static/dist/styles.css --watch",
-    "format": "elm-format src/ --yes",
+    "format": "elm-format src/ shared/ --yes",
     "test": "elm-test",
     "review": "elm-review"
   },
