@@ -10,6 +10,7 @@ import (
 type (
 	UserProfile           = models.UserProfile
 	Session               = models.Session
+	TurnDeadline          = models.TurnDeadline
 	SessionPlayer         = models.SessionPlayer
 	Invitation            = models.Invitation
 	SessionPlayerRace     = models.SessionPlayerRace
@@ -59,6 +60,8 @@ type PlayerOrderStatus struct {
 	Nickname    string `json:"nickname"`
 	IsBot       bool   `json:"is_bot"`
 	Submitted   bool   `json:"submitted"`
+	// Kind of AI that plays instead of a human, nil when nobody replaces them
+	AIControlType *string `json:"ai_control_type,omitempty"`
 }
 
 // TurnFailure tells why a turn could not be generated (session managers only)

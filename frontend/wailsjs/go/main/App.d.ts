@@ -168,6 +168,8 @@ export function SelectWinePrefixesDir():Promise<main.AppSettingsInfo>;
 
 export function SetAutoDownloadStars(arg1:boolean):Promise<main.AppSettingsInfo>;
 
+export function SetDeadline(arg1:string,arg2:string,arg3:number,arg4:boolean):Promise<void>;
+
 export function SetEnableBrowserStars(arg1:boolean):Promise<main.AppSettingsInfo>;
 
 export function SetNotificationIcon(arg1:Array<number>):Promise<void>;

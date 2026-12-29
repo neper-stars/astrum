@@ -33,6 +33,7 @@ type Msg
     | NotificationOrderStatus String String String -- serverUrl, sessionId, action
     | NotificationFileAccess String String String -- serverUrl, sessionId, action
     | NotificationTurnFailure String String String -- serverUrl, sessionId, action
+    | NotificationPlayerControl String String String -- serverUrl, sessionId, action
     | NotificationPendingRegistration String String String (Maybe String) (Maybe String) -- serverUrl, id, action, userProfileId, nickname
     | HideToast
 
@@ -280,6 +281,15 @@ update msg model =
             -- A manager downloaded the files of all players
             ( model
             , Ports.getFileAccesses (Encode.getFileAccesses serverUrl sessionId)
+            )
+
+        NotificationPlayerControl serverUrl sessionId _ ->
+            -- Only managers receive these: an AI replaces a player, or no longer does
+            ( model
+            , Cmd.batch
+                [ Ports.getPlayerControl (Encode.getSession serverUrl sessionId)
+                , Ports.getOrdersStatus (Encode.getOrdersStatus serverUrl sessionId)
+                ]
             )
 
         NotificationTurnFailure serverUrl sessionId action ->

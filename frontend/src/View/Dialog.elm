@@ -13,6 +13,7 @@ import Update.Server
 import View.Dialog.ApiKey exposing (viewChangeApikeyDialog)
 import View.Dialog.Auth exposing (viewConnectDialog, viewRegisterDialog)
 import View.Dialog.Bots exposing (viewAddBotDialog)
+import View.Dialog.Deadline exposing (viewDeadlineDialog)
 import View.Dialog.MapViewer exposing (viewMapViewerDialog)
 import View.Dialog.Play exposing (viewPlayDialog)
 import View.Dialog.SwitchToAI exposing (viewSwitchToAIDialog)
@@ -118,6 +119,9 @@ viewDialog model =
 
                         SessionBackupDialog sessionId ->
                             viewSessionBackupDialog sessionId
+
+                        DeadlineDialog form ->
+                            viewDeadlineDialog form
 
                         UnblockTurnDialog form ->
                             viewUnblockTurnDialog form

@@ -10,6 +10,7 @@ import Model exposing (Model)
 import Msg exposing (Msg(..))
 import Update.Admin as Admin
 import Update.Auth as Auth
+import Update.Deadline as Deadline
 import Update.DragDrop as DragDrop
 import Update.MapViewer as MapViewer
 import Update.Notifications as Notifications
@@ -101,6 +102,13 @@ update msg model =
                     Races.update subMsg model
             in
             ( newModel, Cmd.map RacesMsg cmd )
+
+        DeadlineMsg subMsg ->
+            let
+                ( newModel, cmd ) =
+                    Deadline.update subMsg model
+            in
+            ( newModel, Cmd.map DeadlineMsg cmd )
 
         RulesMsg subMsg ->
             let

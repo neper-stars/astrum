@@ -579,6 +579,13 @@ function initPorts(app) {
         });
     }
 
+    if (app.ports.setDeadline) {
+        app.ports.setDeadline.subscribe(async (data) => {
+            callGoWithContext(app.ports.deadlineSet, data.serverUrl,
+                window.go.main.App.SetDeadline(data.serverUrl, data.sessionId, data.minutes, data.replaceMissing));
+        });
+    }
+
     if (app.ports.unblockTurn) {
         app.ports.unblockTurn.subscribe(async (data) => {
             callGoWithContext(app.ports.turnUnblocked, data.serverUrl,
@@ -985,6 +992,7 @@ function initWailsEvents(app) {
         { event: "session_player_race", port: "notificationPlayerRace" },
         { event: "order_status", port: "notificationOrderStatus" },
         { event: "turn_failure", port: "notificationTurnFailure" },
+        { event: "player_control", port: "notificationPlayerControl" },
         { event: "file_access", port: "notificationFileAccess" }
     ];
 

@@ -429,6 +429,7 @@ func (a *App) GetOrdersStatus(serverURL, sessionID string) (*OrdersStatusInfo, e
 			PlayerOrder: p.PlayerOrder,
 			Nickname:    p.Nickname,
 			IsBot:       p.IsBot,
+			IsAI:        p.AIControlType != nil,
 			Submitted:   p.Submitted,
 		}
 	}

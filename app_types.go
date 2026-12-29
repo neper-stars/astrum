@@ -70,6 +70,15 @@ type SessionInfo struct {
 	RulesIsSet        bool                `json:"rulesIsSet"`
 	Players           []SessionPlayerInfo `json:"players"`
 	PendingInvitation bool                `json:"pending_invitation"`
+	Deadline          *DeadlineInfo       `json:"deadline"` // null when players take all their time
+}
+
+// DeadlineInfo is the JSON-friendly representation of the time that players have for each turn
+type DeadlineInfo struct {
+	Minutes        int    `json:"minutes"`
+	ReplaceMissing bool   `json:"replaceMissing"` // AIs replace the players without orders, otherwise the turn waits
+	DueAt          string `json:"dueAt"`          // Local time, empty before the start of the game
+	Missed         bool   `json:"missed"`         // The deadline has passed and the turn waits
 }
 
 // SessionPlayerInfo is the JSON-friendly representation of a session player
@@ -186,6 +195,7 @@ type PlayerOrderStatusInfo struct {
 	PlayerOrder int    `json:"playerOrder"`
 	Nickname    string `json:"nickname"`
 	IsBot       bool   `json:"isBot"`
+	IsAI        bool   `json:"isAI"` // An AI plays instead of this human
 	Submitted   bool   `json:"submitted"`
 }
 

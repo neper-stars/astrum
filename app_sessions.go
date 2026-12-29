@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"sort"
+	"time"
 
 	"github.com/neper-stars/astrum/api"
 	"github.com/neper-stars/astrum/lib/logger"
@@ -33,6 +34,62 @@ func convertPlayers(players []*api.SessionPlayer) []SessionPlayerInfo {
 	return result
 }
 
+// sessionInfo converts a session of the server for the frontend
+func sessionInfo(s *api.Session) *SessionInfo {
+	return &SessionInfo{
+		ID:                s.ID,
+		Name:              s.Name,
+		IsPublic:          !s.Private,
+		Members:           s.Members,
+		Managers:          s.Managers,
+		State:             s.State,
+		RulesIsSet:        s.RulesIsSet,
+		Players:           convertPlayers(s.Players),
+		PendingInvitation: s.PendingInvitation,
+		Deadline:          deadlineInfo(s.Deadline),
+	}
+}
+
+func deadlineInfo(deadline *api.TurnDeadline) *DeadlineInfo {
+	if deadline == nil {
+		return nil
+	}
+	info := &DeadlineInfo{
+		Minutes:        int(deadline.Minutes),
+		ReplaceMissing: deadline.ReplaceMissing,
+		Missed:         deadline.Missed,
+	}
+	if deadline.DueAt != nil {
+		info.DueAt = time.Time(*deadline.DueAt).Local().Format("2006-01-02 15:04")
+	}
+	return info
+}
+
+// SetDeadline limits the time that players have for each turn, or no longer does with 0 minutes (manager only)
+func (a *App) SetDeadline(serverURL, sessionID string, minutes int, replaceMissing bool) error {
+	a.mu.RLock()
+	client, ok := a.clients[serverURL]
+	mgr, mgrOk := a.authManagers[serverURL]
+	a.mu.RUnlock()
+
+	if !ok || !mgrOk {
+		return fmt.Errorf("not connected to server: %s", serverURL)
+	}
+
+	var err error
+	if minutes == 0 {
+		err = client.RemoveDeadline(mgr.GetContext(), sessionID)
+	} else {
+		err = client.SetDeadline(mgr.GetContext(), sessionID, &api.TurnDeadline{Minutes: int64(minutes), ReplaceMissing: replaceMissing})
+	}
+	if err != nil {
+		return fmt.Errorf("failed to set deadline: %w", err)
+	}
+
+	logger.App.Info().Str("sessionId", sessionID).Int("minutes", minutes).Bool("replaceMissing", replaceMissing).Msg("Set deadline")
+	return nil
+}
+
 // GetSessions returns all sessions for a server
 func (a *App) GetSessions(serverURL string) ([]SessionInfo, error) {
 	a.mu.RLock()
@@ -54,17 +111,7 @@ func (a *App) GetSessions(serverURL string) ([]SessionInfo, error) {
 	result := make([]SessionInfo, len(sessions))
 	for i, s := range sessions {
 		serverSessionIDs[s.ID] = true
-		result[i] = SessionInfo{
-			ID:                s.ID,
-			Name:              s.Name,
-			IsPublic:          !s.Private,
-			Members:           s.Members,
-			Managers:          s.Managers,
-			State:             s.State,
-			RulesIsSet:        s.RulesIsSet,
-			Players:           convertPlayers(s.Players),
-			PendingInvitation: s.PendingInvitation,
-		}
+		result[i] = *sessionInfo(&sessions[i])
 	}
 
 	// Archive any local session directories that no longer exist on the server
@@ -90,18 +137,8 @@ func (a *App) GetSessionsIncludeArchived(serverURL string) ([]SessionInfo, error
 	}
 
 	result := make([]SessionInfo, len(sessions))
-	for i, s := range sessions {
-		result[i] = SessionInfo{
-			ID:                s.ID,
-			Name:              s.Name,
-			IsPublic:          !s.Private,
-			Members:           s.Members,
-			Managers:          s.Managers,
-			State:             s.State,
-			RulesIsSet:        s.RulesIsSet,
-			Players:           convertPlayers(s.Players),
-			PendingInvitation: s.PendingInvitation,
-		}
+	for i := range sessions {
+		result[i] = *sessionInfo(&sessions[i])
 	}
 
 	return result, nil
@@ -140,17 +177,7 @@ func (a *App) GetSession(serverURL, sessionID string) (*SessionInfo, error) {
 			Msg("GetSession: player in order")
 	}
 
-	return &SessionInfo{
-		ID:                session.ID,
-		Name:              session.Name,
-		IsPublic:          !session.Private,
-		Members:           session.Members,
-		Managers:          session.Managers,
-		State:             session.State,
-		RulesIsSet:        session.RulesIsSet,
-		Players:           convertPlayers(session.Players),
-		PendingInvitation: session.PendingInvitation,
-	}, nil
+	return sessionInfo(session), nil
 }
 
 // CreateSession creates a new session
@@ -184,17 +211,7 @@ func (a *App) CreateSession(serverURL, name string, isPublic bool) (*SessionInfo
 	}
 	a.setupSessionGameDir(serverURL, serverName, created.ID)
 
-	return &SessionInfo{
-		ID:                created.ID,
-		Name:              created.Name,
-		IsPublic:          !created.Private,
-		Members:           created.Members,
-		Managers:          created.Managers,
-		State:             created.State,
-		RulesIsSet:        created.RulesIsSet,
-		Players:           convertPlayers(created.Players),
-		PendingInvitation: created.PendingInvitation,
-	}, nil
+	return sessionInfo(created), nil
 }
 
 // JoinSession joins an existing session
@@ -223,17 +240,7 @@ func (a *App) JoinSession(serverURL, sessionID string) (*SessionInfo, error) {
 	}
 	a.setupSessionGameDir(serverURL, serverName, session.ID)
 
-	return &SessionInfo{
-		ID:                session.ID,
-		Name:              session.Name,
-		IsPublic:          !session.Private,
-		Members:           session.Members,
-		Managers:          session.Managers,
-		State:             session.State,
-		RulesIsSet:        session.RulesIsSet,
-		Players:           convertPlayers(session.Players),
-		PendingInvitation: session.PendingInvitation,
-	}, nil
+	return sessionInfo(session), nil
 }
 
 // DeleteSession deletes a session (manager only)

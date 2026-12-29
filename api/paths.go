@@ -183,6 +183,11 @@ func SessionTurnPath(sessionID string, year int) string {
 	return fmt.Sprintf("%s/%s/turn/%d", SessionsBase, sessionID, year)
 }
 
+// SessionDeadlinePath returns the path to deadline for a session.
+func SessionDeadlinePath(sessionID string) string {
+	return fmt.Sprintf("%s/%s/deadline", SessionsBase, sessionID)
+}
+
 // SessionTurnUnblockPath returns the path to turn unblock for a session.
 func SessionTurnUnblockPath(sessionID string, year int) string {
 	return fmt.Sprintf("%s/%s/turn/%d/unblock", SessionsBase, sessionID, year)

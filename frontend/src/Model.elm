@@ -44,6 +44,7 @@ module Model exposing
     , SwitchToAIForm
     , TurnFilesForm
     , UnblockTurnForm
+    , DeadlineForm
     , UsersListPane(..)
     , UsersListState
     , defaultRaceConfig
@@ -61,6 +62,7 @@ module Model exposing
     , emptySwitchToAIForm
     , emptyTurnFilesForm
     , emptyUnblockTurnForm
+    , emptyDeadlineForm
     , emptyUsersListState
     , defaultServerUrl
     , getConnectionState
@@ -377,6 +379,7 @@ type Dialog
     | AddBotDialog AddBotForm -- add bot player to session
     | SwitchToAIDialog SwitchToAIForm -- switch player to AI control
     | SessionBackupDialog String -- sessionId, warn the manager that players will be informed
+    | DeadlineDialog DeadlineForm -- time that players have for each turn
     | UnblockTurnDialog UnblockTurnForm -- discard the orders blocking a turn
     | PlayDialog PlayPage -- the game client of the server
 
@@ -680,6 +683,37 @@ emptyUnblockTurnForm sessionId failure =
     { sessionId = sessionId
     , failure = failure
     , discardOrders = Set.fromList (Api.TurnFailure.blockingPlayers failure)
+    , error = Nothing
+    , submitting = False
+    }
+
+
+{-| Form state for the deadline of the turns.
+-}
+type alias DeadlineForm =
+    { sessionId : String
+    , started : Bool
+    , minutes : Int -- 0 for no deadline
+    , current : Int
+    , replaceMissing : Bool
+    , error : Maybe String
+    , submitting : Bool
+    }
+
+
+{-| Deadline form with what the session has.
+-}
+emptyDeadlineForm : Session -> DeadlineForm
+emptyDeadlineForm session =
+    let
+        minutes =
+            session.deadline |> Maybe.map .minutes |> Maybe.withDefault 0
+    in
+    { sessionId = session.id
+    , started = Api.Session.isStarted session
+    , minutes = minutes
+    , current = minutes
+    , replaceMissing = session.deadline |> Maybe.map .replaceMissing |> Maybe.withDefault False
     , error = Nothing
     , submitting = False
     }

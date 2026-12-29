@@ -7,6 +7,7 @@ and don't affect other servers' data.
 
 -}
 
+import Api.Deadline
 import Api.OrdersStatus exposing (OrdersStatus)
 import Api.Session exposing (Session, SessionState(..))
 import Api.FileAccess
@@ -23,6 +24,7 @@ import Test exposing (..)
 import Time
 import Update exposing (update)
 import Update.Admin
+import Update.Deadline
 import Update.Notifications
 import Update.Server
 import Update.Sessions
@@ -40,6 +42,7 @@ suite =
         , ordersStatusTests
         , viewInvitedSessionTests
         , blockedTurnTests
+        , deadlineTests
         , fileAccessTests
         , playTests
         , browserTests
@@ -991,6 +994,7 @@ makeSession id name =
     , rulesIsSet = False
     , players = []
     , pendingInvitation = False
+    , deadline = Nothing
     }
 
 
@@ -1013,6 +1017,82 @@ makeOrdersStatus sessionId year =
     , pendingYear = year
     , players = []
     }
+
+
+{-| Tests for the deadline of the turns.
+-}
+deadlineTests : Test
+deadlineTests =
+    let
+        serverUrl =
+            "http://serverA"
+
+        send msg model =
+            Tuple.first (update (DeadlineMsg msg) model)
+
+        plain =
+            makeSession "session1" "Ring"
+
+        limited =
+            { plain | deadline = Just { minutes = 90, replaceMissing = True, dueAt = "2026-12-30 18:00", missed = False } }
+
+        open session =
+            { modelWithTwoServers | selectedServerUrl = Just serverUrl }
+                |> send (Update.Deadline.OpenDeadlineDialog session)
+
+        chosen model =
+            case model.dialog of
+                Just (DeadlineDialog form) ->
+                    Just ( form.minutes, form.replaceMissing, form.error )
+
+                _ ->
+                    Nothing
+
+        player nickname isBot submitted =
+            { playerOrder = 0, nickname = nickname, isBot = isBot, isAI = nickname == "sam", submitted = submitted }
+    in
+    describe "Deadline"
+        [ test "the dialog starts with what the session has" <|
+            \_ ->
+                ( chosen (open plain), chosen (open limited) )
+                    |> Expect.equal ( Just ( 0, False, Nothing ), Just ( 90, True, Nothing ) )
+        , test "an unusual time stays among the choices" <|
+            \_ ->
+                ( List.member 90 (Api.Deadline.choices 90), List.member 90 (Api.Deadline.choices 0) )
+                    |> Expect.equal ( True, False )
+        , test "the dialog closes when it is saved" <|
+            \_ ->
+                open plain
+                    |> send (Update.Deadline.SelectMinutes 1440)
+                    |> send (Update.Deadline.SetReplaceMissing True)
+                    |> send Update.Deadline.SubmitDeadline
+                    |> send (Update.Deadline.DeadlineSet serverUrl (Ok ()))
+                    |> .dialog
+                    |> Expect.equal Nothing
+        , test "it stays open with the error of the server" <|
+            \_ ->
+                open plain
+                    |> send (Update.Deadline.SelectMinutes 1440)
+                    |> send (Update.Deadline.DeadlineSet serverUrl (Err "no"))
+                    |> chosen
+                    |> Expect.equal (Just ( 1440, False, Just "no" ))
+        , test "durations are told with their largest unit" <|
+            \_ ->
+                List.map Api.Deadline.duration [ 0, 45, 60, 90, 720, 1440, 10080 ]
+                    |> Expect.equal [ "No deadline", "45 minutes", "1 hour", "90 minutes", "12 hours", "1 day", "7 days" ]
+        , test "the turn waits for the humans without orders" <|
+            \_ ->
+                { sessionId = "session1", pendingYear = 2410, players = [ player "merry" False False, player "gollum" False True, player "Bot" True False, player "sam" False False ] }
+                    |> Api.Deadline.waitsFor
+                    |> Expect.equal [ "merry" ]
+        , test "the session of the backend is decoded" <|
+            \_ ->
+                [ """{"id":"a","name":"b","isPublic":true,"deadline":null}"""
+                , """{"id":"a","name":"b","isPublic":true,"deadline":{"minutes":90,"replaceMissing":true,"dueAt":"","missed":false}}"""
+                ]
+                    |> List.map (Json.Decode.decodeString Api.Decode.session >> Result.map (.deadline >> Maybe.map Api.Deadline.summary))
+                    |> Expect.equal [ Ok Nothing, Ok (Just "90 minutes per turn") ]
+        ]
 
 
 {-| Tests for managers unblocking a turn.

@@ -110,6 +110,12 @@
     background-color: rgba($color-warning, 0.12);
   }
 
+  &__deadline {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+  }
+
   &__turn-failure-summary {
     color: $color-warning;
     line-height: $line-height-normal;

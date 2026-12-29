@@ -334,6 +334,10 @@ export function SetAutoDownloadStars(arg1) {
   return window['go']['main']['App']['SetAutoDownloadStars'](arg1);
 }
 
+export function SetDeadline(arg1, arg2, arg3, arg4) {
+  return window['go']['main']['App']['SetDeadline'](arg1, arg2, arg3, arg4);
+}
+
 export function SetEnableBrowserStars(arg1) {
   return window['go']['main']['App']['SetEnableBrowserStars'](arg1);
 }

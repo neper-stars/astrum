@@ -300,17 +300,7 @@ func (a *App) AcceptInvitation(serverURL, invitationID string) (*SessionInfo, er
 
 	logger.App.Info().Str("name", session.Name).Str("id", session.ID).Msg("Accepted invitation, joined session")
 
-	return &SessionInfo{
-		ID:                session.ID,
-		Name:              session.Name,
-		IsPublic:          !session.Private,
-		Members:           session.Members,
-		Managers:          session.Managers,
-		State:             session.State,
-		RulesIsSet:        session.RulesIsSet,
-		Players:           convertPlayers(session.Players),
-		PendingInvitation: session.PendingInvitation,
-	}, nil
+	return sessionInfo(session), nil
 }
 
 // DeclineInvitation declines an invitation

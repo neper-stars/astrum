@@ -1,0 +1,3 @@
+kind: Added
+body: 'the lobby shows the deadline of each session, and managers set it: the time for each turn, and whether AIs replace missing players or the turn waits for the managers (needs neper v0.15.0)'
+time: 2026-12-29T19:10:01.000000000+01:00

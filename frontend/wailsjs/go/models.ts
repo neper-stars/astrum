@@ -1,5 +1,23 @@
 export namespace main {
 	
+	export class DeadlineInfo {
+	    minutes: number;
+	    replaceMissing: boolean;
+	    dueAt: string;
+	    missed: boolean;
+
+	    static createFrom(source: any = {}) {
+	        return new DeadlineInfo(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.minutes = source["minutes"];
+	        this.replaceMissing = source["replaceMissing"];
+	        this.dueAt = source["dueAt"];
+	        this.missed = source["missed"];
+	    }
+	}
 	export class MapOptions {
 	    width: number;
 	    height: number;
@@ -388,6 +406,7 @@ export namespace main {
 	    playerOrder: number;
 	    nickname: string;
 	    isBot: boolean;
+	    isAI: boolean;
 	    submitted: boolean;
 	
 	    static createFrom(source: any = {}) {
@@ -399,6 +418,7 @@ export namespace main {
 	        this.playerOrder = source["playerOrder"];
 	        this.nickname = source["nickname"];
 	        this.isBot = source["isBot"];
+	        this.isAI = source["isAI"];
 	        this.submitted = source["submitted"];
 	    }
 	}
@@ -779,6 +799,7 @@ export namespace main {
 	    rulesIsSet: boolean;
 	    players: SessionPlayerInfo[];
 	    pending_invitation: boolean;
+	    deadline?: DeadlineInfo;
 	
 	    static createFrom(source: any = {}) {
 	        return new SessionInfo(source);
@@ -795,6 +816,7 @@ export namespace main {
 	        this.rulesIsSet = source["rulesIsSet"];
 	        this.players = this.convertValues(source["players"], SessionPlayerInfo);
 	        this.pending_invitation = source["pending_invitation"];
+	        this.deadline = this.convertValues(source["deadline"], DeadlineInfo);
 	    }
 	
 		convertValues(a: any, classs: any, asMap: boolean = false): any {

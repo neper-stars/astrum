@@ -6,7 +6,8 @@ module View.SessionList exposing
 {-| Session list view - displays the grid of session cards with filtering.
 -}
 
-import Api.OrdersStatus exposing (OrdersStatus, PlayerOrderStatus)
+import Api.Deadline
+import Api.OrdersStatus exposing (OrdersStatus, PlayerOrderStatus, expected)
 import Api.Session exposing (Session, isArchived, isStarted)
 import Api.TurnFiles exposing (TurnFiles)
 import Dict
@@ -329,6 +330,23 @@ viewSessionCard maybeUserId allSessionTurns allSessionOrdersStatus session =
                 , span [ class "session-card__value" ]
                     [ text (String.fromInt (List.length session.players)) ]
                 ]
+            , case session.deadline of
+                Just deadline ->
+                    if isArchived session then
+                        text ""
+
+                    else
+                        div [ class "session-card__row" ]
+                            [ span [ class "session-card__label" ] [ text "Deadline" ]
+                            , span
+                                [ class "session-card__value"
+                                , classList [ ( "session-card__value--missed", deadline.missed ) ]
+                                ]
+                                [ text (Api.Deadline.summary deadline) ]
+                            ]
+
+                Nothing ->
+                    text ""
             ]
         , div [ class "session-card__footer" ]
             [ span [ class "session-card__members" ]
@@ -347,16 +365,16 @@ viewSessionCard maybeUserId allSessionTurns allSessionOrdersStatus session =
         ]
 
 
-{-| Show a summary of orders status (e.g., "3/5" submitted).
+{-| Show a summary of orders status (e.g., "3/5" submitted), without the players that AIs play.
 -}
 viewOrdersSummary : List PlayerOrderStatus -> Html Msg
 viewOrdersSummary players =
     let
         submitted =
-            List.filter .submitted players |> List.length
+            expected players |> List.filter .submitted |> List.length
 
         total =
-            List.length players
+            expected players |> List.length
 
         allSubmitted =
             submitted == total

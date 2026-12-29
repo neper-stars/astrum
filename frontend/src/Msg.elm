@@ -9,6 +9,7 @@ Messages are grouped by domain for clarity.
 
 import Update.Admin
 import Update.Auth
+import Update.Deadline
 import Update.DragDrop
 import Update.MapViewer
 import Update.Notifications
@@ -38,6 +39,7 @@ type Msg
     | TurnFilesMsg Update.TurnFiles.Msg
     | RacesMsg Update.Races.Msg
     | RulesMsg Update.Rules.Msg
+    | DeadlineMsg Update.Deadline.Msg
     | RaceBuilderMsg Update.RaceBuilder.Msg
     | SessionsMsg Update.Sessions.Msg
     | SessionDetailMsg Update.SessionDetail.Msg

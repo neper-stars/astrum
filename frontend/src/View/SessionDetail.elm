@@ -4,6 +4,7 @@ module View.SessionDetail exposing (viewSessionDetail)
 -}
 
 import Api.AIType
+import Api.Deadline
 import Api.FileAccess exposing (FileAccess)
 import Api.Invitation exposing (Invitation)
 import Api.OrdersStatus exposing (OrdersStatus)
@@ -21,6 +22,7 @@ import Json.Decode as Decode
 import Model exposing (..)
 import Msg exposing (Msg(..))
 import Update.Admin
+import Update.Deadline
 import Update.DragDrop
 import Update.MapViewer
 import Update.Races
@@ -300,6 +302,13 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
                 Nothing ->
                     text ""
 
+            -- Turn that waits after its deadline (visible to everyone)
+            , if isStarted session && (session.deadline |> Maybe.map .missed |> Maybe.withDefault False) then
+                viewMissedDeadline (isManager || isGlobalManager) session (Dict.values ordersStatusByYear |> List.reverse |> List.head)
+
+              else
+                text ""
+
             -- Who downloaded the files of all players (visible to everyone)
             , case Dict.get session.id serverData.sessionFileAccesses |> Maybe.withDefault [] of
                 [] ->
@@ -375,6 +384,7 @@ viewSessionDetail session detail availableTurns ordersStatusByYear model =
                                 span [ class "session-detail__value session-detail__value--muted" ]
                                     [ text "Not configured" ]
                             ]
+                        , viewDeadline (isManager || isGlobalManager) session
                         ]
                     ]
                 , div [ class "session-detail__section session-detail__section--one-third" ]
@@ -621,6 +631,56 @@ viewFileAccesses : List FileAccess -> Html Msg
 viewFileAccesses accesses =
     div [ class "session-detail__section session-detail__file-accesses" ]
         (List.map (\access -> div [] [ text (Api.FileAccess.describe access) ]) accesses)
+
+
+{-| The time that players have for each turn. Managers can change it until the end of the game.
+-}
+viewDeadline : Bool -> Session -> Html Msg
+viewDeadline canChange session =
+    div [ class "session-detail__row" ]
+        [ span [ class "session-detail__label" ] [ text "Deadline" ]
+        , div [ class "session-detail__deadline" ]
+            [ span
+                [ class "session-detail__value"
+                , classList [ ( "session-detail__value--muted", session.deadline == Nothing ) ]
+                ]
+                [ text (session.deadline |> Maybe.map Api.Deadline.describe |> Maybe.withDefault "None") ]
+            , if canChange && not (isArchived session) then
+                button
+                    [ class "btn btn-sm btn-secondary"
+                    , onClick (DeadlineMsg (Update.Deadline.OpenDeadlineDialog session))
+                    ]
+                    [ text "Set Deadline" ]
+
+              else
+                text ""
+            ]
+        ]
+
+
+{-| Tell who the turn waits for after its deadline, and let managers give more time.
+-}
+viewMissedDeadline : Bool -> Session -> Maybe OrdersStatus -> Html Msg
+viewMissedDeadline canChange session ordersStatus =
+    div [ class "session-detail__section session-detail__turn-failure" ]
+        [ span [ class "session-detail__turn-failure-summary" ]
+            [ text (ordersStatus |> Maybe.map Api.Deadline.waitsFor |> Maybe.withDefault [] |> Api.Deadline.passed)
+            , if canChange then
+                text " Replace these players with AIs in the list of players, or give them more time."
+
+              else
+                text " The turn waits for the managers."
+            ]
+        , if canChange then
+            button
+                [ class "btn btn-primary btn-sm"
+                , onClick (DeadlineMsg (Update.Deadline.OpenDeadlineDialog session))
+                ]
+                [ text "Set Deadline" ]
+
+          else
+            text ""
+        ]
 
 
 {-| Tell managers that the current turn could not be generated, and let them unblock it.

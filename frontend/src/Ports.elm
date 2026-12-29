@@ -98,6 +98,7 @@ port module Ports exposing
     , notificationSession
     , notificationSessionTurn
     , notificationFileAccess
+    , notificationPlayerControl
     , notificationTurnFailure
     , ntvdmChecked
     , openGameDir
@@ -163,6 +164,8 @@ port module Ports exposing
     , turnFailureReceived
     , turnUnblocked
     , unblockTurn
+    , setDeadline
+    , deadlineSet
     , setAutoDownloadStars
     , setEnableBrowserStars
     , setPlayerReady
@@ -389,6 +392,13 @@ port getTurnFailure : E.Value -> Cmd msg
 
 
 port unblockTurn : E.Value -> Cmd msg
+
+
+
+-- Deadline of the turns
+
+
+port setDeadline : E.Value -> Cmd msg
 
 
 
@@ -700,6 +710,9 @@ port turnFailureReceived : (D.Value -> msg) -> Sub msg
 port turnUnblocked : (D.Value -> msg) -> Sub msg
 
 
+port deadlineSet : (D.Value -> msg) -> Sub msg
+
+
 
 -- Race Builder
 
@@ -871,6 +884,9 @@ port notificationOrderStatus : (D.Value -> msg) -> Sub msg
 
 
 port notificationFileAccess : (D.Value -> msg) -> Sub msg
+
+
+port notificationPlayerControl : (D.Value -> msg) -> Sub msg
 
 
 port notificationTurnFailure : (D.Value -> msg) -> Sub msg

@@ -26,6 +26,7 @@ These decoders handle the JSON responses from the Go backend.
 
 -}
 
+import Api.Deadline exposing (Deadline)
 import Api.FileAccess exposing (FileAccess)
 import Api.Invitation exposing (Invitation)
 import Api.LRT as LRT exposing (LRT)
@@ -118,6 +119,18 @@ session =
         |> optional "rulesIsSet" D.bool False
         |> optional "players" (D.list sessionPlayer) []
         |> optional "pending_invitation" D.bool False
+        |> optional "deadline" (D.nullable deadline) Nothing
+
+
+{-| Decode the deadline of the turns.
+-}
+deadline : Decoder Deadline
+deadline =
+    D.map4 Deadline
+        (D.field "minutes" D.int)
+        (D.field "replaceMissing" D.bool)
+        (D.field "dueAt" D.string)
+        (D.field "missed" D.bool)
 
 
 {-| Decode a list of sessions.
@@ -355,6 +368,7 @@ playerOrderStatus =
         |> required "playerOrder" D.int
         |> required "nickname" D.string
         |> required "isBot" D.bool
+        |> optional "isAI" D.bool False
         |> required "submitted" D.bool
 
 

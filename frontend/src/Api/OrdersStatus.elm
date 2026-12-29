@@ -1,4 +1,4 @@
-module Api.OrdersStatus exposing (OrdersStatus, PlayerOrderStatus)
+module Api.OrdersStatus exposing (OrdersStatus, PlayerOrderStatus, expected)
 
 {-| Order submission status for the pending turn.
 
@@ -22,5 +22,13 @@ type alias PlayerOrderStatus =
     { playerOrder : Int
     , nickname : String
     , isBot : Bool
+    , isAI : Bool -- an AI plays instead of this human
     , submitted : Bool
     }
+
+
+{-| The players who have to submit orders: the others are played by the server.
+-}
+expected : List PlayerOrderStatus -> List PlayerOrderStatus
+expected =
+    List.filter (\player -> not player.isBot && not player.isAI)

@@ -231,6 +231,16 @@ func (c *Client) GetLatestTurnFailure(ctx context.Context, sessionID string) (*T
 	return &failure, nil
 }
 
+// SetDeadline limits the time that players have for each turn. Those of a started game have all this time from now (manager only)
+func (c *Client) SetDeadline(ctx context.Context, sessionID string, deadline *TurnDeadline) error {
+	return c.put(ctx, SessionDeadlinePath(sessionID), deadline, nil)
+}
+
+// RemoveDeadline lets players take all their time (manager only)
+func (c *Client) RemoveDeadline(ctx context.Context, sessionID string) error {
+	return c.delete(ctx, SessionDeadlinePath(sessionID))
+}
+
 // UnblockTurn discards the orders of some players (0-indexed) after a turn failure, they can
 // then submit new ones. Without any player, the server tries again with the same orders (manager only)
 func (c *Client) UnblockTurn(ctx context.Context, sessionID string, year int, discardOrders []int) error {

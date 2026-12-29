@@ -16,6 +16,7 @@ import Msg exposing (Msg(..))
 import Ports
 import Time
 import Update.Auth
+import Update.Deadline
 import Update.DragDrop
 import Update.MapViewer
 import Update.Notifications
@@ -147,6 +148,7 @@ subscriptions model =
         , Ports.playerControlReceived decodePlayerControlResult
         , Ports.fileAccessesReceived decodeFileAccessesResult
         , Ports.turnFailureReceived decodeTurnFailureResult
+        , Ports.deadlineSet (decodeResultWithServerUrl (D.succeed ()) (\url result -> DeadlineMsg (Update.Deadline.DeadlineSet url result)))
         , Ports.turnUnblocked (decodeResultWithServerUrl (D.succeed ()) (\url result -> AdminMsg (Update.Admin.UnblockTurnResult url result)))
 
         -- Race Builder
@@ -182,6 +184,7 @@ subscriptions model =
         , Ports.notificationSessionTurn decodeSessionTurnNotification
         , Ports.notificationOrderStatus (decodeNotification Update.Notifications.NotificationOrderStatus)
         , Ports.notificationFileAccess (decodeNotification Update.Notifications.NotificationFileAccess)
+        , Ports.notificationPlayerControl (decodeNotification Update.Notifications.NotificationPlayerControl)
         , Ports.notificationTurnFailure (decodeNotification Update.Notifications.NotificationTurnFailure)
         , Ports.notificationPendingRegistration decodePendingRegistrationNotification
 

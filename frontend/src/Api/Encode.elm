@@ -16,6 +16,7 @@ module Api.Encode exposing
     , getOrdersStatus
     , getFileAccesses
     , getTurnFailure
+    , setDeadline
     , unblockTurn
     , getRaceTemplate
     , getRules
@@ -238,6 +239,18 @@ getTurnFailure serverUrl sessionId =
     E.object
         [ ( "serverUrl", E.string serverUrl )
         , ( "sessionId", E.string sessionId )
+        ]
+
+
+{-| Encode set deadline request. 0 minutes is for no deadline.
+-}
+setDeadline : String -> String -> { minutes : Int, replaceMissing : Bool } -> E.Value
+setDeadline serverUrl sessionId { minutes, replaceMissing } =
+    E.object
+        [ ( "serverUrl", E.string serverUrl )
+        , ( "sessionId", E.string sessionId )
+        , ( "minutes", E.int minutes )
+        , ( "replaceMissing", E.bool replaceMissing )
         ]
 
 

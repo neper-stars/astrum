@@ -6,6 +6,8 @@ Represents a game session on a Neper server.
 
 -}
 
+import Api.Deadline exposing (Deadline)
+
 
 {-| Session state enum.
 -}
@@ -41,6 +43,7 @@ type alias Session =
     , rulesIsSet : Bool
     , players : List SessionPlayer
     , pendingInvitation : Bool -- True if current user has pending invitation (from API)
+    , deadline : Maybe Deadline -- Nothing when players take all their time
     }
 
 
